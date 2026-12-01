@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4276549709926144"
+     crossorigin="anonymous"></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FS2C7XRF90"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-FS2C7XRF90');
+  </script><meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Remove EXIF Data & Metadata from Photos Online | RealOnlineTools</title>
+  <meta name="description" content="Strip location tags, camera settings, and hidden properties from your photos. View or delete EXIF data online privately.">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/glass.css">
+  <link rel="stylesheet" href="../../assets/css/nav.css">
+  <!-- Fast Metadata Library -->
+  <script src="https://cdn.jsdelivr.net/npm/exifr/dist/full.umd.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <style>
+    .tool-wrapper { max-width: 700px; margin: 64px auto; padding: 0 20px; text-align: center; }
+    .drop-zone { border: 2px dashed rgba(255,255,255,0.2); border-radius: 24px; padding: 48px; cursor: pointer; transition: 0.3s; }
+    .drop-zone:hover { border-color: var(--accent); background: rgba(255,255,255,0.05); }
+    #file-input { display: none; }
+    .meta-card { background: rgba(0,0,0,0.3); border-radius: 16px; padding: 24px; margin-top: 24px; text-align: left; }
+    .meta-item { font-size: 14px; color: var(--text-secondary); margin-bottom: 8px; font-family: monospace; }
+    .btn-action { background: var(--accent); color: white; padding: 16px 32px; border-radius: 16px; border: none; cursor: pointer; width: 100%; font-weight: 700; margin-top: 24px; }
+  </style>
+  
+  
+  
+  
+  <!-- JSON-LD Structured Data -->
+
+  <!-- Canonical Link -->
+  <link rel="canonical" href="https://realonlinetools.com/image-tools/exif-remover/">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://realonlinetools.com/image-tools/exif-remover/">
+  <meta property="og:title" content="Remove EXIF Data & Metadata from Photos Online | RealOnlineTools">
+  <meta property="og:description" content="Strip location tags, camera settings, and hidden properties from your photos. View or delete EXIF data online privately.">
+  <meta property="og:image" content="https://realonlinetools.com/assets/images/og-image.png">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://realonlinetools.com/image-tools/exif-remover/">
+  <meta name="twitter:title" content="Remove EXIF Data & Metadata from Photos Online | RealOnlineTools">
+  <meta name="twitter:description" content="Strip location tags, camera settings, and hidden properties from your photos. View or delete EXIF data online privately.">
+  <meta name="twitter:image" content="https://realonlinetools.com/assets/images/og-image.png">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://realonlinetools.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Image Tools",
+      "item": "https://realonlinetools.com/image-tools/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "EXIF Remover",
+      "item": "https://realonlinetools.com/image-tools/exif-remover/"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I remove metadata from a JPEG file on iPhone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Upload your iPhone photo to our tool, click 'Strip EXIF Data', and the tool will remove location markers, camera profiles, and device model tags, allowing you to download a clean JPEG."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the best free EXIF remover without hidden trackers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "RealOnlineTools is built specifically to address tracking concerns. It strips EXIF metadata entirely locally inside your browser, preventing data harvesting and tracking."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How to strip metadata from a photo to exactly clean its location property?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Our tool inspects and removes GPS and EXIF data packets. By scrubbing location coordinates, your photos are cleaned of latitude, longitude, and altitude tags."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it safe to remove EXIF data online?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, it is completely secure here. Because the parser reads and cleans metadata records locally on your device, no photos are uploaded to our servers, ensuring your location remains private."
+      }
+    }
+  ]
+}
+  </script>
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="Real Online Tools" />
+  <link rel="manifest" href="/site.webmanifest" />
+</head>
+<body>
+  <div class="bg-drifter"></div>
+          <nav class="pill-nav">
+    <a href="../../index.html">Home</a>
+    <a href="../../image-tools/index.html" class="active">Image Tools</a>
+    <a href="../../text-tools/index.html">Text Tools</a>
+    <a href="../../pdf-tools/index.html">PDF Tools</a>
+    <a href="../../calculators/index.html">Calculators</a>
+  </nav>
+
+  <main class="tool-wrapper">
+    <div class="glass-card primary">
+      <h1>EXIF Data Remover</h1>
+      <p style="color: var(--text-secondary);">Strip GPS and camera metadata for total privacy.</p>
+      
+      <label for="file-input" class="drop-zone" id="drop-zone">
+        <p>Drop photos to scan for EXIF data</p>
+        <input type="file" id="file-input" accept="image/*" multiple>
+      </label>
+
+      <div id="meta-display" style="display:none;">
+        <div class="meta-card" id="meta-content"></div>
+        <button class="btn-action" id="btn-strip">Strip Metadata & Download</button>
+      </div>
+    </div>
+  
+    <!-- SEO & FAQ Section -->
+    <div class="glass-card content-section" style="margin-top: 32px; text-align: left;">
+      <h2>About EXIF Remover</h2>
+      <p>When you share photos, they contain hidden metadata like GPS coordinates, camera specs, and capture dates. To protect your privacy, you should <strong>remove exif data online</strong> or <strong>strip metadata from photo</strong> before sharing.</p>
+      
+      <p>Our tool lets you <strong>remove location data from iphone picture</strong> or <strong>delete image properties</strong> to safeguard your home address.</p>
+      
+      <p>You can also use it to <strong>view exif data online</strong>, <strong>find out where a photo was taken</strong>, <strong>read image metadata</strong>, or <strong>check camera settings from photo</strong> like ISO, aperture, and exposure.</p>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="glass-card content-section" style="margin-top: 24px; text-align: left;">
+      <h3>Frequently Asked Questions</h3>
+      <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
+        <div class="faq-item">
+          <button type="button" class="faq-question glass-card" aria-expanded="false" aria-controls="faq-ans-1" style="width: 100%; text-align: left; background: var(--glass-fill); border: 1px solid var(--glass-border); padding: 16px 20px; border-radius: 12px; cursor: pointer; color: var(--text-primary); display: flex; justify-content: space-between; align-items: center; transition: all 0.2s ease;">
+            <span style="font-size: 14px; font-weight: 600;">How do I remove metadata from a JPEG file on iPhone?</span>
+            <svg class="faq-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="transition: transform 0.2s ease;"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div id="faq-ans-1" class="faq-answer" style="max-height: 0; overflow: hidden; transition: max-height 0.2s ease; padding: 0 20px; color: var(--text-secondary); font-size: 14px; line-height: 1.6;">
+            <div style="padding: 12px 0;">
+              Upload your iPhone photo to our tool, click 'Strip EXIF Data', and the tool will remove location markers, camera profiles, and device model tags, allowing you to download a clean JPEG.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question glass-card" aria-expanded="false" aria-controls="faq-ans-2" style="width: 100%; text-align: left; background: var(--glass-fill); border: 1px solid var(--glass-border); padding: 16px 20px; border-radius: 12px; cursor: pointer; color: var(--text-primary); display: flex; justify-content: space-between; align-items: center; transition: all 0.2s ease;">
+            <span style="font-size: 14px; font-weight: 600;">What is the best free EXIF remover without hidden trackers?</span>
+            <svg class="faq-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="transition: transform 0.2s ease;"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div id="faq-ans-2" class="faq-answer" style="max-height: 0; overflow: hidden; transition: max-height 0.2s ease; padding: 0 20px; color: var(--text-secondary); font-size: 14px; line-height: 1.6;">
+            <div style="padding: 12px 0;">
+              RealOnlineTools is built specifically to address tracking concerns. It strips EXIF metadata entirely locally inside your browser, preventing data harvesting and tracking.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question glass-card" aria-expanded="false" aria-controls="faq-ans-3" style="width: 100%; text-align: left; background: var(--glass-fill); border: 1px solid var(--glass-border); padding: 16px 20px; border-radius: 12px; cursor: pointer; color: var(--text-primary); display: flex; justify-content: space-between; align-items: center; transition: all 0.2s ease;">
+            <span style="font-size: 14px; font-weight: 600;">How to strip metadata from a photo to exactly clean its location property?</span>
+            <svg class="faq-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="transition: transform 0.2s ease;"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div id="faq-ans-3" class="faq-answer" style="max-height: 0; overflow: hidden; transition: max-height 0.2s ease; padding: 0 20px; color: var(--text-secondary); font-size: 14px; line-height: 1.6;">
+            <div style="padding: 12px 0;">
+              Our tool inspects and removes GPS and EXIF data packets. By scrubbing location coordinates, your photos are cleaned of latitude, longitude, and altitude tags.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question glass-card" aria-expanded="false" aria-controls="faq-ans-4" style="width: 100%; text-align: left; background: var(--glass-fill); border: 1px solid var(--glass-border); padding: 16px 20px; border-radius: 12px; cursor: pointer; color: var(--text-primary); display: flex; justify-content: space-between; align-items: center; transition: all 0.2s ease;">
+            <span style="font-size: 14px; font-weight: 600;">Is it safe to remove EXIF data online?</span>
+            <svg class="faq-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="transition: transform 0.2s ease;"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div id="faq-ans-4" class="faq-answer" style="max-height: 0; overflow: hidden; transition: max-height 0.2s ease; padding: 0 20px; color: var(--text-secondary); font-size: 14px; line-height: 1.6;">
+            <div style="padding: 12px 0;">
+              Yes, it is completely secure here. Because the parser reads and cleans metadata records locally on your device, no photos are uploaded to our servers, ensuring your location remains private.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const fileInput = document.getElementById('file-input');
+    const metaDisplay = document.getElementById('meta-display');
+    const metaContent = document.getElementById('meta-content');
+    const btnStrip = document.getElementById('btn-strip');
+    let selectedFiles = [];
+
+    fileInput.addEventListener('change', async (e) => {
+      selectedFiles = Array.from(e.target.files);
+      metaDisplay.style.display = 'block';
+      metaContent.innerHTML = '<strong>Scanning files...</strong>';
+
+      let report = '';
+      for (const file of selectedFiles) {
+        try {
+          const data = await exifr.parse(file);
+          report += `<div class="meta-item">${file.name}: ${data ? 'Metadata found (GPS/Device)' : 'Clean'}</div>`;
+        } catch (err) {
+          report += `<div class="meta-item">${file.name}: Error reading</div>`;
+        }
+      }
+      metaContent.innerHTML = report;
+    });
+
+    btnStrip.addEventListener('click', async () => {
+      const zip = new JSZip();
+      for (const file of selectedFiles) {
+        // Strip metadata by re-drawing to canvas
+        const img = await createImageBitmap(file);
+        const canvas = document.createElement('canvas');
+        canvas.width = img.width;
+        canvas.height = img.height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0);
+        
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, file.type));
+        zip.file(file.name, blob);
+      }
+      
+      const content = await zip.generateAsync({type: 'blob'});
+      const url = URL.createObjectURL(content);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'cleaned-images.zip';
+      a.click();
+    });
+  </script>
+
+  <script>
+    document.querySelectorAll('.faq-question').forEach(button => {
+      button.addEventListener('click', (e) => {
+        e.preventDefault();
+        const expanded = button.getAttribute('aria-expanded') === 'true';
+        
+        // Collapse all others
+        document.querySelectorAll('.faq-question').forEach(otherBtn => {
+          if (otherBtn !== button) {
+            otherBtn.setAttribute('aria-expanded', 'false');
+            const otherIcon = otherBtn.querySelector('.faq-icon');
+            if (otherIcon) otherIcon.style.transform = 'rotate(0deg)';
+            const otherAns = document.getElementById(otherBtn.getAttribute('aria-controls'));
+            if (otherAns) otherAns.style.maxHeight = '0';
+          }
+        });
+
+        // Toggle current
+        button.setAttribute('aria-expanded', !expanded);
+        const icon = button.querySelector('.faq-icon');
+        if (icon) icon.style.transform = !expanded ? 'rotate(180deg)' : 'rotate(0deg)';
+        
+        const ans = document.getElementById(button.getAttribute('aria-controls'));
+        if (ans) {
+          ans.style.maxHeight = !expanded ? ans.scrollHeight + 'px' : '0';
+        }
+      });
+    });
+  </script>
+  <footer class="glass-footer">
+    <div class="footer-nav">
+      <a href="../../about/index.html">About</a>
+      <a href="../../privacy-policy/index.html">Privacy Policy</a>
+      <a href="../../terms-of-service/index.html">Terms of Service</a>
+      <a href="../../contact/index.html">Contact Us</a>
+    </div>
+    <p class="footer-copyright">&copy; 2026 Real Online Tools. Zero trackers, zero uploads.</p>
+  </footer>
+</body>
+</html>

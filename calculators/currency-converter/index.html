@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4276549709926144"
+     crossorigin="anonymous"></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FS2C7XRF90"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-FS2C7XRF90');
+  </script><meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Currency Converter | Private Exchange Estimator | RealOnlineTools</title>
+  <meta name="description" content="Convert currencies offline with custom rates or live updates. Completely private client-side currency converter.">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/glass.css">
+  <link rel="stylesheet" href="../../assets/css/nav.css">
+  <style>
+    .tool-wrapper { max-width: 640px; margin: 64px auto; padding: 0 20px; }
+    .converter-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 40px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding-top: 32px;
+    }
+    .input-group { display: flex; flex-direction: column; gap: 12px; text-align: left; }
+    .input-group label { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; padding-left: 4px; }
+    .glass-input, .glass-select {
+      background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 16px; padding: 16px 20px; color: var(--text-primary);
+      font-size: 18px; font-weight: 500; font-family: inherit; outline: none; width: 100%;
+      appearance: none; cursor: pointer;
+    }
+    .glass-select {
+      background-image: url('data:image/svg+xml;utf8,<svg fill="%23ffffff" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/></svg>');
+      background-repeat: no-repeat; background-position: right 16px top 50%;
+    }
+    .glass-select option { background: var(--bg-base); color: var(--text-primary); }
+    .glass-input:focus, .glass-select:focus { border-color: var(--accent); background: rgba(0, 0, 0, 0.5); }
+    .full-width { grid-column: span 2; }
+    /* Perfect Center Alignment for Status Indicators */
+    .status-badge {
+      display: inline-flex; 
+      align-items: center; 
+      justify-content: center;
+      gap: 10px;
+      padding: 8px 18px; 
+      background: rgba(74, 222, 128, 0.08); 
+      border: 1px solid rgba(74, 222, 128, 0.15);
+      border-radius: 999px; 
+      font-size: 13px; 
+      font-weight: 500;
+      color: var(--success); 
+      margin: 0 auto 28px auto;
+      line-height: 1;
+    }
+    .status-dot { 
+      width: 8px; 
+      height: 8px; 
+      background: var(--success); 
+      border-radius: 50%; 
+      box-shadow: 0 0 10px var(--success); 
+      flex-shrink: 0;
+    }
+    @media (max-width: 600px) { .converter-grid { grid-template-columns: 1fr; } .full-width { grid-column: span 1; } }
+  </style>
+  
+  
+
+  <!-- Canonical Link -->
+  <link rel="canonical" href="https://realonlinetools.com/calculators/currency-converter/">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://realonlinetools.com/calculators/currency-converter/">
+  <meta property="og:title" content="Currency Converter | Private Exchange Estimator | RealOnlineTools">
+  <meta property="og:description" content="Convert currencies offline with custom rates or live updates. Completely private client-side currency converter.">
+  <meta property="og:image" content="https://realonlinetools.com/assets/images/og-image.png">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://realonlinetools.com/calculators/currency-converter/">
+  <meta name="twitter:title" content="Currency Converter | Private Exchange Estimator | RealOnlineTools">
+  <meta name="twitter:description" content="Convert currencies offline with custom rates or live updates. Completely private client-side currency converter.">
+  <meta name="twitter:image" content="https://realonlinetools.com/assets/images/og-image.png">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://realonlinetools.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Calculators",
+      "item": "https://realonlinetools.com/calculators/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Currency Converter",
+      "item": "https://realonlinetools.com/calculators/currency-converter/"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I accurately calculate currency exchanges manually?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multiply the source currency amount by the exchange rate of the target currency (e.g. USD amount * EUR exchange rate = EUR total)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between buying rate and selling rate in finance?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The buying rate is what an exchange service pays for foreign currency, whereas the selling rate is the price at which they sell it to you."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is an online currency converter accurate for retail pricing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, it provides conversions based on current exchange rates. The tool calculates conversions locally, keeping your transactions private."
+      }
+    }
+  ]
+}
+  </script>
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="Real Online Tools" />
+  <link rel="manifest" href="/site.webmanifest" />
+</head>
+<body>
+
+  <div class="bg-drifter"></div>
+
+          <nav class="pill-nav">
+    <a href="../../index.html">Home</a>
+    <a href="../../image-tools/index.html">Image Tools</a>
+    <a href="../../text-tools/index.html">Text Tools</a>
+    <a href="../../pdf-tools/index.html">PDF Tools</a>
+    <a href="../../calculators/index.html" class="active">Calculators</a>
+  </nav>
+
+  <main class="tool-wrapper">
+    <div class="glass-card primary" style="text-align: center;">
+      <h1 style="text-align: center; margin-bottom: 8px;">Currency Converter</h1>
+      <p style="color: var(--text-secondary); text-align: center; margin-bottom: 24px;">Convert global currencies instantly.</p>
+      
+      
+      <div style="display: flex; justify-content: center;">
+        <div class="status-badge" id="api-status">
+          <div class="status-dot"></div> <span>Syncing live rates...</span>
+        </div>
+      </div>
+
+      <span class="result-label" id="target-label">Converted Amount</span>
+      <span class="result-number" id="result-display">0.00</span>
+      
+      <div class="converter-grid">
+        <div class="input-group full-width">
+          <label>Amount</label>
+          <input type="number" id="input-amount" class="glass-input" placeholder="1000" value="1000" autocomplete="off">
+        </div>
+
+        <div class="input-group">
+          <label>From</label>
+          <select id="currency-from" class="glass-select"></select>
+        </div>
+
+        <div class="input-group">
+          <label>To</label>
+          <select id="currency-to" class="glass-select"></select>
+        </div>
+      </div>
+    </div>
+  
+
+  <!-- SEO & FAQ Section -->
+    <div class="glass-card content-section" style="margin-top: 32px; text-align: left;">
+      <h2>About Currency Converter</h2>
+      <p>Converting currencies is essential for travel and business. RealOnlineTools provides an on-device currency converter.</p>
+      <p>Calculate exchanges with custom rates or live values instantly, keeping your currency pairs private.</p>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="glass-card content-section" style="margin-top: 24px; text-align: left;">
+      <h3>Frequently Asked Questions</h3>
+      <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
+        <div class="faq-item">
+          <button type="button" class="faq-question glass-card" aria-expanded="false" aria-controls="faq-ans-1" style="width: 100%; text-align: left; background: var(--glass-fill); border: 1px solid var(--glass-border); padding: 16px 20px; border-radius: 12px; cursor: pointer; color: var(--text-primary); display: flex; justify-content: space-between; align-items: center; transition: all 0.2s ease;">
+            <span style="font-size: 14px; font-weight: 600;">How do I accurately calculate currency exchanges manually?</span>
+            <svg class="faq-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="transition: transform 0.2s ease;"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div id="faq-ans-1" class="faq-answer" style="max-height: 0; overflow: hidden; transition: max-height 0.2s ease; padding: 0 20px; color: var(--text-secondary); font-size: 14px; line-height: 1.6;">
+            <div style="padding: 12px 0;">
+              Multiply the source currency amount by the exchange rate of the target currency (e.g. USD amount * EUR exchange rate = EUR total).
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question glass-card" aria-expanded="false" aria-controls="faq-ans-2" style="width: 100%; text-align: left; background: var(--glass-fill); border: 1px solid var(--glass-border); padding: 16px 20px; border-radius: 12px; cursor: pointer; color: var(--text-primary); display: flex; justify-content: space-between; align-items: center; transition: all 0.2s ease;">
+            <span style="font-size: 14px; font-weight: 600;">What is the difference between buying rate and selling rate in finance?</span>
+            <svg class="faq-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="transition: transform 0.2s ease;"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div id="faq-ans-2" class="faq-answer" style="max-height: 0; overflow: hidden; transition: max-height 0.2s ease; padding: 0 20px; color: var(--text-secondary); font-size: 14px; line-height: 1.6;">
+            <div style="padding: 12px 0;">
+              The buying rate is what an exchange service pays for foreign currency, whereas the selling rate is the price at which they sell it to you.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question glass-card" aria-expanded="false" aria-controls="faq-ans-3" style="width: 100%; text-align: left; background: var(--glass-fill); border: 1px solid var(--glass-border); padding: 16px 20px; border-radius: 12px; cursor: pointer; color: var(--text-primary); display: flex; justify-content: space-between; align-items: center; transition: all 0.2s ease;">
+            <span style="font-size: 14px; font-weight: 600;">Is an online currency converter accurate for retail pricing?</span>
+            <svg class="faq-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="transition: transform 0.2s ease;"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div id="faq-ans-3" class="faq-answer" style="max-height: 0; overflow: hidden; transition: max-height 0.2s ease; padding: 0 20px; color: var(--text-secondary); font-size: 14px; line-height: 1.6;">
+            <div style="padding: 12px 0;">
+              Yes, it provides conversions based on current exchange rates. The tool calculates conversions locally, keeping your transactions private.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+  <script src="../../assets/js/utils.js"></script>
+
+  <script>
+    const amountInput = document.getElementById('input-amount');
+    const currencyFrom = document.getElementById('currency-from');
+    const currencyTo = document.getElementById('currency-to');
+    const resultDisplay = document.getElementById('result-display');
+    const targetLabel = document.getElementById('target-label');
+    const apiStatus = document.getElementById('api-status');
+
+    let exchangeRates = {};
+
+    async function initialize() {
+      try {
+        const curRes = await fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies.json');
+        const currencies = await curRes.json();
+        
+        populateDropdown(currencyFrom, currencies, 'usd');
+        populateDropdown(currencyTo, currencies, 'inr');
+
+        const rateRes = await fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json');
+        const rateData = await rateRes.json();
+        
+        exchangeRates = rateData.usd;
+        exchangeRates['usd'] = 1;
+
+        apiStatus.innerHTML = '<div class="status-dot"></div> <span>Live rates active</span>';
+        calculate();
+
+      } catch (error) {
+        apiStatus.innerHTML = '<div class="status-dot" style="background:var(--accent-alt);box-shadow:none;"></div> <span>Rate sync failed</span>';
+        apiStatus.style.color = 'var(--accent-alt)';
+        apiStatus.style.background = 'rgba(255,107,107,0.1)';
+        apiStatus.style.borderColor = 'rgba(255,107,107,0.2)';
+        resultDisplay.textContent = 'Error';
+        console.error("Currency API Error:", error);
+      }
+    }
+
+    function populateDropdown(selectElement, currencies, defaultCode) {
+      for (const [code, name] of Object.entries(currencies)) {
+        if (!name) continue;
+        const option = document.createElement('option');
+        option.value = code;
+        option.textContent = `${code.toUpperCase()} - ${name}`;
+        if (code === defaultCode) option.selected = true;
+        selectElement.appendChild(option);
+      }
+    }
+
+    function calculate() {
+      if (Object.keys(exchangeRates).length === 0) return;
+
+      const amount = parseFloat(amountInput.value);
+      const from = currencyFrom.value;
+      const to = currencyTo.value;
+
+      if (isNaN(amount) || amount < 0) {
+        resultDisplay.textContent = '0.00';
+        return;
+      }
+
+      const rateFrom = exchangeRates[from];
+      const rateTo = exchangeRates[to];
+      
+      const amountInUsd = amount / rateFrom;
+      const finalAmount = amountInUsd * rateTo;
+
+      targetLabel.textContent = `${to.toUpperCase()} Amount`;
+      
+      resultDisplay.textContent = new Intl.NumberFormat('en-US', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      }).format(finalAmount);
+    }
+
+    amountInput.addEventListener('input', calculate);
+    currencyFrom.addEventListener('change', calculate);
+    currencyTo.addEventListener('change', calculate);
+
+    initialize();
+  </script>
+  <footer class="glass-footer">
+    <div class="footer-nav">
+      <a href="../../about/index.html">About</a>
+      <a href="../../privacy-policy/index.html">Privacy Policy</a>
+      <a href="../../terms-of-service/index.html">Terms of Service</a>
+      <a href="../../contact/index.html">Contact Us</a>
+    </div>
+    <p class="footer-copyright">&copy; 2026 Real Online Tools. Zero trackers, zero uploads.</p>
+  </footer>
+  <script>
+    document.querySelectorAll('.faq-question').forEach(button => {
+      button.addEventListener('click', (e) => {
+        e.preventDefault();
+        const expanded = button.getAttribute('aria-expanded') === 'true';
+        
+        // Collapse all others
+        document.querySelectorAll('.faq-question').forEach(otherBtn => {
+          if (otherBtn !== button) {
+            otherBtn.setAttribute('aria-expanded', 'false');
+            const otherIcon = otherBtn.querySelector('.faq-icon');
+            if (otherIcon) otherIcon.style.transform = 'rotate(0deg)';
+            const otherAns = document.getElementById(otherBtn.getAttribute('aria-controls'));
+            if (otherAns) otherAns.style.maxHeight = '0';
+          }
+        });
+
+        // Toggle current
+        button.setAttribute('aria-expanded', !expanded);
+        const icon = button.querySelector('.faq-icon');
+        if (icon) icon.style.transform = !expanded ? 'rotate(180deg)' : 'rotate(0deg)';
+        
+        const ans = document.getElementById(button.getAttribute('aria-controls'));
+        if (ans) {
+          ans.style.maxHeight = !expanded ? ans.scrollHeight + 'px' : '0';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

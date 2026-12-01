@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4276549709926144"
+     crossorigin="anonymous"></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FS2C7XRF90"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-FS2C7XRF90');
+  </script><meta charset="UTF-8">
+  <meta name="description" content="Calculate cumulative CGPA based on semester points and credits. Supports custom grading scales privately on-device.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CGPA Calculator | Cumulative GPA Average | RealOnlineTools</title>
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/glass.css">
+  <link rel="stylesheet" href="../../assets/css/nav.css">
+  <style>
+    .tool-wrapper { max-width: 680px; margin: 64px auto; padding: 0 20px; }
+    .course-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr auto;
+      gap: 12px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+    .glass-input {
+      background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 12px; padding: 12px; color: var(--text-primary);
+      font-size: 15px; font-family: inherit; outline: none; width: 100%;
+    }
+    .glass-input:focus { border-color: var(--accent); background: rgba(0, 0, 0, 0.5); }
+    .btn-action {
+      background: var(--glass-fill); border: 1px solid var(--glass-border);
+      border-radius: 12px; padding: 12px; color: var(--text-primary);
+      cursor: pointer; transition: 0.2s ease;
+    }
+    .btn-action:hover { background: var(--glass-fill-strong); }
+    .btn-danger { color: var(--accent-alt); border-color: rgba(255,107,107,0.3); }
+    .add-row-btn {
+      width: 100%; margin-top: 16px; padding: 16px;
+      background: rgba(255,255,255,0.02); border: 1px dashed var(--glass-border);
+      color: var(--text-secondary); text-align: center; border-radius: 16px;
+      cursor: pointer; transition: 0.2s ease;
+    }
+    .add-row-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+    .table-headers {
+      display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 12px;
+      margin: 32px 0 16px 0; font-size: 11px; text-transform: uppercase;
+      color: var(--text-muted); letter-spacing: 0.05em; padding-left: 4px;
+    }
+  </style>
+  
+  
+
+  <!-- Canonical Link -->
+  <link rel="canonical" href="https://realonlinetools.com/calculators/cgpa-calculator/">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://realonlinetools.com/calculators/cgpa-calculator/">
+  <meta property="og:title" content="CGPA Calculator | Cumulative GPA Average | RealOnlineTools">
+  <meta property="og:description" content="Calculate cumulative CGPA based on semester points and credits. Supports custom grading scales privately on-device.">
+  <meta property="og:image" content="https://realonlinetools.com/assets/images/og-image.png">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://realonlinetools.com/calculators/cgpa-calculator/">
+  <meta name="twitter:title" content="CGPA Calculator | Cumulative GPA Average | RealOnlineTools">
+  <meta name="twitter:description" content="Calculate cumulative CGPA based on semester points and credits. Supports custom grading scales privately on-device.">
+  <meta name="twitter:image" content="https://realonlinetools.com/assets/images/og-image.png">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://realonlinetools.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Calculators",
+      "item": "https://realonlinetools.com/calculators/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "CGPA Calculator",
+      "item": "https://realonlinetools.com/calculators/cgpa-calculator/"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I accurately calculate my CGPA manually?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multiply the GPA of each semester by its total credits, sum the products, and divide by the total number of credits across all semesters."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between GPA and CGPA in education?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "GPA represents the grade point average for a single term, whereas CGPA represents the cumulative average across all semesters."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is an online CGPA calculator accurate for cumulative averages?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, our tool computes credit-weighted averages. The calculations run locally, keeping your academic transcripts private."
+      }
+    }
+  ]
+}
+  </script>
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="Real Online Tools" />
+  <link rel="manifest" href="/site.webmanifest" />
+</head>
+<body>
+  <div class="bg-drifter"></div>
+          <nav class="pill-nav">
+    <a href="../../index.html">Home</a>
+    <a href="../../image-tools/index.html">Image Tools</a>
+    <a href="../../text-tools/index.html">Text Tools</a>
+    <a href="../../pdf-tools/index.html">PDF Tools</a>
+    <a href="../../calculators/index.html" class="active">Calculators</a>
+  </nav>
+
+  <main class="tool-wrapper">
+    <div class="glass-card primary" style="text-align: center;">
+      <h1 style="text-align: center; margin-bottom: 8px;">CGPA Calculator</h1>
+      <p style="color: var(--text-secondary); text-align: center; margin-bottom: 24px;">Calculate your cumulative grade point average.</p>
+      
+      <span class="result-label">Cumulative GPA</span>
+      <span class="result-number" id="result-cgpa">0.00</span>
+      
+      <div class="table-headers">
+        <span>Course Name</span><span>Credits</span><span>Grade Point</span><span></span>
+      </div>
+
+      <div id="courses-container">
+        </div>
+      
+      <button class="add-row-btn" id="btn-add-course">+ Add Course</button>
+    </div>
+  
+
+  <!-- SEO & FAQ Section -->
+    <div class="glass-card content-section" style="margin-top: 32px; text-align: left;">
+      <h2>About CGPA Calculator</h2>
+      <p>Cumulative GPA (CGPA) tracks academic performance over multiple terms. RealOnlineTools provides an on-device CGPA calculator.</p>
+      <p>Enter your semester GPAs and credits, and our tool calculates your cumulative score instantly in your browser.</p>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="glass-card content-section" style="margin-top: 24px; text-align: left;">
+      <h3>Frequently Asked Questions</h3>
+      <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
+        <div class="faq-item">
+          <button type="button" class="faq-question glass-card" aria-expanded="false" aria-controls="faq-ans-1" style="width: 100%; text-align: left; background: var(--glass-fill); border: 1px solid var(--glass-border); padding: 16px 20px; border-radius: 12px; cursor: pointer; color: var(--text-primary); display: flex; justify-content: space-between; align-items: center; transition: all 0.2s ease;">
+            <span style="font-size: 14px; font-weight: 600;">How do I accurately calculate my CGPA manually?</span>
+            <svg class="faq-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="transition: transform 0.2s ease;"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div id="faq-ans-1" class="faq-answer" style="max-height: 0; overflow: hidden; transition: max-height 0.2s ease; padding: 0 20px; color: var(--text-secondary); font-size: 14px; line-height: 1.6;">
+            <div style="padding: 12px 0;">
+              Multiply the GPA of each semester by its total credits, sum the products, and divide by the total number of credits across all semesters.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question glass-card" aria-expanded="false" aria-controls="faq-ans-2" style="width: 100%; text-align: left; background: var(--glass-fill); border: 1px solid var(--glass-border); padding: 16px 20px; border-radius: 12px; cursor: pointer; color: var(--text-primary); display: flex; justify-content: space-between; align-items: center; transition: all 0.2s ease;">
+            <span style="font-size: 14px; font-weight: 600;">What is the difference between GPA and CGPA in education?</span>
+            <svg class="faq-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="transition: transform 0.2s ease;"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div id="faq-ans-2" class="faq-answer" style="max-height: 0; overflow: hidden; transition: max-height 0.2s ease; padding: 0 20px; color: var(--text-secondary); font-size: 14px; line-height: 1.6;">
+            <div style="padding: 12px 0;">
+              GPA represents the grade point average for a single term, whereas CGPA represents the cumulative average across all semesters.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question glass-card" aria-expanded="false" aria-controls="faq-ans-3" style="width: 100%; text-align: left; background: var(--glass-fill); border: 1px solid var(--glass-border); padding: 16px 20px; border-radius: 12px; cursor: pointer; color: var(--text-primary); display: flex; justify-content: space-between; align-items: center; transition: all 0.2s ease;">
+            <span style="font-size: 14px; font-weight: 600;">Is an online CGPA calculator accurate for cumulative averages?</span>
+            <svg class="faq-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="transition: transform 0.2s ease;"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div id="faq-ans-3" class="faq-answer" style="max-height: 0; overflow: hidden; transition: max-height 0.2s ease; padding: 0 20px; color: var(--text-secondary); font-size: 14px; line-height: 1.6;">
+            <div style="padding: 12px 0;">
+              Yes, our tool computes credit-weighted averages. The calculations run locally, keeping your academic transcripts private.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+  <script src="../../assets/js/utils.js"></script>
+
+  <script>
+    const container = document.getElementById('courses-container');
+    const addBtn = document.getElementById('btn-add-course');
+    const resultDisplay = document.getElementById('result-cgpa');
+
+    function createRow() {
+      const row = document.createElement('div');
+      row.className = 'course-row';
+      row.innerHTML = `
+        <input type="text" class="glass-input" placeholder="e.g. MA102">
+        <input type="number" class="glass-input credit-input" placeholder="3" min="1" max="10">
+        <input type="number" class="glass-input grade-input" placeholder="10" min="0" max="10">
+        <button class="btn-action btn-danger delete-btn">X</button>
+      `;
+      
+      const inputs = row.querySelectorAll('input');
+      inputs.forEach(input => input.addEventListener('input', calculateCGPA));
+      
+      row.querySelector('.delete-btn').addEventListener('click', () => {
+        row.remove();
+        calculateCGPA();
+      });
+
+      container.appendChild(row);
+    }
+
+    function calculateCGPA() {
+      let totalCredits = 0;
+      let totalPoints = 0;
+      
+      document.querySelectorAll('.course-row').forEach(row => {
+        const credit = parseFloat(row.querySelector('.credit-input').value);
+        const grade = parseFloat(row.querySelector('.grade-input').value);
+        
+        if (!isNaN(credit) && !isNaN(grade)) {
+          totalCredits += credit;
+          totalPoints += (credit * grade);
+        }
+      });
+
+      if (totalCredits === 0) {
+        resultDisplay.textContent = '0.00';
+      } else {
+        resultDisplay.textContent = (totalPoints / totalCredits).toFixed(2);
+      }
+    }
+
+    // Initialize with 4 rows
+    for(let i=0; i<4; i++) createRow();
+    addBtn.addEventListener('click', () => { createRow(); calculateCGPA(); });
+  </script>
+  <footer class="glass-footer">
+    <div class="footer-nav">
+      <a href="../../about/index.html">About</a>
+      <a href="../../privacy-policy/index.html">Privacy Policy</a>
+      <a href="../../terms-of-service/index.html">Terms of Service</a>
+      <a href="../../contact/index.html">Contact Us</a>
+    </div>
+    <p class="footer-copyright">&copy; 2026 Real Online Tools. Zero trackers, zero uploads.</p>
+  </footer>
+  <script>
+    document.querySelectorAll('.faq-question').forEach(button => {
+      button.addEventListener('click', (e) => {
+        e.preventDefault();
+        const expanded = button.getAttribute('aria-expanded') === 'true';
+        
+        // Collapse all others
+        document.querySelectorAll('.faq-question').forEach(otherBtn => {
+          if (otherBtn !== button) {
+            otherBtn.setAttribute('aria-expanded', 'false');
+            const otherIcon = otherBtn.querySelector('.faq-icon');
+            if (otherIcon) otherIcon.style.transform = 'rotate(0deg)';
+            const otherAns = document.getElementById(otherBtn.getAttribute('aria-controls'));
+            if (otherAns) otherAns.style.maxHeight = '0';
+          }
+        });
+
+        // Toggle current
+        button.setAttribute('aria-expanded', !expanded);
+        const icon = button.querySelector('.faq-icon');
+        if (icon) icon.style.transform = !expanded ? 'rotate(180deg)' : 'rotate(0deg)';
+        
+        const ans = document.getElementById(button.getAttribute('aria-controls'));
+        if (ans) {
+          ans.style.maxHeight = !expanded ? ans.scrollHeight + 'px' : '0';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

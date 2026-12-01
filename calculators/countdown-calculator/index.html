@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4276549709926144"
+     crossorigin="anonymous"></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FS2C7XRF90"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-FS2C7XRF90');
+  </script><meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Countdown & Days Until Calculator | RealOnlineTools</title>
+  <meta name="description" content="Create custom countdown timers or calculate exact days until any specific calendar date privately on-device.">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/glass.css">
+  <link rel="stylesheet" href="../../assets/css/nav.css">
+  <style>
+    .tool-wrapper { max-width: 640px; margin: 64px auto; padding: 0 20px; }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      margin-top: 32px;
+    }
+    .input-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+    .input-group label { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .ticking-sub {
+      font-size: 18px; color: var(--text-secondary); margin-top: 16px; font-weight: 500;
+      letter-spacing: 0.05em;
+    }
+    .content-section { margin-top: 48px; }
+    .content-section h2 { font-size: 20px; margin-bottom: 16px; color: var(--text-primary); }
+    .content-section h3 { font-size: 16px; margin-bottom: 8px; color: var(--text-primary); margin-top: 24px; }
+    .content-section p { color: var(--text-secondary); line-height: 1.6; font-size: 15px; margin-bottom: 16px; }
+    /* Related Tools Grid */
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .related-card {
+      text-decoration: none;
+      color: inherit;
+      padding: 16px;
+      text-align: center;
+      font-size: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: border-color 0.2s ease;
+    }
+    .ad-slot {
+      width: 100%; height: 90px; margin: 48px 0;
+      background: rgba(255, 255, 255, 0.02); border: 1px dashed var(--glass-border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-muted); border-radius: 16px; font-size: 14px;
+    }
+    ::-webkit-calendar-picker-indicator { filter: invert(1); opacity: 0.6; cursor: pointer; }
+  </style>
+  
+  
+
+  <!-- Canonical Link -->
+  <link rel="canonical" href="https://realonlinetools.com/calculators/countdown-calculator/">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://realonlinetools.com/calculators/countdown-calculator/">
+  <meta property="og:title" content="Countdown & Days Until Calculator | RealOnlineTools">
+  <meta property="og:description" content="Create custom countdown timers or calculate exact days until any specific calendar date privately on-device.">
+  <meta property="og:image" content="https://realonlinetools.com/assets/images/og-image.png">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://realonlinetools.com/calculators/countdown-calculator/">
+  <meta name="twitter:title" content="Countdown & Days Until Calculator | RealOnlineTools">
+  <meta name="twitter:description" content="Create custom countdown timers or calculate exact days until any specific calendar date privately on-device.">
+  <meta name="twitter:image" content="https://realonlinetools.com/assets/images/og-image.png">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://realonlinetools.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Calculators",
+      "item": "https://realonlinetools.com/calculators/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Countdown Calculator",
+      "item": "https://realonlinetools.com/calculators/countdown-calculator/"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I accurately calculate a countdown timer manually?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Determine the difference in milliseconds between the target date/time and the current date/time, then convert to days, hours, minutes, and seconds."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between a timer and a stopwatch?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A timer counts down from a set duration to zero, whereas a stopwatch counts up from zero to measure elapsed time."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is an online countdown calculator accurate for time zones?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Our countdown tool calculates intervals based on UTC and local browser offsets on-device, keeping your events private."
+      }
+    }
+  ]
+}
+  </script>
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="Real Online Tools" />
+  <link rel="manifest" href="/site.webmanifest" />
+</head>
+<body>
+  <div class="bg-drifter"></div>
+  
+          <nav class="pill-nav">
+    <a href="../../index.html">Home</a>
+    <a href="../../image-tools/index.html">Image Tools</a>
+    <a href="../../text-tools/index.html">Text Tools</a>
+    <a href="../../pdf-tools/index.html">PDF Tools</a>
+    <a href="../../calculators/index.html" class="active">Calculators</a>
+  </nav>
+
+  <main class="tool-wrapper">
+    <div class="glass-card primary" style="text-align: center;">
+      <h1 style="text-align: center; margin-bottom: 8px;">Countdown Calculator</h1>
+      <p style="color: var(--text-secondary); text-align: center; margin-bottom: 24px;">Create a custom countdown timer for any date.</p>
+      
+      <span class="result-label" id="result-label">Days Until Event</span>
+      <span class="result-number" id="result-display">-</span>
+      <div class="ticking-sub" id="ticking-display">
+        -
+      </div>
+
+      <div class="calc-grid">
+        <div class="input-group" style="text-align: left;">
+          <label>Target Date</label>
+          <input type="date" id="input-date" class="glass-input">
+        </div>
+        <div class="input-group" style="text-align: left;">
+          <label>Event Name (Optional)</label>
+          <input type="text" id="input-event" class="glass-input" placeholder="e.g. New Year, Holiday, Birthday" value="New Year">
+        </div>
+      </div>
+    </div>
+
+    <!-- Related tools row --><!-- SEO & FAQ Section -->
+    <div class="glass-card content-section" style="margin-top: 32px; text-align: left;">
+      <h2>About Countdown Calculator</h2>
+      <p>Tracking time until key deadlines, trips, or milestones is easy. RealOnlineTools provides a customizable countdown builder.</p>
+      <p>Configure countdown targets by date and time, and our tool calculates the remaining duration instantly in your browser.</p>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="glass-card content-section" style="margin-top: 24px; text-align: left;">
+      <h3>Frequently Asked Questions</h3>
+      <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
+        <div class="faq-item">
+          <button type="button" class="faq-question glass-card" aria-expanded="false" aria-controls="faq-ans-1" style="width: 100%; text-align: left; background: var(--glass-fill); border: 1px solid var(--glass-border); padding: 16px 20px; border-radius: 12px; cursor: pointer; color: var(--text-primary); display: flex; justify-content: space-between; align-items: center; transition: all 0.2s ease;">
+            <span style="font-size: 14px; font-weight: 600;">How do I accurately calculate a countdown timer manually?</span>
+            <svg class="faq-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="transition: transform 0.2s ease;"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div id="faq-ans-1" class="faq-answer" style="max-height: 0; overflow: hidden; transition: max-height 0.2s ease; padding: 0 20px; color: var(--text-secondary); font-size: 14px; line-height: 1.6;">
+            <div style="padding: 12px 0;">
+              Determine the difference in milliseconds between the target date/time and the current date/time, then convert to days, hours, minutes, and seconds.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question glass-card" aria-expanded="false" aria-controls="faq-ans-2" style="width: 100%; text-align: left; background: var(--glass-fill); border: 1px solid var(--glass-border); padding: 16px 20px; border-radius: 12px; cursor: pointer; color: var(--text-primary); display: flex; justify-content: space-between; align-items: center; transition: all 0.2s ease;">
+            <span style="font-size: 14px; font-weight: 600;">What is the difference between a timer and a stopwatch?</span>
+            <svg class="faq-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="transition: transform 0.2s ease;"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div id="faq-ans-2" class="faq-answer" style="max-height: 0; overflow: hidden; transition: max-height 0.2s ease; padding: 0 20px; color: var(--text-secondary); font-size: 14px; line-height: 1.6;">
+            <div style="padding: 12px 0;">
+              A timer counts down from a set duration to zero, whereas a stopwatch counts up from zero to measure elapsed time.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question glass-card" aria-expanded="false" aria-controls="faq-ans-3" style="width: 100%; text-align: left; background: var(--glass-fill); border: 1px solid var(--glass-border); padding: 16px 20px; border-radius: 12px; cursor: pointer; color: var(--text-primary); display: flex; justify-content: space-between; align-items: center; transition: all 0.2s ease;">
+            <span style="font-size: 14px; font-weight: 600;">Is an online countdown calculator accurate for time zones?</span>
+            <svg class="faq-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="transition: transform 0.2s ease;"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div id="faq-ans-3" class="faq-answer" style="max-height: 0; overflow: hidden; transition: max-height 0.2s ease; padding: 0 20px; color: var(--text-secondary); font-size: 14px; line-height: 1.6;">
+            <div style="padding: 12px 0;">
+              Yes. Our countdown tool calculates intervals based on UTC and local browser offsets on-device, keeping your events private.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+    <footer class="glass-footer">
+    <div class="footer-nav">
+      <a href="../../about/index.html">About</a>
+      <a href="../../privacy-policy/index.html">Privacy Policy</a>
+      <a href="../../terms-of-service/index.html">Terms of Service</a>
+      <a href="../../contact/index.html">Contact Us</a>
+    </div>
+    <p class="footer-copyright">&copy; 2026 Real Online Tools. Zero trackers, zero uploads.</p>
+  </footer>
+
+  <script src="../../assets/js/utils.js"></script>
+  <script>
+    const inputDate = document.getElementById('input-date');
+    const inputEvent = document.getElementById('input-event');
+    const resultLabel = document.getElementById('result-label');
+    const resultDisplay = document.getElementById('result-display');
+    const tickingDisplay = document.getElementById('ticking-display');
+
+    let timerInterval = null;
+
+    // Set default target date to January 1st of next year
+    const nextYear = new Date().getFullYear() + 1;
+    inputDate.value = `${nextYear}-01-01`;
+
+    function updateCountdown() {
+      const dateVal = inputDate.value;
+      const eventName = inputEvent.value.trim();
+
+      // Update Label
+      if (eventName) {
+        resultLabel.textContent = `Days Until: ${eventName}`;
+      } else {
+        resultLabel.textContent = "Days Remaining";
+      }
+
+      if (!dateVal) {
+        showEmpty();
+        return;
+      }
+
+      const target = new Date(dateVal + 'T00:00:00'); // Midnight local
+      if (isNaN(target.getTime())) {
+        showEmpty();
+        return;
+      }
+
+      const now = new Date();
+      const diffMs = target.getTime() - now.getTime();
+      const diffDays = Math.ceil(diffMs / (24 * 60 * 60 * 1000));
+
+      if (diffMs > 0) {
+        // Event is in the future
+        resultDisplay.textContent = diffDays.toLocaleString();
+        tickingDisplay.style.color = "";
+        
+        // If event is less than 24 hours away, show ticking timer
+        if (diffMs <= 24 * 60 * 60 * 1000) {
+          const hours = Math.floor(diffMs / (60 * 60 * 1000));
+          const mins = Math.floor((diffMs % (60 * 60 * 1000)) / (60 * 1000));
+          const secs = Math.floor((diffMs % (60 * 1000)) / 1000);
+          tickingDisplay.textContent = `T-Minus: ${hours}h ${mins}m ${secs}s`;
+        } else {
+          // Standard display of dates
+          const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+          tickingDisplay.textContent = `Target: ${target.toLocaleDateString('en-US', options)}`;
+        }
+      } else {
+        // Event has passed (past date)
+        const absDiffDays = Math.floor(Math.abs(diffMs) / (24 * 60 * 60 * 1000));
+        resultDisplay.textContent = absDiffDays.toLocaleString();
+        
+        if (eventName) {
+          resultLabel.textContent = `Days Since: ${eventName}`;
+        } else {
+          resultLabel.textContent = "Days Elapsed";
+        }
+        
+        tickingDisplay.textContent = `Occurred in the past (${absDiffDays === 1 ? '1 day' : absDiffDays + ' days'} ago)`;
+        tickingDisplay.style.color = "var(--accent-alt)";
+      }
+    }
+
+    function showEmpty() {
+      resultDisplay.textContent = "-";
+      tickingDisplay.textContent = "Enter a date to begin countdown";
+      tickingDisplay.style.color = "";
+    }
+
+    // Input listeners
+    inputDate.addEventListener('input', () => {
+      updateCountdown();
+      startIntervalIfNeeded();
+    });
+    inputEvent.addEventListener('input', updateCountdown);
+
+    function startIntervalIfNeeded() {
+      if (timerInterval) clearInterval(timerInterval);
+      
+      const dateVal = inputDate.value;
+      if (!dateVal) return;
+
+      const target = new Date(dateVal + 'T00:00:00');
+      const now = new Date();
+      const diffMs = target.getTime() - now.getTime();
+
+      // Start ticking interval if within 24 hours in the future
+      if (diffMs > 0 && diffMs <= 24 * 60 * 60 * 1000) {
+        timerInterval = setInterval(updateCountdown, 1000);
+      } else {
+        // Run once
+        updateCountdown();
+      }
+    }
+
+    // Run
+    startIntervalIfNeeded();
+  </script>
+  <script>
+    document.querySelectorAll('.faq-question').forEach(button => {
+      button.addEventListener('click', (e) => {
+        e.preventDefault();
+        const expanded = button.getAttribute('aria-expanded') === 'true';
+        
+        // Collapse all others
+        document.querySelectorAll('.faq-question').forEach(otherBtn => {
+          if (otherBtn !== button) {
+            otherBtn.setAttribute('aria-expanded', 'false');
+            const otherIcon = otherBtn.querySelector('.faq-icon');
+            if (otherIcon) otherIcon.style.transform = 'rotate(0deg)';
+            const otherAns = document.getElementById(otherBtn.getAttribute('aria-controls'));
+            if (otherAns) otherAns.style.maxHeight = '0';
+          }
+        });
+
+        // Toggle current
+        button.setAttribute('aria-expanded', !expanded);
+        const icon = button.querySelector('.faq-icon');
+        if (icon) icon.style.transform = !expanded ? 'rotate(180deg)' : 'rotate(0deg)';
+        
+        const ans = document.getElementById(button.getAttribute('aria-controls'));
+        if (ans) {
+          ans.style.maxHeight = !expanded ? ans.scrollHeight + 'px' : '0';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

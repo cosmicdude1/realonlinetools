@@ -1,0 +1,12 @@
+{
+  "name": "realonlinetools",
+  "version": "1.0.0",
+  "description": "Premium, browser-based utility tools. 100% client-side.",
+  "scripts": {
+    "dev": "wrangler pages dev .",
+    "deploy": "wrangler pages deploy . --project-name realonlinetools"
+  },
+  "devDependencies": {
+    "wrangler": "^3.0.0"
+  }
+}

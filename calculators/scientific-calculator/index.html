@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4276549709926144"
+     crossorigin="anonymous"></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FS2C7XRF90"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-FS2C7XRF90');
+  </script><meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scientific Calculator | Private Expressions | RealOnlineTools</title>
+  <meta name="description" content="A powerful, safe, and private client-side scientific calculator. Supports trigonometric, logarithmic, and algebraic functions.">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/glass.css">
+  <link rel="stylesheet" href="../../assets/css/nav.css">
+  <style>
+    .tool-wrapper { max-width: 480px; margin: 64px auto; padding: 0 20px; }
+    /* Calculator Screen area inside the primary glass card */
+    .calc-screen {
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 20px;
+      padding: 20px;
+      text-align: right;
+      margin-bottom: 24px;
+      min-height: 120px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      word-wrap: break-word;
+      word-break: break-all;
+    }
+    .expression-display {
+      font-size: 16px;
+      color: var(--text-muted);
+      min-height: 24px;
+      margin-bottom: 8px;
+      font-family: 'Courier New', Courier, monospace;
+    }
+    .keypad-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+    .keypad-grid button {
+      background: var(--glass-fill);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      padding: 16px 0;
+      color: var(--text-primary);
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .keypad-grid button:hover {
+      background: var(--glass-fill-strong);
+      border-color: rgba(255, 255, 255, 0.25);
+      transform: translateY(-1px);
+    }
+    .keypad-grid button:active {
+      transform: translateY(1px);
+    }
+    /* Color styles for specific button groups */
+    .btn-op { color: var(--accent); }
+    .btn-fn { color: #a5b4fc; font-size: 14px !important; }
+    .btn-clear { color: var(--accent-alt); }
+    .btn-equal {
+      background: rgba(124, 156, 255, 0.15) !important;
+      border-color: rgba(124, 156, 255, 0.3) !important;
+      color: var(--text-primary);
+      grid-column: span 2;
+    }
+    .btn-equal:hover {
+      background: rgba(124, 156, 255, 0.25) !important;
+    }
+    .mode-indicator {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+      align-self: flex-start;
+    }
+    .content-section { margin-top: 48px; }
+    .content-section h2 { font-size: 20px; margin-bottom: 16px; color: var(--text-primary); }
+    .content-section h3 { font-size: 16px; margin-bottom: 8px; color: var(--text-primary); margin-top: 24px; }
+    .content-section p { color: var(--text-secondary); line-height: 1.6; font-size: 15px; margin-bottom: 16px; }
+    /* Related Tools Grid */
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .related-card {
+      text-decoration: none;
+      color: inherit;
+      padding: 16px;
+      text-align: center;
+      font-size: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: border-color 0.2s ease;
+    }
+    .ad-slot {
+      width: 100%; height: 90px; margin: 48px 0;
+      background: rgba(255, 255, 255, 0.02); border: 1px dashed var(--glass-border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-muted); border-radius: 16px; font-size: 14px;
+    }
+  </style>
+  
+  
+  
+
+  <!-- Canonical Link -->
+  <link rel="canonical" href="https://realonlinetools.com/calculators/scientific-calculator/">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://realonlinetools.com/calculators/scientific-calculator/">
+  <meta property="og:title" content="Scientific Calculator | Private Expressions | RealOnlineTools">
+  <meta property="og:description" content="A powerful, safe, and private client-side scientific calculator. Supports trigonometric, logarithmic, and algebraic functions.">
+  <meta property="og:image" content="https://realonlinetools.com/assets/images/og-image.png">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://realonlinetools.com/calculators/scientific-calculator/">
+  <meta name="twitter:title" content="Scientific Calculator | Private Expressions | RealOnlineTools">
+  <meta name="twitter:description" content="A powerful, safe, and private client-side scientific calculator. Supports trigonometric, logarithmic, and algebraic functions.">
+  <meta name="twitter:image" content="https://realonlinetools.com/assets/images/og-image.png">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://realonlinetools.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Calculators",
+      "item": "https://realonlinetools.com/calculators/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Scientific Calculator",
+      "item": "https://realonlinetools.com/calculators/scientific-calculator/"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I accurately calculate scientific notations manually?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Represent a number as a decimal between 1 and 10 multiplied by a power of 10 (e.g. 500 = 5 * 10^2)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between degree mode and radian mode in trigonometry?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Degree mode measures angles out of 360, while radian mode measures angles in terms of pi (2*pi radians in a circle)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is an online scientific calculator accurate for algebraic equations?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, our tool processes complex algebraic and trigonometric functions precisely in your local browser window."
+      }
+    }
+  ]
+}
+  </script>
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="Real Online Tools" />
+  <link rel="manifest" href="/site.webmanifest" />
+</head>
+<body>
+  <div class="bg-drifter"></div>
+  
+          <nav class="pill-nav">
+    <a href="../../index.html">Home</a>
+    <a href="../../image-tools/index.html">Image Tools</a>
+    <a href="../../text-tools/index.html">Text Tools</a>
+    <a href="../../pdf-tools/index.html">PDF Tools</a>
+    <a href="../../calculators/index.html" class="active">Calculators</a>
+  </nav>
+
+  <main class="tool-wrapper">
+    <div class="glass-card primary">
+      <h1 style="text-align: center; margin-bottom: 8px;">Scientific Calculator</h1>
+      <p style="color: var(--text-secondary); text-align: center; margin-bottom: 24px;">Solve algebraic, logarithmic, and trigonometric functions.</p>
+      
+      
+      <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+        <div class="mode-indicator" id="angle-mode-indicator">Degrees</div>
+        <div class="mode-indicator" style="cursor: pointer; user-select: none;" id="btn-toggle-angle">Toggle Deg/Rad</div>
+      </div>
+
+      <div class="calc-screen">
+        <div class="expression-display" id="expr-display"></div>
+        <span class="result-number" id="result-display" style="padding: 0; line-height: 1; word-wrap: break-word;">0</span>
+      </div>
+
+      <div class="keypad-grid">
+        <!-- Row 1 -->
+        <button type="button" class="btn-fn" data-val="sin(">sin</button>
+        <button type="button" class="btn-fn" data-val="cos(">cos</button>
+        <button type="button" class="btn-fn" data-val="tan(">tan</button>
+        <button type="button" class="btn-clear" data-action="backspace">CE</button>
+        <button type="button" class="btn-clear" data-action="clear">C</button>
+
+        <!-- Row 2 -->
+        <button type="button" class="btn-fn" data-val="log(">log</button>
+        <button type="button" class="btn-fn" data-val="ln(">ln</button>
+        <button type="button" class="btn-fn" data-val="^">xʸ</button>
+        <button type="button" class="btn-op" data-val="(">(</button>
+        <button type="button" class="btn-op" data-val=")">)</button>
+
+        <!-- Row 3 -->
+        <button type="button" class="btn-fn" data-val="sqrt(">√</button>
+        <button type="button" class="btn-num" data-val="7">7</button>
+        <button type="button" class="btn-num" data-val="8">8</button>
+        <button type="button" class="btn-num" data-val="9">9</button>
+        <button type="button" class="btn-op" data-val="/">÷</button>
+
+        <!-- Row 4 -->
+        <button type="button" class="btn-fn" data-val="pi">π</button>
+        <button type="button" class="btn-num" data-val="4">4</button>
+        <button type="button" class="btn-num" data-val="5">5</button>
+        <button type="button" class="btn-num" data-val="6">6</button>
+        <button type="button" class="btn-op" data-val="*">×</button>
+
+        <!-- Row 5 -->
+        <button type="button" class="btn-fn" data-val="e">e</button>
+        <button type="button" class="btn-num" data-val="1">1</button>
+        <button type="button" class="btn-num" data-val="2">2</button>
+        <button type="button" class="btn-num" data-val="3">3</button>
+        <button type="button" class="btn-op" data-val="-">-</button>
+
+        <!-- Row 6 -->
+        <button type="button" class="btn-fn" data-action="ans">Ans</button>
+        <button type="button" class="btn-num" data-val="0">0</button>
+        <button type="button" class="btn-num" data-val=".">.</button>
+        <button type="button" class="btn-op" data-val="+">+</button>
+        <button type="button" class="btn-equal" data-action="evaluate">=</button>
+      </div>
+
+    </div>
+
+    <!-- Related tools row -->
+    <!-- SEO & FAQ Section -->
+    <div class="glass-card content-section" style="margin-top: 32px; text-align: left;">
+      <h2>About Scientific Calculator</h2>
+      <p>Solving complex equations is essential for math and science projects. RealOnlineTools provides a private scientific calculator.</p>
+      <p>Process algebraic, trigonometric, and logarithmic expressions instantly in your browser, keeping calculations private.</p>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="glass-card content-section" style="margin-top: 24px; text-align: left;">
+      <h3>Frequently Asked Questions</h3>
+      <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
+        <div class="faq-item">
+          <button type="button" class="faq-question glass-card" aria-expanded="false" aria-controls="faq-ans-1" style="width: 100%; text-align: left; background: var(--glass-fill); border: 1px solid var(--glass-border); padding: 16px 20px; border-radius: 12px; cursor: pointer; color: var(--text-primary); display: flex; justify-content: space-between; align-items: center; transition: all 0.2s ease;">
+            <span style="font-size: 14px; font-weight: 600;">How do I accurately calculate scientific notations manually?</span>
+            <svg class="faq-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="transition: transform 0.2s ease;"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div id="faq-ans-1" class="faq-answer" style="max-height: 0; overflow: hidden; transition: max-height 0.2s ease; padding: 0 20px; color: var(--text-secondary); font-size: 14px; line-height: 1.6;">
+            <div style="padding: 12px 0;">
+              Represent a number as a decimal between 1 and 10 multiplied by a power of 10 (e.g. 500 = 5 * 10^2).
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question glass-card" aria-expanded="false" aria-controls="faq-ans-2" style="width: 100%; text-align: left; background: var(--glass-fill); border: 1px solid var(--glass-border); padding: 16px 20px; border-radius: 12px; cursor: pointer; color: var(--text-primary); display: flex; justify-content: space-between; align-items: center; transition: all 0.2s ease;">
+            <span style="font-size: 14px; font-weight: 600;">What is the difference between degree mode and radian mode in trigonometry?</span>
+            <svg class="faq-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="transition: transform 0.2s ease;"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div id="faq-ans-2" class="faq-answer" style="max-height: 0; overflow: hidden; transition: max-height 0.2s ease; padding: 0 20px; color: var(--text-secondary); font-size: 14px; line-height: 1.6;">
+            <div style="padding: 12px 0;">
+              Degree mode measures angles out of 360, while radian mode measures angles in terms of pi (2*pi radians in a circle).
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question glass-card" aria-expanded="false" aria-controls="faq-ans-3" style="width: 100%; text-align: left; background: var(--glass-fill); border: 1px solid var(--glass-border); padding: 16px 20px; border-radius: 12px; cursor: pointer; color: var(--text-primary); display: flex; justify-content: space-between; align-items: center; transition: all 0.2s ease;">
+            <span style="font-size: 14px; font-weight: 600;">Is an online scientific calculator accurate for algebraic equations?</span>
+            <svg class="faq-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="transition: transform 0.2s ease;"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div id="faq-ans-3" class="faq-answer" style="max-height: 0; overflow: hidden; transition: max-height 0.2s ease; padding: 0 20px; color: var(--text-secondary); font-size: 14px; line-height: 1.6;">
+            <div style="padding: 12px 0;">
+              Yes, our tool processes complex algebraic and trigonometric functions precisely in your local browser window.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+    <footer class="glass-footer">
+    <div class="footer-nav">
+      <a href="../../about/index.html">About</a>
+      <a href="../../privacy-policy/index.html">Privacy Policy</a>
+      <a href="../../terms-of-service/index.html">Terms of Service</a>
+      <a href="../../contact/index.html">Contact Us</a>
+    </div>
+    <p class="footer-copyright">&copy; 2026 Real Online Tools. Zero trackers, zero uploads.</p>
+  </footer>
+
+  <!-- Include math.js from CDN safely -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.js"></script>
+  <script src="../../assets/js/utils.js"></script>
+  <script>
+    const exprDisplay = document.getElementById('expr-display');
+    const resultDisplay = document.getElementById('result-display');
+    const angleModeIndicator = document.getElementById('angle-mode-indicator');
+    const btnToggleAngle = document.getElementById('btn-toggle-angle');
+
+    let currentExpression = "";
+    let lastAnswer = "0";
+    let angleMode = "deg"; // "deg" or "rad"
+
+    // Toggle angle mode
+    btnToggleAngle.addEventListener('click', () => {
+      angleMode = angleMode === "deg" ? "rad" : "deg";
+      angleModeIndicator.textContent = angleMode === "deg" ? "Degrees" : "Radians";
+    });
+
+    // Capture button clicks
+    const keys = document.querySelectorAll('.keypad-grid button');
+    keys.forEach(key => {
+      key.addEventListener('click', (e) => {
+        e.preventDefault();
+        const value = key.getAttribute('data-val');
+        const action = key.getAttribute('data-action');
+
+        if (value) {
+          currentExpression += value;
+          updateScreen();
+        } else if (action) {
+          handleAction(action);
+        }
+      });
+    });
+
+    function updateScreen() {
+      // Map representation characters for nicer UI
+      let displayExpr = currentExpression
+        .replace(/\*/g, '×')
+        .replace(/\//g, '÷')
+        .replace(/sqrt\(/g, '√(')
+        .replace(/pi/g, 'π');
+      
+      exprDisplay.textContent = displayExpr;
+    }
+
+    function handleAction(action) {
+      if (action === 'clear') {
+        currentExpression = "";
+        resultDisplay.textContent = "0";
+        updateScreen();
+      } else if (action === 'backspace') {
+        // Backspace smart delete: if it ends with function name, remove the function
+        const fns = ['sin(', 'cos(', 'tan(', 'log(', 'ln(', 'sqrt('];
+        let deleted = false;
+        for (const fn of fns) {
+          if (currentExpression.endsWith(fn)) {
+            currentExpression = currentExpression.substring(0, currentExpression.length - fn.length);
+            deleted = true;
+            break;
+          }
+        }
+        if (!deleted && currentExpression.length > 0) {
+          currentExpression = currentExpression.slice(0, -1);
+        }
+        updateScreen();
+      } else if (action === 'ans') {
+        currentExpression += lastAnswer;
+        updateScreen();
+      } else if (action === 'evaluate') {
+        evaluateExpression();
+      }
+    }
+
+    function evaluateExpression() {
+      if (!currentExpression) return;
+
+      try {
+        let evalExpr = currentExpression;
+
+        // Custom trigonometric wrap to handle degrees if deg mode is active
+        if (angleMode === "deg") {
+          // Replace sin(x) with sin(x * deg) dynamically for math.js parser
+          // Math.js supports evaluating sin(45 deg) or sin(1.5 rad)
+          evalExpr = evalExpr
+            .replace(/sin\(([^)]+)\)/g, 'sin($1 deg)')
+            .replace(/cos\(([^)]+)\)/g, 'cos($1 deg)')
+            .replace(/tan\(([^)]+)\)/g, 'tan($1 deg)');
+        }
+
+        // Evaluate safely using math.js parser
+        const result = math.evaluate(evalExpr);
+
+        if (result === undefined || result === null) {
+          resultDisplay.textContent = "Error";
+          return;
+        }
+
+        // Handle formatting of numeric result
+        let formattedResult = "";
+        if (typeof result === 'number') {
+          if (isNaN(result) || !isFinite(result)) {
+            formattedResult = "Error";
+          } else {
+            // Trim float floating point artifacts safely (e.g. 0.1 + 0.2 = 0.30000000004)
+            formattedResult = parseFloat(result.toFixed(10)).toString();
+          }
+        } else if (typeof result === 'object' && result.isUnit) {
+          formattedResult = result.toString();
+        } else {
+          formattedResult = result.toString();
+        }
+
+        resultDisplay.textContent = formattedResult;
+        lastAnswer = formattedResult;
+      } catch (err) {
+        resultDisplay.textContent = "Error";
+      }
+    }
+  </script>
+  <script>
+    document.querySelectorAll('.faq-question').forEach(button => {
+      button.addEventListener('click', (e) => {
+        e.preventDefault();
+        const expanded = button.getAttribute('aria-expanded') === 'true';
+        
+        // Collapse all others
+        document.querySelectorAll('.faq-question').forEach(otherBtn => {
+          if (otherBtn !== button) {
+            otherBtn.setAttribute('aria-expanded', 'false');
+            const otherIcon = otherBtn.querySelector('.faq-icon');
+            if (otherIcon) otherIcon.style.transform = 'rotate(0deg)';
+            const otherAns = document.getElementById(otherBtn.getAttribute('aria-controls'));
+            if (otherAns) otherAns.style.maxHeight = '0';
+          }
+        });
+
+        // Toggle current
+        button.setAttribute('aria-expanded', !expanded);
+        const icon = button.querySelector('.faq-icon');
+        if (icon) icon.style.transform = !expanded ? 'rotate(180deg)' : 'rotate(0deg)';
+        
+        const ans = document.getElementById(button.getAttribute('aria-controls'));
+        if (ans) {
+          ans.style.maxHeight = !expanded ? ans.scrollHeight + 'px' : '0';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

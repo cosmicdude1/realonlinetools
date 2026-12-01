@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4276549709926144"
+     crossorigin="anonymous"></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FS2C7XRF90"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-FS2C7XRF90');
+  </script><meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secure Random Number Generator | RealOnlineTools</title>
+  <meta name="description" content="Generate cryptographically secure random numbers or non-repeating lists. 100% private, client-side, using crypto.getRandomValues().">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/glass.css">
+  <link rel="stylesheet" href="../../assets/css/nav.css">
+  <style>
+    .tool-wrapper { max-width: 640px; margin: 64px auto; padding: 0 20px; }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 32px;
+    }
+    .input-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+    .input-group label { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .result-list-box {
+      margin-top: 24px;
+      padding: 20px;
+      border-radius: 16px;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      max-height: 200px;
+      overflow-y: auto;
+      display: none;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+    .random-badge {
+      background: var(--glass-fill-strong);
+      border: 1px solid var(--glass-border);
+      border-radius: 10px;
+      padding: 8px 16px;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .btn-generate {
+      background: var(--accent);
+      color: #0b0d12;
+      border: none;
+      padding: 16px 32px;
+      border-radius: 16px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 24px;
+      transition: all 0.2s ease;
+    }
+    .btn-generate:hover {
+      background: #9ab4ff;
+      transform: translateY(-1px);
+    }
+    .btn-generate:active {
+      transform: translateY(1px);
+    }
+    .content-section { margin-top: 48px; }
+    .content-section h2 { font-size: 20px; margin-bottom: 16px; color: var(--text-primary); }
+    .content-section h3 { font-size: 16px; margin-bottom: 8px; color: var(--text-primary); margin-top: 24px; }
+    .content-section p { color: var(--text-secondary); line-height: 1.6; font-size: 15px; margin-bottom: 16px; }
+    /* Related Tools Grid */
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .related-card {
+      text-decoration: none;
+      color: inherit;
+      padding: 16px;
+      text-align: center;
+      font-size: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: border-color 0.2s ease;
+    }
+    .ad-slot {
+      width: 100%; height: 90px; margin: 48px 0;
+      background: rgba(255, 255, 255, 0.02); border: 1px dashed var(--glass-border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-muted); border-radius: 16px; font-size: 14px;
+    }
+    /* Checkbox list style */
+    .checkbox-row {
+      display: flex; align-items: center; gap: 10px; margin-top: 10px;
+    }
+    .checkbox-row input {
+      width: 18px; height: 18px; cursor: pointer;
+    }
+  </style>
+  
+  
+  
+
+  <!-- Canonical Link -->
+  <link rel="canonical" href="https://realonlinetools.com/calculators/random-number-generator/">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://realonlinetools.com/calculators/random-number-generator/">
+  <meta property="og:title" content="Secure Random Number Generator | RealOnlineTools">
+  <meta property="og:description" content="Generate cryptographically secure random numbers or non-repeating lists. 100% private, client-side, using crypto.getRandomValues().">
+  <meta property="og:image" content="https://realonlinetools.com/assets/images/og-image.png">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://realonlinetools.com/calculators/random-number-generator/">
+  <meta name="twitter:title" content="Secure Random Number Generator | RealOnlineTools">
+  <meta name="twitter:description" content="Generate cryptographically secure random numbers or non-repeating lists. 100% private, client-side, using crypto.getRandomValues().">
+  <meta name="twitter:image" content="https://realonlinetools.com/assets/images/og-image.png">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://realonlinetools.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Calculators",
+      "item": "https://realonlinetools.com/calculators/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Random Number Generator",
+      "item": "https://realonlinetools.com/calculators/random-number-generator/"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I accurately calculate random numbers manually?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Generating truly random numbers manually is difficult, usually relying on dice rolls, coin flips, or physical lotteries."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between pseudo-random and cryptographically secure random numbers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pseudo-random numbers use algorithms starting from a seed, while cryptographically secure random numbers use system entropy to ensure unpredictability."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is an online random generator accurate for giveaways?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Our tool uses window.crypto.getRandomValues() to generate secure random outputs locally, keeping them private."
+      }
+    }
+  ]
+}
+  </script>
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="Real Online Tools" />
+  <link rel="manifest" href="/site.webmanifest" />
+</head>
+<body>
+  <div class="bg-drifter"></div>
+  
+          <nav class="pill-nav">
+    <a href="../../index.html">Home</a>
+    <a href="../../image-tools/index.html">Image Tools</a>
+    <a href="../../text-tools/index.html">Text Tools</a>
+    <a href="../../pdf-tools/index.html">PDF Tools</a>
+    <a href="../../calculators/index.html" class="active">Calculators</a>
+  </nav>
+
+  <main class="tool-wrapper">
+    <div class="glass-card primary" style="text-align: center;">
+      <h1 style="text-align: center; margin-bottom: 8px;">Random Number Generator</h1>
+      <p style="color: var(--text-secondary); text-align: center; margin-bottom: 24px;">Generate secure random numbers or lists.</p>
+      
+      <span class="result-label" id="result-label">Generated Number</span>
+      <span class="result-number" id="result-display">-</span>
+      
+      <div class="result-list-box" id="result-list">
+        <!-- Badge list will be injected here -->
+      </div>
+
+      <div class="calc-grid">
+        <!-- Min Input -->
+        <div class="input-group" style="text-align: left;">
+          <label>Minimum Value</label>
+          <input type="number" id="input-min" class="glass-input" placeholder="e.g. 1" value="1" style="padding: 10px 14px; font-size: 16px;">
+        </div>
+
+        <!-- Max Input -->
+        <div class="input-group" style="text-align: left;">
+          <label>Maximum Value</label>
+          <input type="number" id="input-max" class="glass-input" placeholder="e.g. 100" value="100" style="padding: 10px 14px; font-size: 16px;">
+        </div>
+
+        <!-- Multiple unique list toggle -->
+        <div style="grid-column: span 2; text-align: left; margin-top: 12px;">
+          <div class="checkbox-row">
+            <input type="checkbox" id="check-multiple" type="checkbox">
+            <label for="check-multiple" style="font-size: 14px; color: var(--text-secondary); cursor: pointer; user-select: none;">Generate multiple unique numbers (List mode)</label>
+          </div>
+        </div>
+
+        <!-- Count input for list mode -->
+        <div class="input-group" id="container-count" style="text-align: left; grid-column: span 2; display: none;">
+          <label>Amount of numbers to generate</label>
+          <input type="number" id="input-count" class="glass-input" placeholder="e.g. 5" value="5" min="1" style="padding: 10px 14px; font-size: 16px;">
+        </div>
+      </div>
+
+      <button type="button" class="btn-generate" id="btn-gen">Generate Random Number</button>
+    </div>
+
+    <!-- Related tools row -->
+    <!-- SEO & FAQ Section -->
+    <div class="glass-card content-section" style="margin-top: 32px; text-align: left;">
+      <h2>About Random Number Generator</h2>
+      <p>Generating unbiased random values is important for giveaways and research. RealOnlineTools provides a secure generator.</p>
+      <p>Generate random sequences or lists instantly in your browser, keeping your details private.</p>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="glass-card content-section" style="margin-top: 24px; text-align: left;">
+      <h3>Frequently Asked Questions</h3>
+      <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
+        <div class="faq-item">
+          <button type="button" class="faq-question glass-card" aria-expanded="false" aria-controls="faq-ans-1" style="width: 100%; text-align: left; background: var(--glass-fill); border: 1px solid var(--glass-border); padding: 16px 20px; border-radius: 12px; cursor: pointer; color: var(--text-primary); display: flex; justify-content: space-between; align-items: center; transition: all 0.2s ease;">
+            <span style="font-size: 14px; font-weight: 600;">How do I accurately calculate random numbers manually?</span>
+            <svg class="faq-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="transition: transform 0.2s ease;"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div id="faq-ans-1" class="faq-answer" style="max-height: 0; overflow: hidden; transition: max-height 0.2s ease; padding: 0 20px; color: var(--text-secondary); font-size: 14px; line-height: 1.6;">
+            <div style="padding: 12px 0;">
+              Generating truly random numbers manually is difficult, usually relying on dice rolls, coin flips, or physical lotteries.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question glass-card" aria-expanded="false" aria-controls="faq-ans-2" style="width: 100%; text-align: left; background: var(--glass-fill); border: 1px solid var(--glass-border); padding: 16px 20px; border-radius: 12px; cursor: pointer; color: var(--text-primary); display: flex; justify-content: space-between; align-items: center; transition: all 0.2s ease;">
+            <span style="font-size: 14px; font-weight: 600;">What is the difference between pseudo-random and cryptographically secure random numbers?</span>
+            <svg class="faq-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="transition: transform 0.2s ease;"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div id="faq-ans-2" class="faq-answer" style="max-height: 0; overflow: hidden; transition: max-height 0.2s ease; padding: 0 20px; color: var(--text-secondary); font-size: 14px; line-height: 1.6;">
+            <div style="padding: 12px 0;">
+              Pseudo-random numbers use algorithms starting from a seed, while cryptographically secure random numbers use system entropy to ensure unpredictability.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question glass-card" aria-expanded="false" aria-controls="faq-ans-3" style="width: 100%; text-align: left; background: var(--glass-fill); border: 1px solid var(--glass-border); padding: 16px 20px; border-radius: 12px; cursor: pointer; color: var(--text-primary); display: flex; justify-content: space-between; align-items: center; transition: all 0.2s ease;">
+            <span style="font-size: 14px; font-weight: 600;">Is an online random generator accurate for giveaways?</span>
+            <svg class="faq-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="transition: transform 0.2s ease;"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div id="faq-ans-3" class="faq-answer" style="max-height: 0; overflow: hidden; transition: max-height 0.2s ease; padding: 0 20px; color: var(--text-secondary); font-size: 14px; line-height: 1.6;">
+            <div style="padding: 12px 0;">
+              Yes. Our tool uses window.crypto.getRandomValues() to generate secure random outputs locally, keeping them private.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+    <footer class="glass-footer">
+    <div class="footer-nav">
+      <a href="../../about/index.html">About</a>
+      <a href="../../privacy-policy/index.html">Privacy Policy</a>
+      <a href="../../terms-of-service/index.html">Terms of Service</a>
+      <a href="../../contact/index.html">Contact Us</a>
+    </div>
+    <p class="footer-copyright">&copy; 2026 Real Online Tools. Zero trackers, zero uploads.</p>
+  </footer>
+
+  <script src="../../assets/js/utils.js"></script>
+  <script>
+    const inputMin = document.getElementById('input-min');
+    const inputMax = document.getElementById('input-max');
+    const checkMultiple = document.getElementById('check-multiple');
+    const containerCount = document.getElementById('container-count');
+    const inputCount = document.getElementById('input-count');
+    
+    const btnGen = document.getElementById('btn-gen');
+    const resultLabel = document.getElementById('result-label');
+    const resultDisplay = document.getElementById('result-display');
+    const resultList = document.getElementById('result-list');
+
+    // Toggle count display based on checkbox
+    checkMultiple.addEventListener('change', () => {
+      if (checkMultiple.checked) {
+        containerCount.style.display = 'block';
+        btnGen.textContent = "Generate List of Numbers";
+      } else {
+        containerCount.style.display = 'none';
+        btnGen.textContent = "Generate Random Number";
+      }
+    });
+
+    // Helper to get a cryptographically secure random number between [min, max]
+    function secureRandomInt(min, max) {
+      const range = max - min + 1;
+      if (range <= 0) return min;
+
+      // Create a 32-bit unsigned integer array
+      const arr = new Uint32Array(1);
+      
+      // Get secure random value
+      window.crypto.getRandomValues(arr);
+
+      // Map value uniformly onto the target range
+      // Using floating point division is safer than modulo to avoid modulo bias
+      const randomFloat = arr[0] / 0xffffffff; // [0, 1]
+      return Math.floor(randomFloat * range) + min;
+    }
+
+    function generate() {
+      const min = parseInt(inputMin.value);
+      const max = parseInt(inputMax.value);
+
+      if (isNaN(min) || isNaN(max)) {
+        showError("Invalid bounds");
+        return;
+      }
+
+      if (min > max) {
+        showError("Min cannot exceed Max");
+        return;
+      }
+
+      resultDisplay.style.color = ""; // Clear errors
+
+      if (checkMultiple.checked) {
+        const count = parseInt(inputCount.value);
+        if (isNaN(count) || count <= 0) {
+          showError("Enter a valid count");
+          return;
+        }
+
+        const rangeSize = max - min + 1;
+        if (count > rangeSize) {
+          showError("Count exceeds range size");
+          return;
+        }
+
+        // Generate unique numbers
+        const uniqueSet = new Set();
+        while (uniqueSet.size < count) {
+          uniqueSet.add(secureRandomInt(min, max));
+        }
+
+        const resultArr = Array.from(uniqueSet);
+        
+        // Output display
+        resultLabel.textContent = "Generated List";
+        resultDisplay.textContent = resultArr[0].toString(); // Put first in large display
+        
+        resultList.style.display = 'flex';
+        resultList.innerHTML = resultArr.map(n => `<span class="random-badge">${n}</span>`).join('');
+      } else {
+        // Single mode
+        const result = secureRandomInt(min, max);
+        resultLabel.textContent = "Generated Number";
+        resultDisplay.textContent = result.toString();
+        resultList.style.display = 'none';
+      }
+    }
+
+    function showError(msg) {
+      resultDisplay.textContent = "Error";
+      resultDisplay.style.color = "var(--accent-alt)";
+      resultList.style.display = 'flex';
+      resultList.innerHTML = `<span style="color:var(--text-muted);font-size:14px;">${msg}</span>`;
+    }
+
+    // Button trigger
+    btnGen.addEventListener('click', (e) => {
+      e.preventDefault();
+      generate();
+    });
+
+    // Run once on load
+    generate();
+  </script>
+  <script>
+    document.querySelectorAll('.faq-question').forEach(button => {
+      button.addEventListener('click', (e) => {
+        e.preventDefault();
+        const expanded = button.getAttribute('aria-expanded') === 'true';
+        
+        // Collapse all others
+        document.querySelectorAll('.faq-question').forEach(otherBtn => {
+          if (otherBtn !== button) {
+            otherBtn.setAttribute('aria-expanded', 'false');
+            const otherIcon = otherBtn.querySelector('.faq-icon');
+            if (otherIcon) otherIcon.style.transform = 'rotate(0deg)';
+            const otherAns = document.getElementById(otherBtn.getAttribute('aria-controls'));
+            if (otherAns) otherAns.style.maxHeight = '0';
+          }
+        });
+
+        // Toggle current
+        button.setAttribute('aria-expanded', !expanded);
+        const icon = button.querySelector('.faq-icon');
+        if (icon) icon.style.transform = !expanded ? 'rotate(180deg)' : 'rotate(0deg)';
+        
+        const ans = document.getElementById(button.getAttribute('aria-controls'));
+        if (ans) {
+          ans.style.maxHeight = !expanded ? ans.scrollHeight + 'px' : '0';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

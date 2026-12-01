@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4276549709926144"
+     crossorigin="anonymous"></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FS2C7XRF90"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-FS2C7XRF90');
+  </script><meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pro Sensitivity Recommender | Aim & Recoil Matrix | RealOnlineTools</title>
+  <meta name="description" content="Generate your complete Camera, ADS, and Gyroscope sensitivity matrix based on your smartphone hardware.">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/glass.css">
+  <link rel="stylesheet" href="../../assets/css/nav.css">
+  <style>
+    .tool-wrapper { max-width: 860px; margin: 64px auto; padding: 0 20px; }
+    .config-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+    .input-group { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+    .input-group label { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; padding-left: 4px; }
+    .glass-select {
+      background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 16px; padding: 16px 20px; color: var(--text-primary);
+      font-size: 16px; font-weight: 500; font-family: inherit; outline: none; width: 100%;
+      appearance: none; cursor: pointer;
+      background-image: url('data:image/svg+xml;utf8,<svg fill="%23ffffff" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/></svg>');
+      background-repeat: no-repeat; background-position: right 16px top 50%;
+    }
+    .glass-select option { background: var(--bg-base); color: var(--text-primary); }
+    .glass-select:focus { border-color: var(--accent); background: rgba(0, 0, 0, 0.5); }
+    /* Results Dashboard & Tabs */
+    .results-panel {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 24px;
+      padding: 32px;
+      margin-top: 32px;
+    }
+    .results-header {
+      text-align: center; margin-bottom: 24px; color: var(--text-primary);
+      font-size: 20px; font-weight: 700;
+    }
+    .tabs-container {
+      display: flex; gap: 8px; margin-bottom: 24px;
+      background: rgba(0,0,0,0.2); padding: 8px; border-radius: 16px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tabs-container::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex: 1; padding: 12px 16px; background: transparent; border: none;
+      color: var(--text-secondary); border-radius: 12px; cursor: pointer;
+      transition: all 0.2s ease; white-space: nowrap; font-weight: 600; font-size: 14px;
+    }
+    .tab-btn:hover { color: var(--text-primary); }
+    .tab-btn.active {
+      background: var(--glass-fill); color: var(--text-primary);
+      border: 1px solid var(--glass-border); box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .scope-card {
+      background: rgba(0,0,0,0.3);
+      border: 1px solid rgba(255,255,255,0.03);
+      border-radius: 16px;
+      padding: 20px 12px;
+      text-align: center;
+      transition: transform 0.2s ease;
+    }
+    .scope-card:hover { transform: translateY(-2px); border-color: rgba(255,255,255,0.1); }
+    .scope-val { font-size: 28px; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+    .scope-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; line-height: 1.4; }
+    /* Content Section */
+    .content-section { margin-top: 48px; text-align: left; }
+    .content-section h2 { font-size: 24px; margin-bottom: 24px; color: var(--text-primary); }
+    .info-block { margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .info-block:last-child { border-bottom: none; }
+    .info-block h3 { font-size: 18px; color: var(--accent); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    .info-block p { color: var(--text-secondary); line-height: 1.6; font-size: 15px; margin-bottom: 12px; }
+    .info-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .info-list li { color: var(--text-muted); font-size: 14px; position: relative; padding-left: 16px; }
+    .info-list li::before { content: "•"; position: absolute; left: 0; color: var(--accent); }
+    @media (max-width: 700px) {
+      .config-grid { grid-template-columns: 1fr; }
+      .matrix-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+  <!-- FAQ Schema -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How accurate is the conversion between games?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The calculator translates aim sensitivity configurations using engine-specific scaling ratios. For example, Call of Duty Mobile sensitivity is scaled by a factor of 1.4, while Free Fire MAX scales by 0.8. While these coefficients provide an accurate starting point, actual in-game feel can vary depending on personal preference and device screen size."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which games/titles does this support converting between?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The recommender currently supports BGMI / PUBG Mobile, Call of Duty Mobile, and Free Fire MAX."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How are gyroscope sensitivities converted differently between games?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Gyroscope calculations differ significantly depending on the selected title's mechanics. When converting, Call of Duty Mobile scales base gyroscope sensitivities down by a factor of 0.8 to align with its faster rotation speed, whereas Free Fire MAX disables gyroscope conversions entirely (setting them to 0) since its engine does not support a dedicated scope-based gyroscope settings matrix in the same manner."
+      }
+    }
+  ]
+}
+  </script>
+
+  <!-- Canonical Link -->
+  <link rel="canonical" href="https://realonlinetools.com/calculators/sensitivity-converter/">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://realonlinetools.com/calculators/sensitivity-converter/">
+  <meta property="og:title" content="Pro Sensitivity Recommender | Aim & Recoil Matrix | RealOnlineTools">
+  <meta property="og:description" content="Generate your complete Camera, ADS, and Gyroscope sensitivity matrix based on your smartphone hardware.">
+  <meta property="og:image" content="https://realonlinetools.com/assets/images/og-image.png">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://realonlinetools.com/calculators/sensitivity-converter/">
+  <meta name="twitter:title" content="Pro Sensitivity Recommender | Aim & Recoil Matrix | RealOnlineTools">
+  <meta name="twitter:description" content="Generate your complete Camera, ADS, and Gyroscope sensitivity matrix based on your smartphone hardware.">
+  <meta name="twitter:image" content="https://realonlinetools.com/assets/images/og-image.png">
+  <!-- Breadcrumb Schema -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://realonlinetools.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Calculators",
+      "item": "https://realonlinetools.com/calculators/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Pro Sensitivity Recommender",
+      "item": "https://realonlinetools.com/calculators/sensitivity-converter/"
+    }
+  ]
+}
+  </script>
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="Real Online Tools" />
+  <link rel="manifest" href="/site.webmanifest" />
+</head>
+<body>
+
+  <div class="bg-drifter"></div>
+
+          <nav class="pill-nav">
+    <a href="../../index.html">Home</a>
+    <a href="../../image-tools/index.html">Image Tools</a>
+    <a href="../../text-tools/index.html">Text Tools</a>
+    <a href="../../pdf-tools/index.html">PDF Tools</a>
+    <a href="../../calculators/index.html" class="active">Calculators</a>
+  </nav>
+
+  <main class="tool-wrapper">
+    <div class="glass-card primary">
+      
+      <div style="text-align: center; margin-bottom: 32px;">
+        <h1 style="font-size: 32px; font-weight: 700; margin-bottom: 8px;">Hardware AI Recommender</h1>
+        <p style="color: var(--text-secondary); font-size: 15px;">Optimize your entire aim matrix based on your phone's processor.</p>
+      </div>
+
+      <div class="config-grid">
+        <div class="input-group">
+          <label>Game Title</label>
+          <select id="sel-game" class="glass-select">
+            <option value="bgmi">BGMI / PUBG Mobile</option>
+            <option value="codm">Call of Duty Mobile</option>
+            <option value="ff">Free Fire MAX</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label>Device Tier (Processor/Price)</label>
+          <select id="sel-tier" class="glass-select">
+            <option value="budget">Budget (Under ₹15k)</option>
+            <option value="mid">Mid-Range (₹15k-₹35k)</option>
+            <option value="flagship" selected>Flagship (₹40k+)</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label>Average FPS</label>
+          <select id="sel-fps" class="glass-select">
+            <option value="30">30 - 40 FPS (Choppy)</option>
+            <option value="60" selected>60 FPS (Standard)</option>
+            <option value="90">90 - 120 FPS (Ultra Smooth)</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label>Your Playstyle</label>
+          <select id="sel-style" class="glass-select">
+            <option value="assault">Aggressive (Close Quarters)</option>
+            <option value="balanced" selected>Balanced (Mid-Range Spray)</option>
+            <option value="sniper">Sniper / Support (Long Range)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Live Generated Results -->
+      <div class="results-panel">
+        <div class="results-header" id="res-header">Recommended Matrix</div>
+        
+        <div class="tabs-container" id="tabs">
+          <button class="tab-btn active" data-target="cam">Camera</button>
+          <button class="tab-btn" data-target="ads">ADS</button>
+          <button class="tab-btn" data-target="gyro">Gyroscope</button>
+          <button class="tab-btn" data-target="ads-gyro">ADS Gyroscope</button>
+        </div>
+
+        <div class="matrix-grid" id="matrix-container">
+          <!-- JS will inject scope cards here -->
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SEO & FAQ Section -->
+    <div class="glass-card content-section" style="margin-top: 32px; text-align: left;">
+      <h2>Understanding the Matrix</h2>
+      
+      <div class="info-block">
+        <h3>1. Camera Sensitivity</h3>
+        <p>Controls how fast the camera moves when you're not firing. Affects looking around, tracking enemies, and scanning while moving. <strong>Does NOT control recoil.</strong></p>
+      </div>
+
+      <div class="info-block">
+        <h3>2. ADS Sensitivity (Aim Down Sight)</h3>
+        <p>Controls recoil when firing without gyroscope. If you don't use gyro, this becomes your most important setting for spray control.</p>
+      </div>
+
+      <div class="info-block">
+        <h3>3. Gyroscope Sensitivity</h3>
+        <p>Controls how much the aim moves when you tilt your phone. This is the main factor for achieving zero recoil if you play with gyro sensors enabled.</p>
+      </div>
+
+      <div class="info-block" style="border:none; padding:0;">
+        <h3>4. ADS Gyroscope Sensitivity</h3>
+        <p>Controls gyro movement specifically while firing and aiming down sights. Some players keep it identical to base Gyroscope, while others fine-tune it separately for heavier recoil guns.</p>
+      </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="glass-card content-section" style="margin-top: 24px; text-align: left;">
+      <h3>Frequently Asked Questions</h3>
+      <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
+        <div class="faq-item">
+          <button type="button" class="faq-question glass-card" aria-expanded="false" aria-controls="faq-ans-1" style="width: 100%; text-align: left; background: var(--glass-fill); border: 1px solid var(--glass-border); padding: 16px 20px; border-radius: 12px; cursor: pointer; color: var(--text-primary); display: flex; justify-content: space-between; align-items: center; transition: all 0.2s ease;">
+            <span style="font-size: 14px; font-weight: 600;">How accurate is the conversion between games?</span>
+            <svg class="faq-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="transition: transform 0.2s ease;"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div id="faq-ans-1" class="faq-answer" style="max-height: 0; overflow: hidden; transition: max-height 0.2s ease; padding: 0 20px; color: var(--text-secondary); font-size: 14px; line-height: 1.6;">
+            <div style="padding: 12px 0;">
+              The calculator translates aim sensitivity configurations using engine-specific scaling ratios. For example, Call of Duty Mobile sensitivity is scaled by a factor of 1.4, while Free Fire MAX scales by 0.8. While these coefficients provide an accurate starting point, actual in-game feel can vary depending on personal preference and device screen size.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question glass-card" aria-expanded="false" aria-controls="faq-ans-2" style="width: 100%; text-align: left; background: var(--glass-fill); border: 1px solid var(--glass-border); padding: 16px 20px; border-radius: 12px; cursor: pointer; color: var(--text-primary); display: flex; justify-content: space-between; align-items: center; transition: all 0.2s ease;">
+            <span style="font-size: 14px; font-weight: 600;">Which games/titles does this support converting between?</span>
+            <svg class="faq-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="transition: transform 0.2s ease;"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div id="faq-ans-2" class="faq-answer" style="max-height: 0; overflow: hidden; transition: max-height 0.2s ease; padding: 0 20px; color: var(--text-secondary); font-size: 14px; line-height: 1.6;">
+            <div style="padding: 12px 0;">
+              The recommender currently supports BGMI / PUBG Mobile, Call of Duty Mobile, and Free Fire MAX.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question glass-card" aria-expanded="false" aria-controls="faq-ans-3" style="width: 100%; text-align: left; background: var(--glass-fill); border: 1px solid var(--glass-border); padding: 16px 20px; border-radius: 12px; cursor: pointer; color: var(--text-primary); display: flex; justify-content: space-between; align-items: center; transition: all 0.2s ease;">
+            <span style="font-size: 14px; font-weight: 600;">How are gyroscope sensitivities converted differently between games?</span>
+            <svg class="faq-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="transition: transform 0.2s ease;"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div id="faq-ans-3" class="faq-answer" style="max-height: 0; overflow: hidden; transition: max-height 0.2s ease; padding: 0 20px; color: var(--text-secondary); font-size: 14px; line-height: 1.6;">
+            <div style="padding: 12px 0;">
+              Gyroscope calculations differ significantly depending on the selected title's mechanics. When converting, Call of Duty Mobile scales base gyroscope sensitivities down by a factor of 0.8 to align with its faster rotation speed, whereas Free Fire MAX disables gyroscope conversions entirely (setting them to 0) since its engine does not support a dedicated scope-based gyroscope settings matrix in the same manner.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+    <footer class="glass-footer">
+    <div class="footer-nav">
+      <a href="../../about/index.html">About</a>
+      <a href="../../privacy-policy/index.html">Privacy Policy</a>
+      <a href="../../terms-of-service/index.html">Terms of Service</a>
+      <a href="../../contact/index.html">Contact Us</a>
+    </div>
+    <p class="footer-copyright">&copy; 2026 Real Online Tools. Zero trackers, zero uploads.</p>
+  </footer>
+
+  <script>
+    // Scopes to display
+    const scopes = [
+      { id: 'tpp', label: 'TPP No Scope' },
+      { id: 'fpp', label: 'FPP No Scope' },
+      { id: 'red', label: 'Red Dot / Holo' },
+      { id: 'x2', label: '2x Scope' },
+      { id: 'x3', label: '3x Scope' },
+      { id: 'x4', label: '4x Scope (VSS)' },
+      { id: 'x6', label: '6x Scope' },
+      { id: 'x8', label: '8x Scope' }
+    ];
+
+    // Baseline stats for a Flagship 60FPS setup (BGMI Standard)
+    const baseStats = {
+      cam:      { tpp: 120, fpp: 104, red: 50, x2: 30, x3: 22, x4: 14, x6: 10, x8: 8 },
+      ads:      { tpp: 115, fpp: 100, red: 45, x2: 28, x3: 20, x4: 15, x6: 10, x8: 8 },
+      gyro:     { tpp: 300, fpp: 300, red: 300, x2: 300, x3: 250, x4: 200, x6: 80, x8: 60 },
+      'ads-gyro': { tpp: 300, fpp: 300, red: 300, x2: 300, x3: 250, x4: 200, x6: 80, x8: 60 }
+    };
+
+    let currentMatrix = {};
+    let activeTab = 'cam';
+
+    // Initialize Event Listeners
+    const inputs = ['sel-game', 'sel-tier', 'sel-fps', 'sel-style'];
+    inputs.forEach(id => document.getElementById(id).addEventListener('change', generateMatrix));
+
+    const tabs = document.querySelectorAll('.tab-btn');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', (e) => {
+        tabs.forEach(t => t.classList.remove('active'));
+        e.target.classList.add('active');
+        activeTab = e.target.dataset.target;
+        renderGrid();
+      });
+    });
+
+    function generateMatrix() {
+      const game = document.getElementById('sel-game').value;
+      const tier = document.getElementById('sel-tier').value;
+      const fps = document.getElementById('sel-fps').value;
+      const style = document.getElementById('sel-style').value;
+      
+      const header = document.getElementById('res-header');
+      const textTier = document.getElementById('sel-tier').options[document.getElementById('sel-tier').selectedIndex].text.split(' ')[0];
+      header.textContent = `Optimized Matrix for ${textTier} (${fps} FPS)`;
+
+      // Deep copy base stats
+      currentMatrix = JSON.parse(JSON.stringify(baseStats));
+
+      // Calculate logic for every category and scope
+      for (const category in currentMatrix) {
+        for (const scope in currentMatrix[category]) {
+          let val = currentMatrix[category][scope];
+
+          // 1. Hardware Tier (Cheaper = higher touch sens needed, lower gyro capability)
+          if (tier === 'budget') {
+            if (category === 'cam' || category === 'ads') val *= 1.25;
+            if (category.includes('gyro')) val *= 0.70;
+          } else if (tier === 'mid') {
+            if (category === 'cam' || category === 'ads') val *= 1.10;
+            if (category.includes('gyro')) val *= 0.85;
+          }
+
+          // 2. FPS Adjustment
+          if (fps === '30') {
+            if (category === 'cam' || category === 'ads') val *= 1.15;
+          } else if (fps === '90') {
+            if (category === 'cam' || category === 'ads') val *= 0.90;
+            if (category.includes('gyro')) val *= 1.10;
+          }
+
+          // 3. Playstyle
+          if (style === 'assault') {
+            val *= 1.15; // Faster overall
+          } else if (style === 'sniper') {
+            if (['x4', 'x6', 'x8'].includes(scope)) val *= 0.75; // Slower long range
+          }
+
+          // 4. Game Engine Scaling
+          if (game === 'codm') {
+            if (category === 'cam' || category === 'ads') val *= 1.4;
+            if (category.includes('gyro')) val *= 0.8;
+          } else if (game === 'ff') {
+            if (category === 'cam' || category === 'ads') val *= 0.8;
+            if (category.includes('gyro')) val = 0; // FF gyro rarely used this way
+          }
+
+          // Constraints
+          val = Math.round(val);
+          if (category.includes('gyro')) {
+            if (val > 400) val = 400;
+          } else {
+            if (val > 300) val = 300;
+          }
+          if (val < 1) val = 1;
+          if (game === 'ff' && category.includes('gyro')) val = 0;
+
+          currentMatrix[category][scope] = val;
+        }
+      }
+
+      renderGrid();
+    }
+
+    function renderGrid() {
+      const container = document.getElementById('matrix-container');
+      container.innerHTML = '';
+
+      scopes.forEach(scope => {
+        let val = currentMatrix[activeTab][scope.id];
+        
+        const card = document.createElement('div');
+        card.className = 'scope-card';
+        card.innerHTML = `
+          <div class="scope-val">${val}</div>
+          <div class="scope-label">${scope.label}</div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // Init
+    generateMatrix();
+  </script>
+  <script>
+    document.querySelectorAll('.faq-question').forEach(button => {
+      button.addEventListener('click', (e) => {
+        e.preventDefault();
+        const expanded = button.getAttribute('aria-expanded') === 'true';
+        
+        // Collapse all others
+        document.querySelectorAll('.faq-question').forEach(otherBtn => {
+          if (otherBtn !== button) {
+            otherBtn.setAttribute('aria-expanded', 'false');
+            const otherIcon = otherBtn.querySelector('.faq-icon');
+            if (otherIcon) otherIcon.style.transform = 'rotate(0deg)';
+            const otherAns = document.getElementById(otherBtn.getAttribute('aria-controls'));
+            if (otherAns) otherAns.style.maxHeight = '0';
+          }
+        });
+
+        // Toggle current
+        button.setAttribute('aria-expanded', !expanded);
+        const icon = button.querySelector('.faq-icon');
+        if (icon) icon.style.transform = !expanded ? 'rotate(180deg)' : 'rotate(0deg)';
+        
+        const ans = document.getElementById(button.getAttribute('aria-controls'));
+        if (ans) {
+          ans.style.maxHeight = !expanded ? ans.scrollHeight + 'px' : '0';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
