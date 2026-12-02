@@ -6,7 +6,7 @@
   height: 100vh;
   z-index: -2;
   background-color: var(--bg-base);
-  background-image: url('../bg-fluid.webp');
+  background-image: url('../bg-fluid-1920.webp');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -337,6 +337,10 @@ html::before {
 }
 
 @media (max-width: 768px) {
+  .bg-drifter {
+    background-image: url('../bg-fluid-1080.webp');
+  }
+
   /* Reset spacing and widths of wrappers on mobile */
   .tool-wrapper,
   .category-wrapper,
