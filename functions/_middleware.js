@@ -1,14 +1,90 @@
 /**
  * Cloudflare Pages Function Middleware
- * 
- * Intercepts requests at Cloudflare's edge to inject an 'X-Robots-Tag: noindex'
- * header when pages are requested via any '*.pages.dev' staging/preview domain.
- * This prevents search engines from indexing pages on pages.dev, while keeping
- * the primary production domain 'realonlinetools.com' clean and unaffected.
+ *
+ * 1. Denies direct HTTP access to non-site configuration, tooling, and
+ *    documentation paths with a 404 + X-Robots-Tag: noindex response.
+ * 2. Injects 'X-Robots-Tag: noindex' header when pages are requested via any
+ *    '*.pages.dev' staging/preview domain, keeping 'realonlinetools.com' clean.
  */
+
+const BLOCKED_PREFIXES = [
+  '/package.json',
+  '/package-lock.json',
+  '/wrangler.toml',
+  '/functions',
+  '/.git',
+  '/.gitignore',
+  '/.gitattributes',
+  '/.wrangler',
+  '/_redirects',
+  '/_headers',
+  '/node_modules',
+  '/scripts',
+  '/tests',
+  '/_backups',
+  '/readme',
+  '/readme.txt',
+  '/agents.md',
+  '/gemini.md',
+  '/favicon.zip',
+];
+
+function decodePathname(pathname) {
+  let decoded = pathname;
+  for (let i = 0; i < 2; i++) {
+    try {
+      const next = decodeURIComponent(decoded);
+      if (next === decoded) break;
+      decoded = next;
+    } catch {
+      decoded = decoded.replace(/%([0-9a-fA-F]{2})/g, (_, hex) => {
+        const code = parseInt(hex, 16);
+        return code < 128 ? String.fromCharCode(code) : `%${hex}`;
+      });
+      break;
+    }
+  }
+  return decoded;
+}
+
+function normalizePath(pathname) {
+  const decoded = decodePathname(pathname).replace(/\\/g, '/').replace(/\/{2,}/g, '/');
+  const parts = [];
+  for (const segment of decoded.split('/')) {
+    if (!segment || segment === '.') continue;
+    if (segment === '..') {
+      parts.pop();
+    } else {
+      parts.push(segment.toLowerCase());
+    }
+  }
+  return '/' + parts.join('/');
+}
+
+function isBlockedPath(pathname) {
+  const normalized = normalizePath(pathname);
+  if (normalized.endsWith('.md')) {
+    return true;
+  }
+  return BLOCKED_PREFIXES.some(
+    (prefix) => normalized === prefix || normalized.startsWith(prefix + '/')
+  );
+}
+
 export async function onRequest(context) {
   const { request, next } = context;
   const url = new URL(request.url);
+
+  if (isBlockedPath(url.pathname)) {
+    return new Response('Not Found', {
+      status: 404,
+      headers: {
+        'Content-Type': 'text/plain; charset=utf-8',
+        'X-Robots-Tag': 'noindex',
+      },
+    });
+  }
+
   const response = await next();
 
   // Check if the request is on any staging/preview *.pages.dev hostname
