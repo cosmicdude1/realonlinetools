@@ -120,30 +120,24 @@ function fitTextToContainer(element) {
   // Reset font size to let the default CSS apply (maximum size)
   element.style.fontSize = '';
 
-  let currentSize = parseFloat(window.getComputedStyle(element).fontSize) || 96;
   const minSize = 28;
+  const startSize = parseFloat(window.getComputedStyle(element).fontSize) || 96;
 
-  // Step 1: Shrink font-size until it fits, down to the minSize
-  while (element.scrollWidth > availableWidth && currentSize > minSize) {
-    currentSize -= 2;
-    element.style.fontSize = currentSize + 'px';
-  }
+  if (availableWidth > 0) {
+    // Step 1: Compute fitting font-size in O(1) to avoid multi-step reflow loops
+    shrinkToFit(element, availableWidth, startSize, minSize);
 
-  // Step 2: If it still overflows at the minimum font size, apply abbreviation
-  if (element.scrollWidth > availableWidth) {
-    const parsed = parseFormattedNumber(originalText);
-    if (parsed.isValid) {
-      const abbrValue = abbreviateNumber(parsed.val);
-      element.textContent = parsed.prefix + abbrValue + parsed.suffix;
-      
-      // Reset font size back to maximum for the short abbreviated text
-      element.style.fontSize = '';
-      currentSize = parseFloat(window.getComputedStyle(element).fontSize) || 96;
-      
-      // Verify the abbreviated text fits (it should, but safety check)
-      while (element.scrollWidth > availableWidth && currentSize > minSize) {
-        currentSize -= 2;
-        element.style.fontSize = currentSize + 'px';
+    // Step 2: If it still overflows at the minimum font size, apply abbreviation
+    if (element.scrollWidth > availableWidth) {
+      const parsed = parseFormattedNumber(originalText);
+      if (parsed.isValid) {
+        const abbrValue = abbreviateNumber(parsed.val);
+        element.textContent = parsed.prefix + abbrValue + parsed.suffix;
+
+        // Reset font size back to maximum for the short abbreviated text
+        element.style.fontSize = '';
+        const abbrStartSize = parseFloat(window.getComputedStyle(element).fontSize) || startSize;
+        shrinkToFit(element, availableWidth, abbrStartSize, minSize);
       }
     }
   }
@@ -154,6 +148,26 @@ function fitTextToContainer(element) {
   // Restore original display styles
   element.style.whiteSpace = originalWhiteSpace;
   element.style.display = originalDisplay;
+}
+
+/**
+ * Estimates the target font size in one ratio step instead of stepping -2px per reflow,
+ * falling back to at most 1-2 fine corrections if subpixel kerning overflows slightly.
+ */
+function shrinkToFit(element, availableWidth, startSize, minSize) {
+  const initialWidth = element.scrollWidth;
+  if (initialWidth <= availableWidth || initialWidth <= 0) return;
+
+  let targetSize = Math.max(
+    minSize,
+    Math.min(startSize, Math.floor((startSize * availableWidth) / initialWidth))
+  );
+  element.style.fontSize = targetSize + 'px';
+
+  while (element.scrollWidth > availableWidth && targetSize > minSize) {
+    targetSize = Math.max(minSize, targetSize - 2);
+    element.style.fontSize = targetSize + 'px';
+  }
 }
 
 /**
