@@ -139,9 +139,12 @@
       
       <button id="btn-compare" class="btn-action" style="width: 100%;">Compare Text</button>
       <button id="btn-copy" class="btn-preset" style="width: 100%; margin-top: 10px;">Copy Result</button>
+      <p id="copy-status" role="status" aria-live="polite" style="min-height: 20px; margin-top: 8px; font-size: 13px; color: var(--text-secondary); text-align: center;"></p>
 
         <script>
-        // Add this logic to your existing script tag
+        let hasDiffResult = false;
+        const copyStatus = document.getElementById('copy-status');
+
       document.getElementById('btn-compare').onclick = () => {
         const a = document.getElementById('text-a').value;
         const b = document.getElementById('text-b').value;
@@ -162,7 +165,30 @@
             span.textContent = part.value;
             output.appendChild(span);
         });
+        hasDiffResult = true;
+        copyStatus.textContent = '';
         };
+
+      document.getElementById('btn-copy').onclick = async () => {
+        const output = document.getElementById('diff-output');
+        const text = hasDiffResult ? output.textContent : '';
+        if (!text) {
+          copyStatus.style.color = 'var(--text-secondary)';
+          copyStatus.textContent = 'Nothing to copy — compare two texts first.';
+          return;
+        }
+        try {
+          if (!navigator.clipboard || typeof navigator.clipboard.writeText !== 'function') {
+            throw new Error('Clipboard API unavailable');
+          }
+          await navigator.clipboard.writeText(text);
+          copyStatus.style.color = 'var(--success)';
+          copyStatus.textContent = 'Copied to clipboard.';
+        } catch (err) {
+          copyStatus.style.color = 'var(--danger)';
+          copyStatus.textContent = 'Copy failed — please copy manually.';
+        }
+      };
         </script>
       
       <div id="diff-output" style="margin-top: 24px;">Output will appear here...</div>
