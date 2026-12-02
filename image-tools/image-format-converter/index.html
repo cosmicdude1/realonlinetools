@@ -228,7 +228,7 @@
       
       document.getElementById('btn-process').onclick = async () => {
         const format = document.getElementById('format-select').value;
-        const zipMap = {};
+        const zipEntries = [];
         
         for (const file of files) {
           const img = await ImageUtils.readFile(file);
@@ -237,9 +237,10 @@
           
           const blob = await new Promise(r => canvas.toBlob(r, format));
           const ext = format.split('/')[1].replace('jpeg', 'jpg');
-          zipMap[`converted-${file.name.split('.')[0]}.${ext}`] = blob;
+          const baseName = file.name.replace(/\.[^/.]+$/, "");
+          zipEntries.push([`converted-${baseName}.${ext}`, blob]);
         }
-        ImageUtils.exportZip(zipMap);
+        ImageUtils.exportZip(zipEntries);
       };
     });
   </script>

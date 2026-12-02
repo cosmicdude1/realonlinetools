@@ -414,10 +414,19 @@
         } else {
           // Batch processing to ZIP
           const zip = new JSZip();
+          const usedNamesLower = new Set();
           for (let i = 0; i < rawFiles.length; i++) {
             btnProcess.textContent = `Compressing ${i + 1} of ${rawFiles.length}...`;
             const compressedFile = await imageCompression(rawFiles[i], options);
-            zip.file(`optimized-${rawFiles[i].name.replace(/\.[^/.]+$/, "")}.${ext}`, compressedFile);
+            const base = `optimized-${rawFiles[i].name.replace(/\.[^/.]+$/, "")}`;
+            let candidate = `${base}.${ext}`;
+            let suffix = 2;
+            while (usedNamesLower.has(candidate.toLowerCase())) {
+              candidate = `${base}-${suffix}.${ext}`;
+              suffix++;
+            }
+            usedNamesLower.add(candidate.toLowerCase());
+            zip.file(candidate, compressedFile);
           }
           
           btnProcess.textContent = 'Zipping files...';

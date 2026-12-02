@@ -19,11 +19,28 @@ const ImageUtils = {
     });
   },
 
-  // ZIP Export Helper
-  exportZip: async (blobMap, zipName = 'processed-images.zip') => {
+  // Generate a case-insensitive unique filename inside a ZIP archive
+  getUniqueZipName: (usedLowerSet, rawName) => {
+    const lastDot = rawName.lastIndexOf('.');
+    const base = lastDot > 0 ? rawName.slice(0, lastDot) : rawName;
+    const ext = lastDot > 0 ? rawName.slice(lastDot) : '';
+    let candidate = rawName;
+    let counter = 2;
+    while (usedLowerSet.has(candidate.toLowerCase())) {
+      candidate = `${base}-${counter}${ext}`;
+      counter++;
+    }
+    usedLowerSet.add(candidate.toLowerCase());
+    return candidate;
+  },
+
+  // ZIP Export Helper (accepts array of [name, blob] pairs or plain object map)
+  exportZip: async (blobEntries, zipName = 'processed-images.zip') => {
     const zip = new JSZip();
-    for (const [name, blob] of Object.entries(blobMap)) {
-      zip.file(name, blob);
+    const usedLower = new Set();
+    const entries = Array.isArray(blobEntries) ? blobEntries : Object.entries(blobEntries);
+    for (const [name, blob] of entries) {
+      zip.file(ImageUtils.getUniqueZipName(usedLower, name), blob);
     }
     const content = await zip.generateAsync({ type: 'blob' });
     const url = URL.createObjectURL(content);
