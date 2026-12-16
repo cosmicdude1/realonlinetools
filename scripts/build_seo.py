@@ -41,9 +41,9 @@ CATEGORY_INTRO = {
 <p>Every image tool on RealOnlineTools runs entirely inside your browser using the HTML5 Canvas API. Your photos are decoded, edited and re-encoded on your own device, so personal pictures, ID scans and client work are never sent to a server. That also makes the tools fast: there is no upload or download queue, even for large batches.</p>
 <h2>Which image tool do you need?</h2>
 <ul>
-<li><strong>File too large for a form or email?</strong> Use the <a href="/image-tools/image-compressor/">Image Compressor</a> and set an exact target such as <a href="/image-tools/compress-image-to-20kb/">20KB</a>, <a href="/image-tools/compress-image-to-50kb/">50KB</a>, <a href="/image-tools/compress-image-to-100kb/">100KB</a> or <a href="/image-tools/compress-image-to-200kb/">200KB</a> — or a range like <a href="/image-tools/compress-image-50kb-to-100kb/">50–100KB</a> for forms with a minimum size.</li>
-<li><strong>Need specific pixel dimensions?</strong> The <a href="/image-tools/image-resizer/">Image Resizer</a> sets exact width and height.</li>
-<li><strong>Wrong shape?</strong> The <a href="/image-tools/image-cropper/">Image Cropper</a> handles 1:1, 16:9, 4:5, 9:16 and free-form crops.</li>
+<li><strong>File too large for a form or email?</strong> Use the <a href="/image-tools/image-compressor/">Image Compressor</a> and set an exact target such as <a href="/image-tools/compress-image-to-20kb/">20KB</a>, <a href="/image-tools/compress-image-to-50kb/">50KB</a>, <a href="/image-tools/compress-image-to-100kb/">100KB</a> or <a href="/image-tools/compress-image-to-200kb/">200KB</a> — or a range like <a href="/image-tools/compress-image-50kb-to-100kb/">50–100KB</a> or <a href="/image-tools/compress-image-50kb-to-200kb/">50–200KB</a> for forms with a minimum size.</li>
+<li><strong>Need specific pixel dimensions?</strong> The <a href="/image-tools/image-resizer/">Image Resizer</a> sets exact width and height, with one-click presets such as <a href="/image-tools/resize-image-to-512x512/">512×512</a>.</li>
+<li><strong>Wrong shape?</strong> The <a href="/image-tools/image-cropper/">Image Cropper</a> handles 1:1, 16:9, 4:5, 9:16, circle and free-form crops.</li>
 <li><strong>Wrong file type?</strong> The <a href="/image-tools/image-format-converter/">Format Converter</a> switches between JPG, PNG and WebP.</li>
 <li><strong>Sharing photos publicly?</strong> The <a href="/image-tools/exif-remover/">EXIF Remover</a> strips hidden GPS location and camera data.</li>
 <li><strong>Building a website?</strong> The <a href="/image-tools/favicon-generator/">Favicon Generator</a> turns a logo into a multi-size <code>.ico</code>.</li>
@@ -151,7 +151,8 @@ def write(fpath, new):
 
 # --------------------------------------------------------------- builders
 TOOL_BY_PATH = {t["path"]: t for t in D.TOOLS}
-ALL_ITEMS = D.TOOLS + [dict(l, cat="image", short=l["intro"], kw=f"compress image {l['kb']}kb reduce photo size") for l in D.COMPRESS_LANDINGS]
+ALL_ITEMS = D.TOOLS + [dict(l, cat="image", short=l["intro"], kw=f"compress image {l['kb']}kb reduce photo size") for l in D.COMPRESS_LANDINGS] + \
+    [dict(l, cat="image", short=l["intro"]) for l in D.RESIZE_LANDINGS]
 
 
 def webapp_ld(t, s):
@@ -336,6 +337,36 @@ def build_landings():
         write(url_to_file(l["path"]), s)
 
 
+def build_resize_landings():
+    tpl = open(url_to_file("/image-tools/image-resizer/"), encoding="utf-8").read()
+    for l in D.RESIZE_LANDINGS:
+        s = tpl
+        for blk in ("guide", "related", "webapp-ld"):
+            s = re.sub(rf"<!-- ROT:{blk}:start -->.*?<!-- ROT:{blk}:end -->\n?", "", s, flags=re.S)
+        url = D.SITE + l["path"]
+        s = s.replace(D.SITE + "/image-tools/image-resizer/", url)
+        s = set_meta(s, l["title"], l["desc"])
+        s = set_h1(s, l["h1"])
+        s = re.sub(r'(<p id="tool-intro"[^>]*>).*?(</p>)', lambda m: m.group(1) + esc(l["intro"]) + m.group(2), s, count=1, flags=re.S)
+        s = s.replace("<body>", f'<body data-w="{l["w"]}" data-h="{l["h"]}" data-fit="{l["fit"]}">', 1)
+        s = re.sub(r'"name": "Image Resizer[^"]*",\s*"item": "' + re.escape(url) + '"',
+                   f'"name": "Image Resizer",\n      "item": "{D.SITE}/image-tools/image-resizer/"\n    }},\n    {{\n      "@type": "ListItem",\n      "position": 4,\n      "name": "{l["name"]}",\n      "item": "{url}"', s, count=1)
+        faq_ld = ld({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in l["faq"]]})
+        s = set_block(s, "landing-faqld", faq_ld, "")
+        faq_items = "\n".join(FAQ_ITEM.format(i=i + 1, q=esc(q), a=esc(a)) for i, (q, a) in enumerate(l["faq"]))
+        swap = (guide_html(l["guide"]) +
+                '\n    <div class="glass-card content-section" style="margin-top: 24px; text-align: left;">\n'
+                '      <h2>Frequently Asked Questions</h2>\n      <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">\n'
+                + faq_items + "\n      </div>\n    </div>")
+        s = set_block(s, "landing-swap", swap, "")
+        t = {"path": l["path"], "name": l["name"], "cat": "image", "desc": l["desc"], "appcat": "MultimediaApplication",
+             "related": ["/image-tools/image-resizer/", "/image-tools/image-cropper/", "/image-tools/favicon-generator/", "/image-tools/image-compressor/"]}
+        s = set_block(s, "webapp-ld", webapp_ld(t, s), "</head>")
+        s = set_block(s, "related", related_html(t), "<!-- ROT:landing-swap:end -->", before=False)
+        write(url_to_file(l["path"]), s)
+
+
 def build_tools_data():
     data = [{"n": x["name"], "p": x["path"], "d": x["short"], "c": x["cat"], "k": x.get("kw", "")} for x in ALL_ITEMS]
     js = ("/* Generated by scripts/build_seo.py — do not edit by hand. */\n"
@@ -356,7 +387,7 @@ def lastmod(fpath):
 
 
 def build_sitemap():
-    urls = STATIC_PAGES + [t["path"] for t in D.TOOLS] + [l["path"] for l in D.COMPRESS_LANDINGS]
+    urls = STATIC_PAGES + [t["path"] for t in D.TOOLS] + [l["path"] for l in D.COMPRESS_LANDINGS] + [l["path"] for l in D.RESIZE_LANDINGS]
     seen, rows = set(), []
     for u in urls:
         if u in seen or u in D.NOINDEX_PATHS:
@@ -378,6 +409,7 @@ def main():
     for t in D.TOOLS:
         process_tool(t)
     build_landings()           # after the compressor itself is processed
+    build_resize_landings()    # after the resizer itself is processed
     for key in D.CATEGORIES:
         process_category(key)
     process_home()

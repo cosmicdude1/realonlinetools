@@ -12,8 +12,8 @@
 
     gtag('config', 'G-FS2C7XRF90');
   </script><meta charset="UTF-8">
-  <meta name="description" content="Crop images online to square 1:1, 16:9, 4:3, 9:16, 4:5 or a free-form area. Fast, private cropping in your browser with no uploads and no watermark.">
-  <title>Crop Image Online — 1:1, 16:9, 4:5 Ratios | RealOnlineTools</title>
+  <meta name="description" content="Crop images online to square 1:1, a circle, 16:9, 4:3, 9:16, 4:5 or a free-form area. Circle crops export as transparent PNG. Private, no uploads.">
+  <title>Crop Image Online — Square, Circle, 16:9 &amp; 4:5 | RealOnlineTools</title>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin.woff2" crossorigin>
   <link rel="stylesheet" href="../../assets/css/base.css">
   <link rel="stylesheet" href="../../assets/css/glass.css">
@@ -32,8 +32,8 @@
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://realonlinetools.com/image-tools/image-cropper/">
-  <meta property="og:title" content="Crop Image Online — 1:1, 16:9, 4:5 Ratios | RealOnlineTools">
-  <meta property="og:description" content="Crop images online to square 1:1, 16:9, 4:3, 9:16, 4:5 or a free-form area. Fast, private cropping in your browser with no uploads and no watermark.">
+  <meta property="og:title" content="Crop Image Online — Square, Circle, 16:9 &amp; 4:5 | RealOnlineTools">
+  <meta property="og:description" content="Crop images online to square 1:1, a circle, 16:9, 4:3, 9:16, 4:5 or a free-form area. Circle crops export as transparent PNG. Private, no uploads.">
   <meta property="og:image" content="https://realonlinetools.com/og-image.png">
   <meta property="og:image:width" content="1731">
   <meta property="og:image:height" content="909">
@@ -42,8 +42,8 @@
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://realonlinetools.com/image-tools/image-cropper/">
-  <meta name="twitter:title" content="Crop Image Online — 1:1, 16:9, 4:5 Ratios | RealOnlineTools">
-  <meta name="twitter:description" content="Crop images online to square 1:1, 16:9, 4:3, 9:16, 4:5 or a free-form area. Fast, private cropping in your browser with no uploads and no watermark.">
+  <meta name="twitter:title" content="Crop Image Online — Square, Circle, 16:9 &amp; 4:5 | RealOnlineTools">
+  <meta name="twitter:description" content="Crop images online to square 1:1, a circle, 16:9, 4:3, 9:16, 4:5 or a free-form area. Circle crops export as transparent PNG. Private, no uploads.">
   <meta name="twitter:image" content="https://realonlinetools.com/og-image.png">
 
   <!-- JSON-LD Structured Data -->
@@ -126,7 +126,7 @@
   "@type": "WebApplication",
   "name": "Image Cropper",
   "url": "https://realonlinetools.com/image-tools/image-cropper/",
-  "description": "Crop images online to square 1:1, 16:9, 4:3, 9:16, 4:5 or a free-form area. Fast, private cropping in your browser with no uploads and no watermark.",
+  "description": "Crop images online to square 1:1, a circle, 16:9, 4:3, 9:16, 4:5 or a free-form area. Circle crops export as transparent PNG. Private, no uploads.",
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "Any (runs in your web browser)",
   "browserRequirements": "Requires JavaScript and a modern web browser",
@@ -148,6 +148,14 @@
 }
 </script>
 <!-- ROT:webapp-ld:end -->
+<style>
+    .circle-mode .cropper-view-box, .circle-mode .cropper-face { border-radius: 50%; }
+    .circle-mode .cropper-view-box { outline: 0; box-shadow: 0 0 0 1px #39f; }
+    .circle-options { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; font-size: 13px; color: var(--text-muted); }
+    .circle-options[hidden] { display: none; }
+    .circle-options select { max-width: 220px; padding: 10px 12px; }
+    .circle-options select option { background: #111; }
+  </style>
 </head>
 <body>
   <div class="bg-drifter"></div>
@@ -162,7 +170,7 @@
   <main class="tool-wrapper" style="max-width: 800px; margin: 64px auto; padding: 20px;">
   <div class="glass-card primary">
     <h1>Image Cropper</h1>
-    <p style="color: var(--text-secondary); margin-bottom: 24px;">Advanced cropping with aspect ratio presets.</p>
+    <p style="color: var(--text-secondary); margin-bottom: 24px;">Crop to 1:1, 16:9, 4:5 and more — or cut a perfect circle for profile pictures.</p>
     
     <label for="file-input" class="drop-zone" id="drop-zone">
       <input type="file" id="file-input" accept="image/*" hidden>
@@ -178,12 +186,21 @@
                 <button class="btn-preset" onclick="setRatio(9/16, this)">9:16</button>
                 <button class="btn-preset" onclick="setRatio(4/5, this)">4:5</button>
                 <button class="btn-preset" onclick="setRatio(3/2, this)">3:2</button>
+                <button class="btn-preset" onclick="setCircleCrop(this)">◯ Circle</button>
         </div>
 
     <div style="max-height: 500px; margin-bottom: 24px; overflow: hidden; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1);">
         <img id="image-to-crop" style="max-width: 100%;" alt="Preview image to crop">
     </div>
     
+    <div id="circle-options" class="circle-options" hidden>
+      <label for="circle-bg">Corner background</label>
+      <select id="circle-bg" class="glass-input">
+        <option value="transparent">Transparent (PNG)</option>
+        <option value="#ffffff">White</option>
+        <option value="#000000">Black</option>
+      </select>
+    </div>
     <button id="btn-process" class="btn-action" style="width: 100%;">Crop & Download</button>
     </div>
   </div>

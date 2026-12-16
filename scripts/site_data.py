@@ -45,8 +45,9 @@ TOOLS = [
         "path": "/image-tools/image-resizer/", "name": "Image Resizer",
         "short": "Resize images to exact pixel dimensions.",
         "cat": "image", "group": "image", "appcat": "MultimediaApplication",
-        "kw": "resize image pixels dimensions width height 1920x1080 scale photo",
+        "kw": "resize image pixels dimensions width height 512x512 1080x1080 1920x1080 scale photo crop to fill",
         "title": "Image Resizer — Resize Photos to Exact Pixels | RealOnlineTools",
+        "desc": "Resize images to exact pixel sizes like 512×512, 1080×1080 or 1920×1080. Keep aspect ratio, crop to fill or pad to fit. Free, private, no uploads.",
         "related": ["/image-tools/image-compressor/", "/image-tools/image-cropper/", "/image-tools/image-format-converter/", "/image-tools/favicon-generator/"],
     },
     {
@@ -61,11 +62,11 @@ TOOLS = [
     },
     {
         "path": "/image-tools/image-cropper/", "name": "Image Cropper",
-        "short": "Crop photos to 1:1, 16:9, 4:5 and custom ratios.",
+        "short": "Crop photos to 1:1, 16:9, 4:5, custom ratios or a circle.",
         "cat": "image", "group": "image", "appcat": "MultimediaApplication",
-        "kw": "crop image photo aspect ratio square 1:1 16:9 instagram 4:5 cut",
-        "title": "Crop Image Online — 1:1, 16:9, 4:5 Ratios | RealOnlineTools",
-        "desc": "Crop images online to square 1:1, 16:9, 4:3, 9:16, 4:5 or a free-form area. Fast, private cropping in your browser with no uploads and no watermark.",
+        "kw": "crop image photo aspect ratio square 1:1 16:9 instagram 4:5 cut circle crop round profile picture",
+        "title": "Crop Image Online — Square, Circle, 16:9 & 4:5 | RealOnlineTools",
+        "desc": "Crop images online to square 1:1, a circle, 16:9, 4:3, 9:16, 4:5 or a free-form area. Circle crops export as transparent PNG. Private, no uploads.",
         "related": ["/image-tools/image-resizer/", "/image-tools/image-compressor/", "/image-tools/image-format-converter/", "/image-tools/exif-remover/"],
     },
     {
@@ -120,6 +121,30 @@ TOOLS = [
         "cat": "pdf", "group": "pdf", "appcat": "BusinessApplication",
         "kw": "merge pdf combine join pdf files together",
         "related": ["/pdf-tools/pdf-splitter/", "/pdf-tools/pdf-compressor/", "/pdf-tools/text-to-pdf/", "/pdf-tools/pdf-watermark/"],
+    },
+    {
+        "path": "/pdf-tools/jpg-to-pdf/", "name": "JPG to PDF",
+        "short": "Convert photos (JPG, PNG, WebP) into one PDF.",
+        "cat": "pdf", "group": "pdf", "appcat": "BusinessApplication",
+        "kw": "jpg to pdf photo to pdf image to pdf png to pdf convert pictures scan documents combine images into pdf",
+        "related": ["/pdf-tools/pdf-compressor/", "/pdf-tools/pdf-merger/", "/image-tools/image-compressor/", "/pdf-tools/pdf-to-images/"],
+        "guide": """
+<h2>How to convert JPG to PDF</h2>
+<ol>
+<li>Click the box above or drag in your photos. You can pick several images at once, or paste a screenshot with Ctrl+V.</li>
+<li>Put the pages in order with the ↑ and ↓ buttons. Use <strong>+ Add more images</strong> for photos from another folder.</li>
+<li>Choose a page size. <strong>A4</strong> and <strong>US Letter</strong> print cleanly; <strong>Same as image</strong> makes each page exactly the size of its photo.</li>
+<li>Click <strong>Create PDF</strong>. The file downloads as <code>images.pdf</code> and its size is shown under the button.</li>
+</ol>
+<h2>Getting a small PDF for upload forms</h2>
+<p>Phone photos are often 3–5 MB each, so a five-page PDF can easily exceed an upload limit. Set <strong>Image quality</strong> to <strong>Smaller file</strong>: each photo is scaled to at most 1600 px on its longest side and recompressed, which usually keeps printed text readable. If the PDF is still too big, run it through the <a href="/pdf-tools/pdf-compressor/">PDF Compressor</a>, or shrink single photos with the <a href="/image-tools/image-compressor/">Image Compressor</a> first.</p>
+<h2>Tips for scanning documents with your phone</h2>
+<ul>
+<li>Photograph pages flat, in daylight, from directly above, so the text is not skewed.</li>
+<li>Crop away the table and your fingers with the <a href="/image-tools/image-cropper/">Image Cropper</a> before converting.</li>
+<li>Choose <strong>Auto</strong> orientation so landscape photos get landscape pages instead of being shrunk onto a portrait sheet.</li>
+</ul>
+""",
     },
     {
         "path": "/pdf-tools/pdf-splitter/", "name": "PDF Splitter",
@@ -1271,6 +1296,32 @@ COMPRESS_LANDINGS = [
         ],
     },
     {
+        "kb": 200, "min_kb": 50, "label": "50–200KB",
+        "path": "/image-tools/compress-image-50kb-to-200kb/",
+        "name": "Compress Image Between 50KB and 200KB",
+        "title": "Resize Image to 50KB–200KB Online Free (JPG) | RealOnlineTools",
+        "desc": "Get a photo between 50KB and 200KB for online forms. Shrinks large images below 200KB and boosts small ones above 50KB. Free, private, no uploads.",
+        "h1": "Compress Image Between 50KB and 200KB",
+        "intro": "Make any photo land between 50 KB and 200 KB — big photos are compressed, tiny ones are enlarged until they pass the 50 KB minimum.",
+        "guide": """
+<h2>How to make an image between 50KB and 200KB</h2>
+<ol>
+<li>Drop your photo into the box above. The range is already set: at least 50 KB, at most 200 KB.</li>
+<li>Keep the output format on <strong>JPG</strong> unless your form asks for PNG.</li>
+<li>Click <strong>Process &amp; Download</strong>. The result line shows the original and new size, and warns you if either limit could not be met.</li>
+</ol>
+<h2>Why forms ask for a size range</h2>
+<p>Some upload portals reject files that are too <em>small</em> as well as too large, because a tiny file usually means a blurry, low-resolution photo. A range such as <strong>50–200 KB</strong> leaves enough room for a clear passport-style photo or a scanned document page while keeping the portal's storage small. Check your form for pixel dimensions too: if it asks for a specific size, set it first with the <a href="/image-tools/image-resizer/">Image Resizer</a>.</p>
+<h2>What happens to a photo under 50KB?</h2>
+<p>Instead of failing, the tool raises the JPG quality and, if needed, the pixel dimensions until the file passes 50 KB without going over 200 KB. This cannot add real detail that was not in the original, but it produces a file the portal will accept. For the sharpest result, start from the original photo rather than a copy that was already compressed.</p>
+""",
+        "faq": [
+            ("How do I reduce a photo from 2MB to under 200KB?", "Drop it into this page and click Process & Download. The tool lowers the JPG quality step by step, and shrinks the pixel dimensions only if needed, until the file is at most 200KB."),
+            ("My image is only 30KB but the form needs at least 50KB. What can I do?", "Use this page anyway. Small images are re-encoded at higher quality and, if necessary, enlarged slightly until they pass 50KB while staying under 200KB."),
+            ("Are my photos uploaded anywhere?", "No. All compression happens inside your browser, so your photos never leave your device."),
+        ],
+    },
+    {
         "kb": 100,
         "path": "/image-tools/compress-image-to-100kb/",
         "name": "Compress Image to 100KB",
@@ -1332,6 +1383,42 @@ COMPRESS_LANDINGS = [
             ("How do I compress a photo to 200KB?", "Upload your photo above and click Process & Download. The 200KB target is preset, and the compressor finds the best quality that fits."),
             ("Is 200KB good quality for a photo?", "Yes. At around 1600–2000 pixels wide, a 200KB JPG or WebP looks sharp on phones and laptops while loading quickly."),
             ("Do you keep a copy of my images?", "No. The images are processed in your browser and are never uploaded, stored or seen by anyone else."),
+        ],
+    },
+]
+
+
+# Resizer landing pages: generated from the Image Resizer page with a preset size.
+RESIZE_LANDINGS = [
+    {
+        "w": 512, "h": 512, "fit": "cover",
+        "path": "/image-tools/resize-image-to-512x512/",
+        "name": "Resize Image to 512×512",
+        "title": "Resize Image to 512×512 Pixels Online Free | RealOnlineTools",
+        "desc": "Resize any photo to exactly 512×512 px. Crop to fill or pad to fit, keep JPG, PNG or WebP. For icons, avatars, stickers and AI datasets. No uploads.",
+        "h1": "Resize Image to 512×512 Pixels",
+        "intro": "Turn any photo into an exact 512 × 512 px square. Choose crop-to-fill or fit-with-padding, then download.",
+        "kw": "resize image 512x512 512 x 512 pixels square icon avatar sticker app icon dataset",
+        "guide": """
+<h2>How to resize an image to 512×512</h2>
+<ol>
+<li>Drop your image into the box above. Width and height are already set to 512 px.</li>
+<li>Pick how a non-square photo should fit: <strong>Crop to fill</strong> trims the edges so the square is full, <strong>Fit inside</strong> keeps the whole picture and pads the sides, and <strong>Stretch</strong> forces it (and may distort faces).</li>
+<li>Choose a format. Use <strong>PNG</strong> to keep transparency for logos and stickers, or <strong>JPG</strong> for a smaller photo.</li>
+<li>Click <strong>Resize &amp; Download</strong>. The file name ends in <code>512x512</code> so you can find it later.</li>
+</ol>
+<h2>Where 512×512 is used</h2>
+<ul>
+<li><strong>App and web icons:</strong> PWA manifests and many app stores ask for a 512 px square icon. For browser favicons, use the <a href="/image-tools/favicon-generator/">Favicon Generator</a>, which makes every size at once.</li>
+<li><strong>Stickers and avatars:</strong> messaging apps and community platforms commonly use 512 px squares for stickers, emojis and profile images.</li>
+<li><strong>Machine-learning datasets:</strong> many image models are trained on 512×512 squares, so training images are often cropped to that size first.</li>
+</ul>
+<p>Need a round profile picture? Crop it in the <a href="/image-tools/image-cropper/">Image Cropper</a> with the Circle option, which exports a transparent PNG.</p>
+""",
+        "faq": [
+            ("Will resizing to 512×512 stretch my photo?", "Not with the default Crop to fill option. It keeps the original proportions and trims whatever does not fit the square. Choose Fit inside if you would rather keep the whole picture and add padding."),
+            ("Does a 512×512 PNG keep transparency?", "Yes. Choose PNG or WebP as the format and transparent areas stay transparent. JPG cannot store transparency, so transparent areas become white."),
+            ("Are my images uploaded to a server?", "No. Resizing happens entirely in your browser, so your images never leave your device."),
         ],
     },
 ]
