@@ -13,8 +13,8 @@
     gtag('config', 'G-FS2C7XRF90');
   </script><meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GST & Sales Tax Calculator | Add/Remove Tax | RealOnlineTools</title>
-  <meta name="description" content="Add or remove GST or sales tax from any amount. Generically styled percentage-based tax calculator with live updates.">
+  <title>GST Calculator — Add or Remove GST (5%, 18%) | RealOnlineTools</title>
+  <meta name="description" content="Add GST to a price or remove GST from an inclusive amount at 5%, 12%, 18%, 28% or any custom rate. Also works for VAT and sales tax. Free calculator.">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin.woff2" crossorigin>
   <link rel="stylesheet" href="../../assets/css/base.css">
   <link rel="stylesheet" href="../../assets/css/glass.css">
@@ -76,8 +76,8 @@
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://realonlinetools.com/calculators/gst-calculator/">
-  <meta property="og:title" content="GST & Sales Tax Calculator | Add/Remove Tax | RealOnlineTools">
-  <meta property="og:description" content="Add or remove GST or sales tax from any amount. Generically styled percentage-based tax calculator with live updates.">
+  <meta property="og:title" content="GST Calculator — Add or Remove GST (5%, 18%) | RealOnlineTools">
+  <meta property="og:description" content="Add GST to a price or remove GST from an inclusive amount at 5%, 12%, 18%, 28% or any custom rate. Also works for VAT and sales tax. Free calculator.">
   <meta property="og:image" content="https://realonlinetools.com/og-image.png">
   <meta property="og:image:width" content="1731">
   <meta property="og:image:height" content="909">
@@ -86,8 +86,8 @@
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://realonlinetools.com/calculators/gst-calculator/">
-  <meta name="twitter:title" content="GST & Sales Tax Calculator | Add/Remove Tax | RealOnlineTools">
-  <meta name="twitter:description" content="Add or remove GST or sales tax from any amount. Generically styled percentage-based tax calculator with live updates.">
+  <meta name="twitter:title" content="GST Calculator — Add or Remove GST (5%, 18%) | RealOnlineTools">
+  <meta name="twitter:description" content="Add GST to a price or remove GST from an inclusive amount at 5%, 12%, 18%, 28% or any custom rate. Also works for VAT and sales tax. Free calculator.">
   <meta name="twitter:image" content="https://realonlinetools.com/og-image.png">
 
   <!-- JSON-LD Structured Data -->
@@ -155,16 +155,45 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-title" content="Real Online Tools" />
   <link rel="manifest" href="/site.webmanifest" />
+<!-- ROT:webapp-ld:start -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "GST Calculator",
+  "url": "https://realonlinetools.com/calculators/gst-calculator/",
+  "description": "Add GST to a price or remove GST from an inclusive amount at 5%, 12%, 18%, 28% or any custom rate. Also works for VAT and sales tax. Free calculator.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any (runs in your web browser)",
+  "browserRequirements": "Requires JavaScript and a modern web browser",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Real Online Tools",
+    "url": "https://realonlinetools.com/"
+  },
+  "about": {
+    "@type": "Thing",
+    "name": "Calculators"
+  }
+}
+</script>
+<!-- ROT:webapp-ld:end -->
 </head>
 <body>
   <div class="bg-drifter"></div>
   
           <nav class="pill-nav">
-    <a href="../../index.html">Home</a>
-    <a href="../../image-tools/index.html">Image Tools</a>
-    <a href="../../text-tools/index.html">Text Tools</a>
-    <a href="../../pdf-tools/index.html">PDF Tools</a>
-    <a href="../../calculators/index.html" class="active">Calculators</a>
+    <a href="/">Home</a>
+    <a href="/image-tools/">Image Tools</a>
+    <a href="/text-tools/">Text Tools</a>
+    <a href="/pdf-tools/">PDF Tools</a>
+    <a href="/calculators/" class="active">Calculators</a>
   </nav>
 
   <main class="tool-wrapper">
@@ -175,7 +204,7 @@
     </div>
 
     <div class="glass-card primary" style="text-align: center;">
-      <h1 style="text-align: center; margin-bottom: 8px;">GST & Sales Tax Calculator</h1>
+      <h1 style="text-align: center; margin-bottom: 8px;">GST Calculator (Add or Remove GST)</h1>
       <p style="color: var(--text-secondary); text-align: center; margin-bottom: 24px;">Add or remove GST or sales tax.</p>
       
       <span class="result-label" id="result-label">Gross Amount (Tax Included)</span>
@@ -212,7 +241,28 @@
       <p>Add or remove GST or general sales tax instantly in your browser, keeping your transactions private.</p>
     </div>
 
-    <!-- FAQ Section -->
+    <!-- ROT:guide:start -->
+<section class="glass-card content-section rot-guide" style="margin-top: 24px; text-align: left;">
+<h2>How to calculate GST</h2>
+<ol>
+<li>Enter the amount.</li>
+<li>Choose <strong>Add GST</strong> (the amount is before tax) or <strong>Remove GST</strong> (the amount already includes tax).</li>
+<li>Pick a rate such as 5%, 12%, 18% or 28%, or enter a custom rate. The tax amount and final price appear instantly.</li>
+</ol>
+<h2>GST formulas</h2>
+<p><strong>Adding GST:</strong> GST = amount × rate ÷ 100; total = amount + GST.</p>
+<p><strong>Removing GST:</strong> base price = inclusive amount ÷ (1 + rate ÷ 100); GST = inclusive amount − base price.</p>
+<h2>Worked examples</h2>
+<ul>
+<li><strong>Add 18% to ₹1,000:</strong> GST = ₹180, total = <strong>₹1,180</strong>.</li>
+<li><strong>Remove 18% from ₹1,180:</strong> base = 1,180 ÷ 1.18 = <strong>₹1,000</strong>, GST = ₹180.</li>
+</ul>
+<p>A common mistake is to remove GST by subtracting 18% of the inclusive price (1,180 × 18% = ₹212.40) — that over-counts the tax. Always divide by 1 + rate.</p>
+<h2>CGST, SGST and IGST</h2>
+<p>For a sale within one Indian state, the GST is split equally into CGST and SGST — 18% becomes 9% + 9%. For an inter-state sale, the full rate is charged as IGST. The total tax is the same either way. The same calculator works for VAT or US sales tax — just enter your local rate.</p>
+</section>
+<!-- ROT:guide:end -->
+<!-- FAQ Section -->
     <div class="glass-card content-section" style="margin-top: 24px; text-align: left;">
       <h3>Frequently Asked Questions</h3>
       <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
@@ -254,14 +304,26 @@
 
       </div>
     </div>
-  </main>
+  <!-- ROT:related:start -->
+<section class="rot-related" aria-labelledby="related-tools-h">
+  <h2 id="related-tools-h">Related free tools</h2>
+  <div class="rot-related-grid">
+    <a class="rot-related-card" href="/calculators/discount-calculator/"><span class="rot-rc-name">Discount Calculator</span><span class="rot-rc-desc">Sale price after % off, plus tax.</span></a>
+    <a class="rot-related-card" href="/calculators/profit-loss-calculator/"><span class="rot-rc-name">Profit &amp; Loss Calculator</span><span class="rot-rc-desc">Profit, loss, markup % and margin %.</span></a>
+    <a class="rot-related-card" href="/calculators/percentage-calculator/"><span class="rot-rc-name">Percentage Calculator</span><span class="rot-rc-desc">X% of Y and &#x27;what percent is X of Y&#x27;.</span></a>
+    <a class="rot-related-card" href="/calculators/emi-calculator/"><span class="rot-rc-name">EMI Calculator</span><span class="rot-rc-desc">Monthly EMI, total interest &amp; payment for any loan.</span></a>
+  </div>
+  <a class="rot-related-all" href="/calculators/">Browse all Calculators →</a>
+</section>
+<!-- ROT:related:end -->
+</main>
 
     <footer class="glass-footer">
     <div class="footer-nav">
-      <a href="../../about/index.html">About</a>
-      <a href="../../privacy-policy/index.html">Privacy Policy</a>
-      <a href="../../terms-of-service/index.html">Terms of Service</a>
-      <a href="../../contact/index.html">Contact Us</a>
+      <a href="/about/">About</a>
+      <a href="/privacy-policy/">Privacy Policy</a>
+      <a href="/terms-of-service/">Terms of Service</a>
+      <a href="/contact/">Contact Us</a>
     </div>
     <p class="footer-copyright">&copy; 2026 Real Online Tools. Free browser utilities — no file uploads to our servers.</p>
   </footer>
@@ -369,5 +431,9 @@
       });
     });
   </script>
+<!-- ROT:scripts:start -->
+<script src="/assets/js/tools-data.js" defer></script>
+<script src="/assets/js/site-search.js" defer></script>
+<!-- ROT:scripts:end -->
 </body>
 </html>

@@ -12,9 +12,9 @@
 
     gtag('config', 'G-FS2C7XRF90');
   </script><meta charset="UTF-8">
-  <meta name="description" content="Calculate cumulative CGPA based on semester points and credits. Supports custom grading scales privately on-device.">
+  <meta name="description" content="Calculate your CGPA from semester grades and credits, and learn how to convert CGPA to percentage. Free credit-weighted CGPA calculator for students.">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CGPA Calculator | Cumulative GPA Average | RealOnlineTools</title>
+  <title>CGPA Calculator — Cumulative GPA from SGPA | RealOnlineTools</title>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin.woff2" crossorigin>
   <link rel="stylesheet" href="../../assets/css/base.css">
   <link rel="stylesheet" href="../../assets/css/glass.css">
@@ -63,8 +63,8 @@
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://realonlinetools.com/calculators/cgpa-calculator/">
-  <meta property="og:title" content="CGPA Calculator | Cumulative GPA Average | RealOnlineTools">
-  <meta property="og:description" content="Calculate cumulative CGPA based on semester points and credits. Supports custom grading scales privately on-device.">
+  <meta property="og:title" content="CGPA Calculator — Cumulative GPA from SGPA | RealOnlineTools">
+  <meta property="og:description" content="Calculate your CGPA from semester grades and credits, and learn how to convert CGPA to percentage. Free credit-weighted CGPA calculator for students.">
   <meta property="og:image" content="https://realonlinetools.com/og-image.png">
   <meta property="og:image:width" content="1731">
   <meta property="og:image:height" content="909">
@@ -73,8 +73,8 @@
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://realonlinetools.com/calculators/cgpa-calculator/">
-  <meta name="twitter:title" content="CGPA Calculator | Cumulative GPA Average | RealOnlineTools">
-  <meta name="twitter:description" content="Calculate cumulative CGPA based on semester points and credits. Supports custom grading scales privately on-device.">
+  <meta name="twitter:title" content="CGPA Calculator — Cumulative GPA from SGPA | RealOnlineTools">
+  <meta name="twitter:description" content="Calculate your CGPA from semester grades and credits, and learn how to convert CGPA to percentage. Free credit-weighted CGPA calculator for students.">
   <meta name="twitter:image" content="https://realonlinetools.com/og-image.png">
 
   <!-- JSON-LD Structured Data -->
@@ -142,15 +142,44 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-title" content="Real Online Tools" />
   <link rel="manifest" href="/site.webmanifest" />
+<!-- ROT:webapp-ld:start -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "CGPA Calculator",
+  "url": "https://realonlinetools.com/calculators/cgpa-calculator/",
+  "description": "Calculate your CGPA from semester grades and credits, and learn how to convert CGPA to percentage. Free credit-weighted CGPA calculator for students.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any (runs in your web browser)",
+  "browserRequirements": "Requires JavaScript and a modern web browser",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Real Online Tools",
+    "url": "https://realonlinetools.com/"
+  },
+  "about": {
+    "@type": "Thing",
+    "name": "Calculators"
+  }
+}
+</script>
+<!-- ROT:webapp-ld:end -->
 </head>
 <body>
   <div class="bg-drifter"></div>
           <nav class="pill-nav">
-    <a href="../../index.html">Home</a>
-    <a href="../../image-tools/index.html">Image Tools</a>
-    <a href="../../text-tools/index.html">Text Tools</a>
-    <a href="../../pdf-tools/index.html">PDF Tools</a>
-    <a href="../../calculators/index.html" class="active">Calculators</a>
+    <a href="/">Home</a>
+    <a href="/image-tools/">Image Tools</a>
+    <a href="/text-tools/">Text Tools</a>
+    <a href="/pdf-tools/">PDF Tools</a>
+    <a href="/calculators/" class="active">Calculators</a>
   </nav>
 
   <main class="tool-wrapper">
@@ -179,7 +208,28 @@
       <p>Enter your semester GPAs and credits, and our tool calculates your cumulative score instantly in your browser.</p>
     </div>
 
-    <!-- FAQ Section -->
+    <!-- ROT:guide:start -->
+<section class="glass-card content-section rot-guide" style="margin-top: 24px; text-align: left;">
+<h2>How to calculate CGPA</h2>
+<ol>
+<li>Add a row for each course or semester.</li>
+<li>Enter its credits and the grade points (or SGPA) earned.</li>
+<li>Your credit-weighted CGPA is calculated instantly.</li>
+</ol>
+<h2>CGPA formula</h2>
+<p><strong>CGPA = Σ (credits × grade points) ÷ Σ credits</strong></p>
+<p>Example: semester 1 — 22 credits, SGPA 8.2; semester 2 — 24 credits, SGPA 7.6. CGPA = (22 × 8.2 + 24 × 7.6) ÷ 46 = (180.4 + 182.4) ÷ 46 = <strong>7.89</strong>. Note that a simple average of the SGPAs (7.9) is slightly different, because semesters with more credits carry more weight.</p>
+<h2>How to convert CGPA to percentage</h2>
+<p>There is no single universal formula — always use the one printed on your marksheet or published by your university. Common conventions in India:</p>
+<ul>
+<li><strong>CBSE (10-point scale):</strong> percentage ≈ CGPA × 9.5. So 8.4 CGPA ≈ 79.8%.</li>
+<li><strong>Many universities (e.g. VTU and others):</strong> percentage = (CGPA − 0.75) × 10. So 8.4 CGPA = 76.5%.</li>
+<li><strong>Some institutions</strong> simply use CGPA × 10.</li>
+</ul>
+<p>Once you have a percentage, the <a href="/calculators/percentage-to-grade-converter/">Percentage to Grade Converter</a> maps it to a letter grade.</p>
+</section>
+<!-- ROT:guide:end -->
+<!-- FAQ Section -->
     <div class="glass-card content-section" style="margin-top: 24px; text-align: left;">
       <h3>Frequently Asked Questions</h3>
       <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
@@ -221,7 +271,19 @@
 
       </div>
     </div>
-  </main>
+  <!-- ROT:related:start -->
+<section class="rot-related" aria-labelledby="related-tools-h">
+  <h2 id="related-tools-h">Related free tools</h2>
+  <div class="rot-related-grid">
+    <a class="rot-related-card" href="/calculators/gpa-calculator/"><span class="rot-rc-name">GPA Calculator</span><span class="rot-rc-desc">Credit-weighted GPA on 4.0 or 10-point scale.</span></a>
+    <a class="rot-related-card" href="/calculators/percentage-to-grade-converter/"><span class="rot-rc-name">Percentage to Grade Converter</span><span class="rot-rc-desc">Convert exam percentage to a letter grade.</span></a>
+    <a class="rot-related-card" href="/calculators/percentage-calculator/"><span class="rot-rc-name">Percentage Calculator</span><span class="rot-rc-desc">X% of Y and &#x27;what percent is X of Y&#x27;.</span></a>
+    <a class="rot-related-card" href="/calculators/age-calculator/"><span class="rot-rc-name">Age Calculator</span><span class="rot-rc-desc">Exact age in years, months &amp; days.</span></a>
+  </div>
+  <a class="rot-related-all" href="/calculators/">Browse all Calculators →</a>
+</section>
+<!-- ROT:related:end -->
+</main>
   <script src="../../assets/js/utils.js"></script>
 
   <script>
@@ -277,10 +339,10 @@
   </script>
   <footer class="glass-footer">
     <div class="footer-nav">
-      <a href="../../about/index.html">About</a>
-      <a href="../../privacy-policy/index.html">Privacy Policy</a>
-      <a href="../../terms-of-service/index.html">Terms of Service</a>
-      <a href="../../contact/index.html">Contact Us</a>
+      <a href="/about/">About</a>
+      <a href="/privacy-policy/">Privacy Policy</a>
+      <a href="/terms-of-service/">Terms of Service</a>
+      <a href="/contact/">Contact Us</a>
     </div>
     <p class="footer-copyright">&copy; 2026 Real Online Tools. Free browser utilities — no file uploads to our servers.</p>
   </footer>
@@ -313,5 +375,9 @@
       });
     });
   </script>
+<!-- ROT:scripts:start -->
+<script src="/assets/js/tools-data.js" defer></script>
+<script src="/assets/js/site-search.js" defer></script>
+<!-- ROT:scripts:end -->
 </body>
 </html>

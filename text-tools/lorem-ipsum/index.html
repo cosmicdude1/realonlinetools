@@ -104,16 +104,45 @@
   ]
 }
   </script>
+<!-- ROT:webapp-ld:start -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Lorem Ipsum Generator",
+  "url": "https://realonlinetools.com/text-tools/lorem-ipsum/",
+  "description": "Generate standard Lorem Ipsum placeholder paragraphs, sentences, or lists for design projects. 100% private.",
+  "applicationCategory": "DesignApplication",
+  "operatingSystem": "Any (runs in your web browser)",
+  "browserRequirements": "Requires JavaScript and a modern web browser",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Real Online Tools",
+    "url": "https://realonlinetools.com/"
+  },
+  "about": {
+    "@type": "Thing",
+    "name": "Text Tools"
+  }
+}
+</script>
+<!-- ROT:webapp-ld:end -->
 </head>
 <body>
   <div class="bg-drifter"></div>
   
           <nav class="pill-nav">
-    <a href="../../index.html">Home</a>
-    <a href="../../image-tools/index.html">Image Tools</a>
-    <a href="../../text-tools/index.html" class="active">Text Tools</a>
-    <a href="../../pdf-tools/index.html">PDF Tools</a>
-    <a href="../../calculators/index.html">Calculators</a>
+    <a href="/">Home</a>
+    <a href="/image-tools/">Image Tools</a>
+    <a href="/text-tools/" class="active">Text Tools</a>
+    <a href="/pdf-tools/">PDF Tools</a>
+    <a href="/calculators/">Calculators</a>
   </nav>
 
   <main class="tool-wrapper" style="max-width: 600px; margin: 64px auto; padding: 20px;">
@@ -137,7 +166,25 @@
       <p>Generate standard Lorem Ipsum placeholder paragraphs, sentences, or lists for your mockup designs. 100% client-side with instant copying.</p>
     </div>
 
-    <!-- FAQ Section -->
+    <!-- ROT:guide:start -->
+<section class="glass-card content-section rot-guide" style="margin-top: 24px; text-align: left;">
+<h2>How to generate lorem ipsum</h2>
+<ol>
+<li>Enter how many paragraphs of placeholder text you need.</li>
+<li>Click <strong>Generate</strong>.</li>
+<li>Use <strong>Copy to Clipboard</strong> and paste it into your design, template or prototype.</li>
+</ol>
+<h2>Where lorem ipsum comes from</h2>
+<p>Lorem ipsum is scrambled Latin derived from <em>De finibus bonorum et malorum</em>, a philosophical work by Cicero written in 45 BC. Typesetters have used it as filler since at least the 1500s, and it became standard in desktop publishing because its mix of short and long words looks like natural text without distracting readers with meaning.</p>
+<h2>When to use placeholder text — and when not to</h2>
+<ul>
+<li><strong>Good for:</strong> testing typography, line length, spacing and how a layout handles long or short paragraphs.</li>
+<li><strong>Be careful with:</strong> headings, buttons and navigation. Real labels have very different lengths, so prototype those with realistic copy.</li>
+<li><strong>Never ship it:</strong> search engines treat lorem ipsum as low-quality content. Search your project for "lorem" before launch.</li>
+</ul>
+</section>
+<!-- ROT:guide:end -->
+<!-- FAQ Section -->
     <div class="glass-card content-section" style="margin-top: 24px; text-align: left;">
       <h3>Frequently Asked Questions</h3>
       <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
@@ -176,7 +223,19 @@
         </div>
       </div>
     </div>
-  </main>
+  <!-- ROT:related:start -->
+<section class="rot-related" aria-labelledby="related-tools-h">
+  <h2 id="related-tools-h">Related free tools</h2>
+  <div class="rot-related-grid">
+    <a class="rot-related-card" href="/text-tools/word-counter/"><span class="rot-rc-name">Word Counter</span><span class="rot-rc-desc">Count words, characters, sentences &amp; reading time.</span></a>
+    <a class="rot-related-card" href="/text-tools/case-converter/"><span class="rot-rc-name">Case Converter</span><span class="rot-rc-desc">UPPERCASE, lowercase, Title, camelCase, snake_case.</span></a>
+    <a class="rot-related-card" href="/pdf-tools/text-to-pdf/"><span class="rot-rc-name">Text to PDF Editor</span><span class="rot-rc-desc">Write rich text and export a formatted PDF.</span></a>
+    <a class="rot-related-card" href="/image-tools/favicon-generator/"><span class="rot-rc-name">Favicon Generator</span><span class="rot-rc-desc">Turn any image into a multi-size .ico favicon.</span></a>
+  </div>
+  <a class="rot-related-all" href="/text-tools/">Browse all Text Tools →</a>
+</section>
+<!-- ROT:related:end -->
+</main>
 
   <script>
     const text = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. ";
@@ -195,10 +254,10 @@
   </script>
   <footer class="glass-footer">
     <div class="footer-nav">
-      <a href="../../about/index.html">About</a>
-      <a href="../../privacy-policy/index.html">Privacy Policy</a>
-      <a href="../../terms-of-service/index.html">Terms of Service</a>
-      <a href="../../contact/index.html">Contact Us</a>
+      <a href="/about/">About</a>
+      <a href="/privacy-policy/">Privacy Policy</a>
+      <a href="/terms-of-service/">Terms of Service</a>
+      <a href="/contact/">Contact Us</a>
     </div>
     <p class="footer-copyright">&copy; 2026 Real Online Tools. Free browser utilities — no file uploads to our servers.</p>
   </footer>
@@ -231,5 +290,9 @@
       });
     });
   </script>
+<!-- ROT:scripts:start -->
+<script src="/assets/js/tools-data.js" defer></script>
+<script src="/assets/js/site-search.js" defer></script>
+<!-- ROT:scripts:end -->
 </body>
 </html>

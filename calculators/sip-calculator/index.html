@@ -12,9 +12,9 @@
 
     gtag('config', 'G-FS2C7XRF90');
   </script><meta charset="UTF-8">
-  <meta name="description" content="Calculate Systematic Investment Plan (SIP) maturity value with monthly interest compounding projections. 100% private.">
+  <meta name="description" content="Estimate the future value of a monthly SIP. See total invested, estimated returns and maturity amount for any mutual fund SIP. Free and private.">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SIP Calculator | Mutual Fund Wealth Projection | RealOnlineTools</title>
+  <title>SIP Calculator — Mutual Fund Returns Estimator | RealOnlineTools</title>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin.woff2" crossorigin>
   <link rel="stylesheet" href="../../assets/css/base.css">
   <link rel="stylesheet" href="../../assets/css/glass.css">
@@ -45,8 +45,8 @@
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://realonlinetools.com/calculators/sip-calculator/">
-  <meta property="og:title" content="SIP Calculator | Mutual Fund Wealth Projection | RealOnlineTools">
-  <meta property="og:description" content="Calculate Systematic Investment Plan (SIP) maturity value with monthly interest compounding projections. 100% private.">
+  <meta property="og:title" content="SIP Calculator — Mutual Fund Returns Estimator | RealOnlineTools">
+  <meta property="og:description" content="Estimate the future value of a monthly SIP. See total invested, estimated returns and maturity amount for any mutual fund SIP. Free and private.">
   <meta property="og:image" content="https://realonlinetools.com/og-image.png">
   <meta property="og:image:width" content="1731">
   <meta property="og:image:height" content="909">
@@ -55,8 +55,8 @@
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://realonlinetools.com/calculators/sip-calculator/">
-  <meta name="twitter:title" content="SIP Calculator | Mutual Fund Wealth Projection | RealOnlineTools">
-  <meta name="twitter:description" content="Calculate Systematic Investment Plan (SIP) maturity value with monthly interest compounding projections. 100% private.">
+  <meta name="twitter:title" content="SIP Calculator — Mutual Fund Returns Estimator | RealOnlineTools">
+  <meta name="twitter:description" content="Estimate the future value of a monthly SIP. See total invested, estimated returns and maturity amount for any mutual fund SIP. Free and private.">
   <meta name="twitter:image" content="https://realonlinetools.com/og-image.png">
 
   <!-- JSON-LD Structured Data -->
@@ -124,17 +124,46 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-title" content="Real Online Tools" />
   <link rel="manifest" href="/site.webmanifest" />
+<!-- ROT:webapp-ld:start -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "SIP Calculator",
+  "url": "https://realonlinetools.com/calculators/sip-calculator/",
+  "description": "Estimate the future value of a monthly SIP. See total invested, estimated returns and maturity amount for any mutual fund SIP. Free and private.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any (runs in your web browser)",
+  "browserRequirements": "Requires JavaScript and a modern web browser",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Real Online Tools",
+    "url": "https://realonlinetools.com/"
+  },
+  "about": {
+    "@type": "Thing",
+    "name": "Calculators"
+  }
+}
+</script>
+<!-- ROT:webapp-ld:end -->
 </head>
 <body>
 
   <div class="bg-drifter"></div>
 
           <nav class="pill-nav">
-    <a href="../../index.html">Home</a>
-    <a href="../../image-tools/index.html">Image Tools</a>
-    <a href="../../text-tools/index.html">Text Tools</a>
-    <a href="../../pdf-tools/index.html">PDF Tools</a>
-    <a href="../../calculators/index.html" class="active">Calculators</a>
+    <a href="/">Home</a>
+    <a href="/image-tools/">Image Tools</a>
+    <a href="/text-tools/">Text Tools</a>
+    <a href="/pdf-tools/">PDF Tools</a>
+    <a href="/calculators/" class="active">Calculators</a>
   </nav>
 
   <main class="tool-wrapper">
@@ -178,7 +207,29 @@
       <p>Determine maturity values and wealth gains instantly on-device, keeping your investment profiles private.</p>
     </div>
 
-    <!-- FAQ Section -->
+    <!-- ROT:guide:start -->
+<section class="glass-card content-section rot-guide" style="margin-top: 24px; text-align: left;">
+<h2>How to use the SIP calculator</h2>
+<ol>
+<li>Enter your <strong>monthly SIP amount</strong>.</li>
+<li>Enter the <strong>expected annual return</strong> (a long-term assumption, not a guarantee).</li>
+<li>Enter the <strong>investment period in years</strong> to see invested amount, estimated gains and maturity value.</li>
+</ol>
+<h2>SIP formula</h2>
+<p><strong>FV = P × [(1 + r)<sup>n</sup> − 1] ÷ r × (1 + r)</strong></p>
+<p>where <em>P</em> is the monthly instalment, <em>r</em> is the monthly rate (annual return ÷ 12 ÷ 100) and <em>n</em> is the number of months. The final (1 + r) term assumes each instalment is invested at the start of the month.</p>
+<h2>Worked example</h2>
+<p>₹5,000 a month for 10 years at an assumed 12% a year: you invest ₹6,00,000 in total, and the estimated maturity value is about <strong>₹11.6 lakh</strong> — over ₹5.6 lakh of it from compounding.</p>
+<h2>Things to keep in mind</h2>
+<ul>
+<li><strong>Returns aren't fixed.</strong> Equity funds go up and down; the calculator shows what a constant average return would produce. Try a conservative and an optimistic rate to see a range.</li>
+<li><strong>Time matters more than amount.</strong> Doubling the period usually does more than doubling the SIP — compare 10 vs 20 years.</li>
+<li><strong>Taxes, exit loads and expense ratios</strong> are not included and reduce real returns.</li>
+</ul>
+<p>Mutual fund investments are subject to market risks; this calculator is for planning only and is not financial advice.</p>
+</section>
+<!-- ROT:guide:end -->
+<!-- FAQ Section -->
     <div class="glass-card content-section" style="margin-top: 24px; text-align: left;">
       <h3>Frequently Asked Questions</h3>
       <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
@@ -220,13 +271,25 @@
 
       </div>
     </div>
-  </main>
+  <!-- ROT:related:start -->
+<section class="rot-related" aria-labelledby="related-tools-h">
+  <h2 id="related-tools-h">Related free tools</h2>
+  <div class="rot-related-grid">
+    <a class="rot-related-card" href="/calculators/compound-interest-calculator/"><span class="rot-rc-name">Compound Interest Calculator</span><span class="rot-rc-desc">Simple &amp; compound interest with any compounding.</span></a>
+    <a class="rot-related-card" href="/calculators/emi-calculator/"><span class="rot-rc-name">EMI Calculator</span><span class="rot-rc-desc">Monthly EMI, total interest &amp; payment for any loan.</span></a>
+    <a class="rot-related-card" href="/calculators/savings-goal-calculator/"><span class="rot-rc-name">Savings Goal Calculator</span><span class="rot-rc-desc">How much to save each month to hit a target.</span></a>
+    <a class="rot-related-card" href="/calculators/percentage-calculator/"><span class="rot-rc-name">Percentage Calculator</span><span class="rot-rc-desc">X% of Y and &#x27;what percent is X of Y&#x27;.</span></a>
+  </div>
+  <a class="rot-related-all" href="/calculators/">Browse all Calculators →</a>
+</section>
+<!-- ROT:related:end -->
+</main>
     <footer class="glass-footer">
     <div class="footer-nav">
-      <a href="../../about/index.html">About</a>
-      <a href="../../privacy-policy/index.html">Privacy Policy</a>
-      <a href="../../terms-of-service/index.html">Terms of Service</a>
-      <a href="../../contact/index.html">Contact Us</a>
+      <a href="/about/">About</a>
+      <a href="/privacy-policy/">Privacy Policy</a>
+      <a href="/terms-of-service/">Terms of Service</a>
+      <a href="/contact/">Contact Us</a>
     </div>
     <p class="footer-copyright">&copy; 2026 Real Online Tools. Free browser utilities — no file uploads to our servers.</p>
   </footer>
@@ -283,5 +346,9 @@
       });
     });
   </script>
+<!-- ROT:scripts:start -->
+<script src="/assets/js/tools-data.js" defer></script>
+<script src="/assets/js/site-search.js" defer></script>
+<!-- ROT:scripts:end -->
 </body>
 </html>

@@ -466,3 +466,90 @@ textarea:focus,
   margin-right: auto !important;
   width: 100% !important;
 }
+/* ==========================================================================
+   SEO/growth components (generated markup from scripts/build_seo.py)
+   No backdrop-filter here on purpose: keeps the per-page blur budget at 2–4.
+   ========================================================================== */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+/* In-depth guide section on tool pages */
+.rot-guide { line-height: 1.7; color: var(--text-secondary); }
+.rot-guide h2 { font-size: 20px; color: var(--text-primary); margin: 28px 0 10px; letter-spacing: -0.01em; }
+.rot-guide h2:first-child { margin-top: 0; }
+.rot-guide p { margin: 0 0 12px; }
+.rot-guide ol, .rot-guide ul { margin: 0 0 14px; padding-left: 22px; }
+.rot-guide li { margin-bottom: 6px; }
+.rot-guide strong { color: var(--text-primary); }
+.rot-guide a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.rot-guide code { background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; padding: 1px 6px; font-size: 0.9em; word-break: break-word; }
+
+/* Related tools row */
+.rot-related { margin-top: 32px; text-align: left; }
+.rot-related h2 { font-size: 14px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 14px; }
+.rot-related-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.rot-related-card {
+  display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; border-radius: 16px;
+  background: var(--glass-fill); border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+  text-decoration: none; color: inherit; transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.rot-related-card:hover, .rot-related-card:focus-visible { transform: translateY(-2px); border-color: rgba(255,255,255,0.28); outline: none; }
+.rot-rc-name { font-weight: 600; color: var(--text-primary); font-size: 15px; }
+.rot-rc-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
+.rot-related-all { display: inline-block; margin-top: 14px; font-size: 14px; color: var(--accent); text-decoration: none; }
+.rot-related-all:hover { text-decoration: underline; }
+@media (max-width: 560px) { .rot-related-grid { grid-template-columns: 1fr; } }
+
+/* Homepage A–Z directory */
+.rot-directory { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; text-align: left; }
+.rot-directory h3 { font-size: 16px; margin-bottom: 10px; }
+.rot-directory h3 a { color: var(--text-primary); text-decoration: none; }
+.rot-directory ul { list-style: none; margin: 0; padding: 0; }
+.rot-directory li { margin: 0 0 8px; }
+.rot-directory li a { color: var(--text-secondary); text-decoration: none; font-size: 14px; transition: color 0.2s ease; }
+.rot-directory li a:hover { color: var(--text-primary); }
+@media (max-width: 900px) { .rot-directory { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .rot-directory { grid-template-columns: 1fr; } }
+
+/* Search trigger + recent chips */
+.rot-search-trigger {
+  display: flex; align-items: center; gap: 10px; width: 100%; max-width: 520px; margin: 28px auto 0;
+  padding: 14px 18px; border-radius: 999px; cursor: pointer; font: inherit; font-size: 15px; text-align: left;
+  color: var(--text-muted); background: rgba(0,0,0,0.28); border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.08); transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.rot-search-trigger:hover, .rot-search-trigger:focus-visible { border-color: rgba(124,156,255,0.6); box-shadow: 0 0 0 4px rgba(124,156,255,0.12); outline: none; }
+.rot-search-trigger span.rot-st-text { flex: 1; }
+.rot-search-trigger kbd, .rot-palette kbd {
+  font-family: inherit; font-size: 11px; font-weight: 600; line-height: 1; color: var(--text-muted); border: 1px solid var(--glass-border);
+  border-radius: 6px; padding: 4px 6px; background: rgba(255,255,255,0.04);
+}
+.rot-recent-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.rot-chip {
+  padding: 8px 14px; border-radius: 999px; font-size: 14px; text-decoration: none; color: var(--text-primary);
+  background: var(--glass-fill); border: 1px solid var(--glass-border); transition: border-color 0.2s ease;
+}
+.rot-chip:hover { border-color: rgba(255,255,255,0.3); }
+
+/* Command palette */
+.rot-palette-open, .rot-palette-open body { overflow: hidden; }
+.rot-palette {
+  position: fixed; inset: 0; z-index: 2147483000; display: flex; justify-content: center; align-items: flex-start;
+  padding: 12vh 16px 16px; background: rgba(5,7,12,0.72);
+}
+.rot-palette[hidden] { display: none; }
+.rot-palette-box {
+  width: 100%; max-width: 600px; border-radius: 20px; overflow: hidden;
+  background: #141824; border: 1px solid var(--glass-border);
+  box-shadow: 0 24px 64px rgba(0,0,0,0.6), inset 0 1px 0 var(--glass-highlight);
+}
+.rot-palette-input { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid rgba(255,255,255,0.08); color: var(--text-muted); }
+.rot-palette-input input { flex: 1; background: transparent; border: 0; outline: none; color: var(--text-primary); font: inherit; font-size: 17px; min-width: 0; }
+.rot-palette-input input::-webkit-search-cancel-button { display: none; }
+.rot-results { list-style: none; margin: 0; padding: 8px; max-height: 60vh; overflow-y: auto; }
+.rot-results li a { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 10px 12px; border-radius: 12px; text-decoration: none; color: inherit; }
+.rot-results li[aria-selected="true"] a, .rot-results li a:hover { background: rgba(124,156,255,0.14); }
+.rot-r-name { font-weight: 600; color: var(--text-primary); }
+.rot-r-desc { grid-column: 1; font-size: 13px; color: var(--text-secondary); }
+.rot-r-cat { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); }
+.rot-empty { padding: 16px 12px; color: var(--text-secondary); }

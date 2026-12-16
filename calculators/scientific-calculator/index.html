@@ -215,16 +215,45 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-title" content="Real Online Tools" />
   <link rel="manifest" href="/site.webmanifest" />
+<!-- ROT:webapp-ld:start -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Scientific Calculator",
+  "url": "https://realonlinetools.com/calculators/scientific-calculator/",
+  "description": "A powerful, safe, and private client-side scientific calculator. Supports trigonometric, logarithmic, and algebraic functions.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any (runs in your web browser)",
+  "browserRequirements": "Requires JavaScript and a modern web browser",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Real Online Tools",
+    "url": "https://realonlinetools.com/"
+  },
+  "about": {
+    "@type": "Thing",
+    "name": "Calculators"
+  }
+}
+</script>
+<!-- ROT:webapp-ld:end -->
 </head>
 <body>
   <div class="bg-drifter"></div>
   
           <nav class="pill-nav">
-    <a href="../../index.html">Home</a>
-    <a href="../../image-tools/index.html">Image Tools</a>
-    <a href="../../text-tools/index.html">Text Tools</a>
-    <a href="../../pdf-tools/index.html">PDF Tools</a>
-    <a href="../../calculators/index.html" class="active">Calculators</a>
+    <a href="/">Home</a>
+    <a href="/image-tools/">Image Tools</a>
+    <a href="/text-tools/">Text Tools</a>
+    <a href="/pdf-tools/">PDF Tools</a>
+    <a href="/calculators/" class="active">Calculators</a>
   </nav>
 
   <main class="tool-wrapper">
@@ -297,7 +326,23 @@
       <p>Process algebraic, trigonometric, and logarithmic expressions instantly in your browser, keeping calculations private.</p>
     </div>
 
-    <!-- FAQ Section -->
+    <!-- ROT:guide:start -->
+<section class="glass-card content-section rot-guide" style="margin-top: 24px; text-align: left;">
+<h2>How to use the scientific calculator</h2>
+<ol>
+<li>Tap the keys or type with your keyboard to build an expression.</li>
+<li>Choose <strong>DEG</strong> or <strong>RAD</strong> before using sin, cos or tan.</li>
+<li>Press <strong>=</strong> to evaluate. Brackets are respected, so you can enter whole formulas at once.</li>
+</ol>
+<h2>Degrees or radians?</h2>
+<p>This is the number-one source of "wrong" answers. sin(30) is 0.5 in degree mode but −0.988 in radian mode. School geometry and most everyday angles use degrees; calculus, physics formulas and programming languages use radians. 180° = π radians.</p>
+<h2>Order of operations</h2>
+<p>Expressions follow standard precedence (BODMAS / PEMDAS): brackets, then powers and roots, then multiplication and division, then addition and subtraction. So 2 + 3 × 4 = 14, while (2 + 3) × 4 = 20. When in doubt, add brackets.</p>
+<h2>log vs ln</h2>
+<p><strong>log</strong> is base 10 (log 1000 = 3). <strong>ln</strong> is the natural logarithm, base e ≈ 2.71828 (ln e = 1). Use ln for continuous growth and decay problems.</p>
+</section>
+<!-- ROT:guide:end -->
+<!-- FAQ Section -->
     <div class="glass-card content-section" style="margin-top: 24px; text-align: left;">
       <h3>Frequently Asked Questions</h3>
       <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
@@ -339,14 +384,26 @@
 
       </div>
     </div>
-  </main>
+  <!-- ROT:related:start -->
+<section class="rot-related" aria-labelledby="related-tools-h">
+  <h2 id="related-tools-h">Related free tools</h2>
+  <div class="rot-related-grid">
+    <a class="rot-related-card" href="/calculators/fraction-calculator/"><span class="rot-rc-name">Fraction Calculator</span><span class="rot-rc-desc">Add, subtract, multiply &amp; divide fractions.</span></a>
+    <a class="rot-related-card" href="/calculators/percentage-calculator/"><span class="rot-rc-name">Percentage Calculator</span><span class="rot-rc-desc">X% of Y and &#x27;what percent is X of Y&#x27;.</span></a>
+    <a class="rot-related-card" href="/calculators/unit-converter/"><span class="rot-rc-name">Unit Converter</span><span class="rot-rc-desc">Length, weight, area, temperature &amp; more.</span></a>
+    <a class="rot-related-card" href="/calculators/random-number-generator/"><span class="rot-rc-name">Random Number Generator</span><span class="rot-rc-desc">Secure random numbers in any range.</span></a>
+  </div>
+  <a class="rot-related-all" href="/calculators/">Browse all Calculators →</a>
+</section>
+<!-- ROT:related:end -->
+</main>
 
     <footer class="glass-footer">
     <div class="footer-nav">
-      <a href="../../about/index.html">About</a>
-      <a href="../../privacy-policy/index.html">Privacy Policy</a>
-      <a href="../../terms-of-service/index.html">Terms of Service</a>
-      <a href="../../contact/index.html">Contact Us</a>
+      <a href="/about/">About</a>
+      <a href="/privacy-policy/">Privacy Policy</a>
+      <a href="/terms-of-service/">Terms of Service</a>
+      <a href="/contact/">Contact Us</a>
     </div>
     <p class="footer-copyright">&copy; 2026 Real Online Tools. Free browser utilities — no file uploads to our servers.</p>
   </footer>
@@ -501,5 +558,9 @@
       });
     });
   </script>
+<!-- ROT:scripts:start -->
+<script src="/assets/js/tools-data.js" defer></script>
+<script src="/assets/js/site-search.js" defer></script>
+<!-- ROT:scripts:end -->
 </body>
 </html>

@@ -151,16 +151,45 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-title" content="Real Online Tools" />
   <link rel="manifest" href="/site.webmanifest" />
+<!-- ROT:webapp-ld:start -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "BMR Calculator",
+  "url": "https://realonlinetools.com/calculators/bmr-calculator/",
+  "description": "Calculate your Basal Metabolic Rate (BMR) using Mifflin-St Jeor or Harris-Benedict formulas privately on-device.",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Any (runs in your web browser)",
+  "browserRequirements": "Requires JavaScript and a modern web browser",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Real Online Tools",
+    "url": "https://realonlinetools.com/"
+  },
+  "about": {
+    "@type": "Thing",
+    "name": "Calculators"
+  }
+}
+</script>
+<!-- ROT:webapp-ld:end -->
 </head>
 <body>
   <div class="bg-drifter"></div>
   
           <nav class="pill-nav">
-    <a href="../../index.html">Home</a>
-    <a href="../../image-tools/index.html">Image Tools</a>
-    <a href="../../text-tools/index.html">Text Tools</a>
-    <a href="../../pdf-tools/index.html">PDF Tools</a>
-    <a href="../../calculators/index.html" class="active">Calculators</a>
+    <a href="/">Home</a>
+    <a href="/image-tools/">Image Tools</a>
+    <a href="/text-tools/">Text Tools</a>
+    <a href="/pdf-tools/">PDF Tools</a>
+    <a href="/calculators/" class="active">Calculators</a>
   </nav>
 
   <main class="tool-wrapper">
@@ -226,7 +255,24 @@
       <p>It supports the Mifflin-St Jeor and Harris-Benedict formulas to help you understand your baseline daily energy expenditures.</p>
     </div>
 
-    <!-- FAQ Section -->
+    <!-- ROT:guide:start -->
+<section class="glass-card content-section rot-guide" style="margin-top: 24px; text-align: left;">
+<h2>How to calculate your BMR</h2>
+<ol>
+<li>Select your sex and unit system.</li>
+<li>Enter your age, height and weight. Your Basal Metabolic Rate appears in calories per day.</li>
+</ol>
+<h2>Formula used: Mifflin–St Jeor</h2>
+<p><strong>Men:</strong> BMR = 10 × weight (kg) + 6.25 × height (cm) − 5 × age + 5</p>
+<p><strong>Women:</strong> BMR = 10 × weight (kg) + 6.25 × height (cm) − 5 × age − 161</p>
+<p>Mifflin–St Jeor is generally considered more accurate for most adults than the older Harris–Benedict equation.</p>
+<h2>Worked example</h2>
+<p>A 30-year-old man, 75 kg, 178 cm: 750 + 1,112.5 − 150 + 5 = <strong>about 1,718 kcal/day</strong>. That's what his body would burn lying still all day.</p>
+<h2>BMR vs TDEE</h2>
+<p>BMR covers only basic functions — breathing, circulation, keeping warm. Your actual daily burn (TDEE) is higher because of movement and exercise. To plan weight loss or gain, use the <a href="/calculators/calorie-calculator/">Calorie &amp; TDEE Calculator</a>, which multiplies BMR by your activity level. Eating below your BMR for long periods is generally not recommended without medical supervision.</p>
+</section>
+<!-- ROT:guide:end -->
+<!-- FAQ Section -->
     <div class="glass-card content-section" style="margin-top: 24px; text-align: left;">
       <h3>Frequently Asked Questions</h3>
       <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
@@ -268,14 +314,26 @@
 
       </div>
     </div>
-  </main>
+  <!-- ROT:related:start -->
+<section class="rot-related" aria-labelledby="related-tools-h">
+  <h2 id="related-tools-h">Related free tools</h2>
+  <div class="rot-related-grid">
+    <a class="rot-related-card" href="/calculators/calorie-calculator/"><span class="rot-rc-name">Calorie &amp; TDEE Calculator</span><span class="rot-rc-desc">Daily calories to maintain, lose or gain weight.</span></a>
+    <a class="rot-related-card" href="/calculators/bmi-calculator/"><span class="rot-rc-name">BMI Calculator</span><span class="rot-rc-desc">Body Mass Index in metric or imperial units.</span></a>
+    <a class="rot-related-card" href="/calculators/body-fat-calculator/"><span class="rot-rc-name">Body Fat Calculator</span><span class="rot-rc-desc">Body fat % with the US Navy tape method.</span></a>
+    <a class="rot-related-card" href="/calculators/water-intake-calculator/"><span class="rot-rc-name">Water Intake Calculator</span><span class="rot-rc-desc">How much water to drink per day.</span></a>
+  </div>
+  <a class="rot-related-all" href="/calculators/">Browse all Calculators →</a>
+</section>
+<!-- ROT:related:end -->
+</main>
 
     <footer class="glass-footer">
     <div class="footer-nav">
-      <a href="../../about/index.html">About</a>
-      <a href="../../privacy-policy/index.html">Privacy Policy</a>
-      <a href="../../terms-of-service/index.html">Terms of Service</a>
-      <a href="../../contact/index.html">Contact Us</a>
+      <a href="/about/">About</a>
+      <a href="/privacy-policy/">Privacy Policy</a>
+      <a href="/terms-of-service/">Terms of Service</a>
+      <a href="/contact/">Contact Us</a>
     </div>
     <p class="footer-copyright">&copy; 2026 Real Online Tools. Free browser utilities — no file uploads to our servers.</p>
   </footer>
@@ -425,5 +483,9 @@
       });
     });
   </script>
+<!-- ROT:scripts:start -->
+<script src="/assets/js/tools-data.js" defer></script>
+<script src="/assets/js/site-search.js" defer></script>
+<!-- ROT:scripts:end -->
 </body>
 </html>

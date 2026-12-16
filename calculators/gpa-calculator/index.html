@@ -177,16 +177,45 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-title" content="Real Online Tools" />
   <link rel="manifest" href="/site.webmanifest" />
+<!-- ROT:webapp-ld:start -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "GPA Calculator",
+  "url": "https://realonlinetools.com/calculators/gpa-calculator/",
+  "description": "Calculate semester GPA using custom letter grades and course credits. Supports 4.0 and 10.0 scales privately on-device.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any (runs in your web browser)",
+  "browserRequirements": "Requires JavaScript and a modern web browser",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Real Online Tools",
+    "url": "https://realonlinetools.com/"
+  },
+  "about": {
+    "@type": "Thing",
+    "name": "Calculators"
+  }
+}
+</script>
+<!-- ROT:webapp-ld:end -->
 </head>
 <body>
   <div class="bg-drifter"></div>
   
           <nav class="pill-nav">
-    <a href="../../index.html">Home</a>
-    <a href="../../image-tools/index.html">Image Tools</a>
-    <a href="../../text-tools/index.html">Text Tools</a>
-    <a href="../../pdf-tools/index.html">PDF Tools</a>
-    <a href="../../calculators/index.html" class="active">Calculators</a>
+    <a href="/">Home</a>
+    <a href="/image-tools/">Image Tools</a>
+    <a href="/text-tools/">Text Tools</a>
+    <a href="/pdf-tools/">PDF Tools</a>
+    <a href="/calculators/" class="active">Calculators</a>
   </nav>
 
   <main class="tool-wrapper">
@@ -230,7 +259,29 @@
       <p>Enter your grades and credits to calculate your semester GPA instantly in your browser.</p>
     </div>
 
-    <!-- FAQ Section -->
+    <!-- ROT:guide:start -->
+<section class="glass-card content-section rot-guide" style="margin-top: 24px; text-align: left;">
+<h2>How to calculate your GPA</h2>
+<ol>
+<li>Choose the <strong>4.0</strong> or <strong>10-point</strong> grading scale.</li>
+<li>Add a row for each course and enter its credits (credit hours).</li>
+<li>Select the grade you earned. Your weighted GPA updates as you go.</li>
+</ol>
+<h2>GPA formula</h2>
+<p><strong>GPA = Σ (grade points × credits) ÷ Σ credits</strong></p>
+<p>Each course's grade points are multiplied by its credits, added together, and divided by the total credits. A 4-credit course therefore counts twice as much as a 2-credit course.</p>
+<h2>Worked example (4.0 scale)</h2>
+<ul>
+<li>Calculus, 4 credits, A (4.0) → 16.0</li>
+<li>Physics, 3 credits, B+ (3.3) → 9.9</li>
+<li>English, 2 credits, A− (3.7) → 7.4</li>
+</ul>
+<p>Total = 33.3 grade points ÷ 9 credits = <strong>3.70 GPA</strong>.</p>
+<h2>GPA vs CGPA</h2>
+<p>GPA usually refers to one semester or term. CGPA (cumulative GPA) combines all semesters so far. To combine several semesters, use the <a href="/calculators/cgpa-calculator/">CGPA Calculator</a>. Grade-point values differ between universities, so always check your institution's official scale.</p>
+</section>
+<!-- ROT:guide:end -->
+<!-- FAQ Section -->
     <div class="glass-card content-section" style="margin-top: 24px; text-align: left;">
       <h3>Frequently Asked Questions</h3>
       <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
@@ -272,14 +323,26 @@
 
       </div>
     </div>
-  </main>
+  <!-- ROT:related:start -->
+<section class="rot-related" aria-labelledby="related-tools-h">
+  <h2 id="related-tools-h">Related free tools</h2>
+  <div class="rot-related-grid">
+    <a class="rot-related-card" href="/calculators/cgpa-calculator/"><span class="rot-rc-name">CGPA Calculator</span><span class="rot-rc-desc">Cumulative GPA across all semesters.</span></a>
+    <a class="rot-related-card" href="/calculators/percentage-to-grade-converter/"><span class="rot-rc-name">Percentage to Grade Converter</span><span class="rot-rc-desc">Convert exam percentage to a letter grade.</span></a>
+    <a class="rot-related-card" href="/calculators/percentage-calculator/"><span class="rot-rc-name">Percentage Calculator</span><span class="rot-rc-desc">X% of Y and &#x27;what percent is X of Y&#x27;.</span></a>
+    <a class="rot-related-card" href="/text-tools/word-counter/"><span class="rot-rc-name">Word Counter</span><span class="rot-rc-desc">Count words, characters, sentences &amp; reading time.</span></a>
+  </div>
+  <a class="rot-related-all" href="/calculators/">Browse all Calculators →</a>
+</section>
+<!-- ROT:related:end -->
+</main>
 
     <footer class="glass-footer">
     <div class="footer-nav">
-      <a href="../../about/index.html">About</a>
-      <a href="../../privacy-policy/index.html">Privacy Policy</a>
-      <a href="../../terms-of-service/index.html">Terms of Service</a>
-      <a href="../../contact/index.html">Contact Us</a>
+      <a href="/about/">About</a>
+      <a href="/privacy-policy/">Privacy Policy</a>
+      <a href="/terms-of-service/">Terms of Service</a>
+      <a href="/contact/">Contact Us</a>
     </div>
     <p class="footer-copyright">&copy; 2026 Real Online Tools. Free browser utilities — no file uploads to our servers.</p>
   </footer>
@@ -453,5 +516,9 @@
       });
     });
   </script>
+<!-- ROT:scripts:start -->
+<script src="/assets/js/tools-data.js" defer></script>
+<script src="/assets/js/site-search.js" defer></script>
+<!-- ROT:scripts:end -->
 </body>
 </html>

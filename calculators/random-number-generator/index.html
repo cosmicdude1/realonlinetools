@@ -197,16 +197,45 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-title" content="Real Online Tools" />
   <link rel="manifest" href="/site.webmanifest" />
+<!-- ROT:webapp-ld:start -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Random Number Generator",
+  "url": "https://realonlinetools.com/calculators/random-number-generator/",
+  "description": "Generate cryptographically secure random numbers or non-repeating lists. 100% private, client-side, using crypto.getRandomValues().",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (runs in your web browser)",
+  "browserRequirements": "Requires JavaScript and a modern web browser",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Real Online Tools",
+    "url": "https://realonlinetools.com/"
+  },
+  "about": {
+    "@type": "Thing",
+    "name": "Calculators"
+  }
+}
+</script>
+<!-- ROT:webapp-ld:end -->
 </head>
 <body>
   <div class="bg-drifter"></div>
   
           <nav class="pill-nav">
-    <a href="../../index.html">Home</a>
-    <a href="../../image-tools/index.html">Image Tools</a>
-    <a href="../../text-tools/index.html">Text Tools</a>
-    <a href="../../pdf-tools/index.html">PDF Tools</a>
-    <a href="../../calculators/index.html" class="active">Calculators</a>
+    <a href="/">Home</a>
+    <a href="/image-tools/">Image Tools</a>
+    <a href="/text-tools/">Text Tools</a>
+    <a href="/pdf-tools/">PDF Tools</a>
+    <a href="/calculators/" class="active">Calculators</a>
   </nav>
 
   <main class="tool-wrapper">
@@ -260,7 +289,27 @@
       <p>Generate random sequences or lists instantly in your browser, keeping your details private.</p>
     </div>
 
-    <!-- FAQ Section -->
+    <!-- ROT:guide:start -->
+<section class="glass-card content-section rot-guide" style="margin-top: 24px; text-align: left;">
+<h2>How to generate random numbers</h2>
+<ol>
+<li>Enter the <strong>minimum</strong> and <strong>maximum</strong> values (both included).</li>
+<li>Optionally enable multiple numbers and choose how many you need.</li>
+<li>Click generate. Every click produces a fresh, independent result.</li>
+</ol>
+<h2>How random is it?</h2>
+<p>The generator uses the browser's cryptographically secure random source, <code>crypto.getRandomValues()</code>, rather than the basic <code>Math.random()</code>. That makes results unpredictable and suitable for fair draws — the same source browsers use to create encryption keys.</p>
+<h2>Popular uses</h2>
+<ul>
+<li><strong>Giveaways and raffles:</strong> number your entries, then pick a winner between 1 and the total.</li>
+<li><strong>Classrooms:</strong> choose a student or a question at random.</li>
+<li><strong>Games:</strong> roll a die (1–6), flip a coin (1–2) or pick a card.</li>
+<li><strong>Sampling:</strong> select random rows for a survey or audit.</li>
+</ul>
+<p>Tip: for a public giveaway, record your screen while you generate the number so participants can see the draw was fair.</p>
+</section>
+<!-- ROT:guide:end -->
+<!-- FAQ Section -->
     <div class="glass-card content-section" style="margin-top: 24px; text-align: left;">
       <h3>Frequently Asked Questions</h3>
       <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
@@ -302,14 +351,26 @@
 
       </div>
     </div>
-  </main>
+  <!-- ROT:related:start -->
+<section class="rot-related" aria-labelledby="related-tools-h">
+  <h2 id="related-tools-h">Related free tools</h2>
+  <div class="rot-related-grid">
+    <a class="rot-related-card" href="/calculators/scientific-calculator/"><span class="rot-rc-name">Scientific Calculator</span><span class="rot-rc-desc">Trig, logs, powers &amp; roots in DEG or RAD.</span></a>
+    <a class="rot-related-card" href="/calculators/fraction-calculator/"><span class="rot-rc-name">Fraction Calculator</span><span class="rot-rc-desc">Add, subtract, multiply &amp; divide fractions.</span></a>
+    <a class="rot-related-card" href="/text-tools/lorem-ipsum/"><span class="rot-rc-name">Lorem Ipsum Generator</span><span class="rot-rc-desc">Generate placeholder paragraphs for mockups.</span></a>
+    <a class="rot-related-card" href="/calculators/percentage-calculator/"><span class="rot-rc-name">Percentage Calculator</span><span class="rot-rc-desc">X% of Y and &#x27;what percent is X of Y&#x27;.</span></a>
+  </div>
+  <a class="rot-related-all" href="/calculators/">Browse all Calculators →</a>
+</section>
+<!-- ROT:related:end -->
+</main>
 
     <footer class="glass-footer">
     <div class="footer-nav">
-      <a href="../../about/index.html">About</a>
-      <a href="../../privacy-policy/index.html">Privacy Policy</a>
-      <a href="../../terms-of-service/index.html">Terms of Service</a>
-      <a href="../../contact/index.html">Contact Us</a>
+      <a href="/about/">About</a>
+      <a href="/privacy-policy/">Privacy Policy</a>
+      <a href="/terms-of-service/">Terms of Service</a>
+      <a href="/contact/">Contact Us</a>
     </div>
     <p class="footer-copyright">&copy; 2026 Real Online Tools. Free browser utilities — no file uploads to our servers.</p>
   </footer>
@@ -452,5 +513,9 @@
       });
     });
   </script>
+<!-- ROT:scripts:start -->
+<script src="/assets/js/tools-data.js" defer></script>
+<script src="/assets/js/site-search.js" defer></script>
+<!-- ROT:scripts:end -->
 </body>
 </html>

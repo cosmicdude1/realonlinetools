@@ -75,6 +75,13 @@ export async function onRequest(context) {
   const { request, next } = context;
   const url = new URL(request.url);
 
+  // Consolidate the www host onto the canonical apex domain (avoids a full
+  // duplicate copy of the site being crawlable at www.realonlinetools.com).
+  if (url.hostname === 'www.realonlinetools.com') {
+    url.hostname = 'realonlinetools.com';
+    return Response.redirect(url.toString(), 301);
+  }
+
   if (isBlockedPath(url.pathname)) {
     return new Response('Not Found', {
       status: 404,

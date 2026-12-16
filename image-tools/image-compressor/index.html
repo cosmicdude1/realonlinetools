@@ -13,8 +13,8 @@
     gtag('config', 'G-FS2C7XRF90');
   </script><meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Compress Image to 50KB, 100KB, 200KB Online Free | RealOnlineTools</title>
-  <meta name="description" content="Compress images to 20kb, 50kb, 100kb, or 200kb without losing quality. Bulk compress JPG, PNG, and WebP images instantly on-device.">
+  <title>Compress Image to 20KB, 50KB, 100KB Online Free | RealOnlineTools</title>
+  <meta name="description" content="Compress JPG, PNG and WebP images to an exact size like 20KB, 50KB or 100KB. Bulk compress photos in your browser. No uploads, no sign-up, free.">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin.woff2" crossorigin>
   <link rel="stylesheet" href="../../assets/css/base.css">
   <link rel="stylesheet" href="../../assets/css/glass.css">
@@ -75,6 +75,16 @@
     .btn-action:hover { background: #2563eb; }
     .btn-action:disabled { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.3); cursor: not-allowed; }
     @media (max-width: 700px) { .controls-grid { grid-template-columns: 1fr; } }
+    .target-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
+    .target-row .btn-preset { padding: 10px 16px; }
+    .target-custom { display: flex; align-items: center; gap: 8px; }
+    .target-custom input { width: 120px; }
+    .target-hint { font-size: 13px; color: var(--text-muted); margin: 4px 0 24px; }
+    .result-list { list-style: none; margin: 16px 0 0; padding: 0; text-align: left; font-size: 14px; }
+    .result-list li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid rgba(255,255,255,0.06); color: var(--text-secondary); }
+    .result-list .ok { color: var(--success); font-weight: 600; white-space: nowrap; }
+    .result-list .warn { color: #f59e0b; font-weight: 600; white-space: nowrap; }
+    .result-list .fname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   </style>
   
   
@@ -88,8 +98,8 @@
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://realonlinetools.com/image-tools/image-compressor/">
-  <meta property="og:title" content="Compress Image to 50KB, 100KB, 200KB Online Free | RealOnlineTools">
-  <meta property="og:description" content="Compress images to 20kb, 50kb, 100kb, or 200kb without losing quality. Bulk compress JPG, PNG, and WebP images instantly on-device.">
+  <meta property="og:title" content="Compress Image to 20KB, 50KB, 100KB Online Free | RealOnlineTools">
+  <meta property="og:description" content="Compress JPG, PNG and WebP images to an exact size like 20KB, 50KB or 100KB. Bulk compress photos in your browser. No uploads, no sign-up, free.">
   <meta property="og:image" content="https://realonlinetools.com/og-image.png">
   <meta property="og:image:width" content="1731">
   <meta property="og:image:height" content="909">
@@ -98,8 +108,8 @@
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://realonlinetools.com/image-tools/image-compressor/">
-  <meta name="twitter:title" content="Compress Image to 50KB, 100KB, 200KB Online Free | RealOnlineTools">
-  <meta name="twitter:description" content="Compress images to 20kb, 50kb, 100kb, or 200kb without losing quality. Bulk compress JPG, PNG, and WebP images instantly on-device.">
+  <meta name="twitter:title" content="Compress Image to 20KB, 50KB, 100KB Online Free | RealOnlineTools">
+  <meta name="twitter:description" content="Compress JPG, PNG and WebP images to an exact size like 20KB, 50KB or 100KB. Bulk compress photos in your browser. No uploads, no sign-up, free.">
   <meta name="twitter:image" content="https://realonlinetools.com/og-image.png">
 
   <!-- JSON-LD Structured Data -->
@@ -129,6 +139,7 @@
   ]
 }
   </script>
+  <!-- ROT:landing-faqld:start -->
   <script type="application/ld+json">
   {
   "@context": "https://schema.org",
@@ -169,23 +180,53 @@
   ]
 }
   </script>
+  <!-- ROT:landing-faqld:end -->
   <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="shortcut icon" href="/favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-title" content="Real Online Tools" />
   <link rel="manifest" href="/site.webmanifest" />
+<!-- ROT:webapp-ld:start -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Image Compressor",
+  "url": "https://realonlinetools.com/image-tools/image-compressor/",
+  "description": "Compress JPG, PNG and WebP images to an exact size like 20KB, 50KB or 100KB. Bulk compress photos in your browser. No uploads, no sign-up, free.",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any (runs in your web browser)",
+  "browserRequirements": "Requires JavaScript and a modern web browser",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Real Online Tools",
+    "url": "https://realonlinetools.com/"
+  },
+  "about": {
+    "@type": "Thing",
+    "name": "Image Tools"
+  }
+}
+</script>
+<!-- ROT:webapp-ld:end -->
 </head>
 <body>
 
   <div class="bg-drifter"></div>
 
           <nav class="pill-nav">
-    <a href="../../index.html">Home</a>
-    <a href="../../image-tools/index.html" class="active">Image Tools</a>
-    <a href="../../text-tools/index.html">Text Tools</a>
-    <a href="../../pdf-tools/index.html">PDF Tools</a>
-    <a href="../../calculators/index.html">Calculators</a>
+    <a href="/">Home</a>
+    <a href="/image-tools/" class="active">Image Tools</a>
+    <a href="/text-tools/">Text Tools</a>
+    <a href="/pdf-tools/">PDF Tools</a>
+    <a href="/calculators/">Calculators</a>
   </nav>
 
   <main class="tool-wrapper">
@@ -198,8 +239,8 @@
         </div>
       </div>
       
-      <h1 style="font-size: 32px; font-weight: 700; margin-bottom: 8px;">Image Optimizer Pro</h1>
-      <p style="color: var(--text-secondary); font-size: 16px;">Compress, resize, and convert unlimited files instantly.</p>
+      <h1 style="font-size: 32px; font-weight: 700; margin-bottom: 8px;">Image Compressor — Reduce Photo Size to Any KB</h1>
+      <p id="tool-intro" style="color: var(--text-secondary); font-size: 16px;">Compress JPG, PNG and WebP photos to an exact size like 20KB, 50KB or 100KB — in bulk, without uploading them.</p>
 
       <!-- Step 1: Upload -->
       <label for="file-input" class="drop-zone" id="drop-zone">
@@ -212,7 +253,21 @@
       <!-- Step 2: Controls Pipeline -->
       <div id="workspace">
         
-        <h3 style="font-size: 14px; margin-bottom: 12px; color: var(--text-muted); text-transform: uppercase;">1. Quick Presets</h3>
+        <h3 style="font-size: 14px; margin-bottom: 12px; color: var(--text-muted); text-transform: uppercase;">1. Target File Size (optional)</h3>
+        <div class="target-row" role="group" aria-label="Target file size">
+          <button type="button" class="btn-preset btn-target active" data-kb="">No limit</button>
+          <button type="button" class="btn-preset btn-target" data-kb="20">20 KB</button>
+          <button type="button" class="btn-preset btn-target" data-kb="50">50 KB</button>
+          <button type="button" class="btn-preset btn-target" data-kb="100">100 KB</button>
+          <button type="button" class="btn-preset btn-target" data-kb="200">200 KB</button>
+          <button type="button" class="btn-preset btn-target" data-kb="500">500 KB</button>
+          <label class="target-custom"><span class="sr-only">Custom target size in KB</span>
+            <input type="number" id="inp-target" class="glass-input" min="5" max="20000" step="1" placeholder="Custom" inputmode="numeric"> <span style="color:var(--text-muted);font-size:13px;">KB</span>
+          </label>
+        </div>
+        <p class="target-hint" id="target-hint">Each image is compressed to the best quality that fits under the target. Leave on "No limit" to use the quality slider instead.</p>
+
+        <h3 style="font-size: 14px; margin-bottom: 12px; color: var(--text-muted); text-transform: uppercase;">2. Quick Presets</h3>
         <div class="preset-row">
           <button class="btn-preset active" onclick="applyPreset(0.7, '', 'image/webp', this)">Web Optimized (WebP)</button>
           <button class="btn-preset" onclick="applyPreset(0.8, '1080', 'image/jpeg', this)">Instagram / Social (JPG)</button>
@@ -220,7 +275,7 @@
           <button class="btn-preset" onclick="applyPreset(1.0, '', 'image/png', this)">Format Only (PNG)</button>
         </div>
 
-        <h3 style="font-size: 14px; margin-bottom: 12px; margin-top: 32px; color: var(--text-muted); text-transform: uppercase;">2. Manual Adjustments</h3>
+        <h3 style="font-size: 14px; margin-bottom: 12px; margin-top: 32px; color: var(--text-muted); text-transform: uppercase;">3. Manual Adjustments</h3>
         <div class="controls-grid">
           <div class="input-group">
             <label>Quality: <span id="qual-val" style="color:var(--text-primary);">70%</span></label>
@@ -244,11 +299,13 @@
         <div class="status-panel">
           <div class="file-count" id="file-status">0 files ready for processing</div>
           <button class="btn-action" id="btn-process">Process & Download ZIP</button>
+          <ul class="result-list" id="result-list" aria-live="polite"></ul>
         </div>
 
       </div>
     </div>
   
+    <!-- ROT:landing-swap:start -->
     <!-- SEO & FAQ Section -->
     <div class="glass-card content-section" style="margin-top: 32px; text-align: left;">
       <h2>About Image Compressor</h2>
@@ -315,6 +372,19 @@
 
       </div>
     </div>
+    <!-- ROT:landing-swap:end --><!-- ROT:related:start -->
+<section class="rot-related" aria-labelledby="related-tools-h">
+  <h2 id="related-tools-h">Related free tools</h2>
+  <div class="rot-related-grid">
+    <a class="rot-related-card" href="/image-tools/image-resizer/"><span class="rot-rc-name">Image Resizer</span><span class="rot-rc-desc">Resize images to exact pixel dimensions.</span></a>
+    <a class="rot-related-card" href="/image-tools/image-format-converter/"><span class="rot-rc-name">Image Format Converter</span><span class="rot-rc-desc">Convert between JPG, PNG and WebP instantly.</span></a>
+    <a class="rot-related-card" href="/image-tools/image-cropper/"><span class="rot-rc-name">Image Cropper</span><span class="rot-rc-desc">Crop photos to 1:1, 16:9, 4:5 and custom ratios.</span></a>
+    <a class="rot-related-card" href="/pdf-tools/pdf-compressor/"><span class="rot-rc-name">PDF Compressor</span><span class="rot-rc-desc">Shrink PDF file size for email and uploads.</span></a>
+  </div>
+  <a class="rot-related-all" href="/image-tools/">Browse all Image Tools →</a>
+</section>
+<!-- ROT:related:end -->
+
   </main>
 
   <script>
@@ -339,6 +409,64 @@
     inpSize.addEventListener('input', clearActivePresets);
     inpFormat.addEventListener('change', clearActivePresets);
 
+    // ---- Target file size (KB) ----
+    const inpTarget = document.getElementById('inp-target');
+    const targetBtns = document.querySelectorAll('.btn-target');
+    const resultList = document.getElementById('result-list');
+    let targetKB = null;
+
+    function setTarget(kb, fromInput) {
+      const n = parseInt(kb, 10);
+      targetKB = n > 0 ? n : null;
+      const activeKey = fromInput && targetKB ? null : (targetKB ? String(targetKB) : '');
+      targetBtns.forEach(b => b.classList.toggle('active', (b.dataset.kb || '') === activeKey));
+      if (!fromInput) inpTarget.value = '';
+      // PNG ignores the quality setting, so size targets need a lossy format.
+      if (targetKB && inpFormat.value === 'image/png') inpFormat.value = 'image/jpeg';
+    }
+    targetBtns.forEach(b => b.addEventListener('click', () => setTarget(b.dataset.kb, false)));
+    inpTarget.addEventListener('input', () => setTarget(inpTarget.value, true));
+    (function initTargetFromPage() {
+      const q = new URLSearchParams(location.search).get('kb');
+      const preset = q || document.body.dataset.defaultKb;
+      if (preset && parseInt(preset, 10) > 0) {
+        const match = Array.from(targetBtns).some(b => b.dataset.kb === String(parseInt(preset, 10)));
+        if (match) { setTarget(preset, false); } else { inpTarget.value = parseInt(preset, 10); setTarget(preset, true); }
+        inpFormat.value = 'image/jpeg';
+      }
+    })();
+
+    function fmtSize(bytes) {
+      return bytes >= 1048576 ? (bytes / 1048576).toFixed(2) + ' MB' : Math.max(1, Math.round(bytes / 1024)) + ' KB';
+    }
+
+    async function compressOne(file, baseOptions) {
+      if (!targetKB) return imageCompression(file, baseOptions);
+      const limit = targetKB * 1024;
+      let opts = Object.assign({}, baseOptions, { maxSizeMB: targetKB / 1024, maxIteration: 30 });
+      let out = await imageCompression(file, opts);
+      // Fallback: shrink dimensions step by step if quality alone could not reach the target.
+      let dim = baseOptions.maxWidthOrHeight || 2400;
+      for (let i = 0; out.size > limit && i < 8; i++) {
+        dim = Math.round(dim * 0.8);
+        opts = Object.assign({}, opts, { maxWidthOrHeight: dim });
+        out = await imageCompression(file, opts);
+      }
+      return out;
+    }
+
+    function reportResult(original, compressed) {
+      const li = document.createElement('li');
+      const name = document.createElement('span');
+      name.className = 'fname'; name.textContent = original.name;
+      const res = document.createElement('span');
+      const hit = !targetKB || compressed.size <= targetKB * 1024;
+      res.className = hit ? 'ok' : 'warn';
+      res.textContent = fmtSize(original.size) + ' → ' + fmtSize(compressed.size) + (hit ? '' : ' (above target)');
+      li.append(name, res);
+      resultList.appendChild(li);
+    }
+
     function applyPreset(quality, size, format, btnElement) {
       inpQuality.value = quality;
       qualVal.textContent = Math.round(quality * 100) + '%';
@@ -350,7 +478,7 @@
     }
 
     function clearActivePresets() {
-      document.querySelectorAll('.btn-preset').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.preset-row .btn-preset').forEach(btn => btn.classList.remove('active'));
     }
 
     // Handle File Input (Drag/Drop/Click/Paste)
@@ -395,6 +523,8 @@
       btnProcess.textContent = 'Processing locally...';
 
       const quality = parseFloat(inpQuality.value);
+      resultList.innerHTML = '';
+      if (targetKB && inpFormat.value === 'image/png') inpFormat.value = 'image/jpeg';
       const maxSize = parseInt(inpSize.value) || undefined;
       const fileType = inpFormat.value;
       const ext = fileType === 'image/jpeg' ? 'jpg' : fileType.split('/')[1];
@@ -410,7 +540,8 @@
       try {
         if (rawFiles.length === 1) {
           // Single file processing
-          const compressedFile = await imageCompression(rawFiles[0], options);
+          const compressedFile = await compressOne(rawFiles[0], options);
+          reportResult(rawFiles[0], compressedFile);
           downloadBlob(compressedFile, `optimized-${rawFiles[0].name.replace(/\.[^/.]+$/, "")}.${ext}`);
         } else {
           // Batch processing to ZIP
@@ -418,7 +549,8 @@
           const usedNamesLower = new Set();
           for (let i = 0; i < rawFiles.length; i++) {
             btnProcess.textContent = `Compressing ${i + 1} of ${rawFiles.length}...`;
-            const compressedFile = await imageCompression(rawFiles[i], options);
+            const compressedFile = await compressOne(rawFiles[i], options);
+            reportResult(rawFiles[i], compressedFile);
             const base = `optimized-${rawFiles[i].name.replace(/\.[^/.]+$/, "")}`;
             let candidate = `${base}.${ext}`;
             let suffix = 2;
@@ -492,12 +624,16 @@
   </script>
   <footer class="glass-footer">
     <div class="footer-nav">
-      <a href="../../about/index.html">About</a>
-      <a href="../../privacy-policy/index.html">Privacy Policy</a>
-      <a href="../../terms-of-service/index.html">Terms of Service</a>
-      <a href="../../contact/index.html">Contact Us</a>
+      <a href="/about/">About</a>
+      <a href="/privacy-policy/">Privacy Policy</a>
+      <a href="/terms-of-service/">Terms of Service</a>
+      <a href="/contact/">Contact Us</a>
     </div>
     <p class="footer-copyright">&copy; 2026 Real Online Tools. Free browser utilities — no file uploads to our servers.</p>
   </footer>
+<!-- ROT:scripts:start -->
+<script src="/assets/js/tools-data.js" defer></script>
+<script src="/assets/js/site-search.js" defer></script>
+<!-- ROT:scripts:end -->
 </body>
 </html>

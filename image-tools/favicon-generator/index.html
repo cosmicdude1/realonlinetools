@@ -13,7 +13,7 @@
     gtag('config', 'G-FS2C7XRF90');
   </script><meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Favicon Generator | PNG to ICO 16x16, 32x32, 180x180 | RealOnlineTools</title>
+  <title>Favicon Generator — PNG to ICO (16, 32, 48px) | RealOnlineTools</title>
   <meta name="description" content="Create favicon.ico files from images, text, or logos. Generate standard Apple touch icons and multi-size ICO files privately.">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin.woff2" crossorigin>
   <link rel="stylesheet" href="../../assets/css/base.css">
@@ -40,7 +40,7 @@
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://realonlinetools.com/image-tools/favicon-generator/">
-  <meta property="og:title" content="Favicon Generator | PNG to ICO 16x16, 32x32, 180x180 | RealOnlineTools">
+  <meta property="og:title" content="Favicon Generator — PNG to ICO (16, 32, 48px) | RealOnlineTools">
   <meta property="og:description" content="Create favicon.ico files from images, text, or logos. Generate standard Apple touch icons and multi-size ICO files privately.">
   <meta property="og:image" content="https://realonlinetools.com/og-image.png">
   <meta property="og:image:width" content="1731">
@@ -50,7 +50,7 @@
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://realonlinetools.com/image-tools/favicon-generator/">
-  <meta name="twitter:title" content="Favicon Generator | PNG to ICO 16x16, 32x32, 180x180 | RealOnlineTools">
+  <meta name="twitter:title" content="Favicon Generator — PNG to ICO (16, 32, 48px) | RealOnlineTools">
   <meta name="twitter:description" content="Create favicon.ico files from images, text, or logos. Generate standard Apple touch icons and multi-size ICO files privately.">
   <meta name="twitter:image" content="https://realonlinetools.com/og-image.png">
 
@@ -127,15 +127,44 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-title" content="Real Online Tools" />
   <link rel="manifest" href="/site.webmanifest" />
+<!-- ROT:webapp-ld:start -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Favicon Generator",
+  "url": "https://realonlinetools.com/image-tools/favicon-generator/",
+  "description": "Create favicon.ico files from images, text, or logos. Generate standard Apple touch icons and multi-size ICO files privately.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any (runs in your web browser)",
+  "browserRequirements": "Requires JavaScript and a modern web browser",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Real Online Tools",
+    "url": "https://realonlinetools.com/"
+  },
+  "about": {
+    "@type": "Thing",
+    "name": "Image Tools"
+  }
+}
+</script>
+<!-- ROT:webapp-ld:end -->
 </head>
 <body>
   <div class="bg-drifter"></div>
           <nav class="pill-nav">
-    <a href="../../index.html">Home</a>
-    <a href="../../image-tools/index.html" class="active">Image Tools</a>
-    <a href="../../text-tools/index.html">Text Tools</a>
-    <a href="../../pdf-tools/index.html">PDF Tools</a>
-    <a href="../../calculators/index.html">Calculators</a>
+    <a href="/">Home</a>
+    <a href="/image-tools/" class="active">Image Tools</a>
+    <a href="/text-tools/">Text Tools</a>
+    <a href="/pdf-tools/">PDF Tools</a>
+    <a href="/calculators/">Calculators</a>
   </nav>
 
   <main class="tool-wrapper">
@@ -166,7 +195,26 @@
       <p>It runs entirely in your browser using local canvas processing, allowing you to generate icons securely without server uploads.</p>
     </div>
 
-    <!-- FAQ Section -->
+    <!-- ROT:guide:start -->
+<section class="glass-card content-section rot-guide" style="margin-top: 24px; text-align: left;">
+<h2>How to make a favicon from an image</h2>
+<ol>
+<li>Upload a square logo or icon — PNG with a transparent background works best.</li>
+<li>The generator scales it down into the standard favicon sizes and packs them into a single <code>.ico</code> file.</li>
+<li>Download <code>favicon.ico</code> and place it in the root folder of your website.</li>
+</ol>
+<h2>Adding the favicon to your site</h2>
+<p>Browsers automatically request <code>/favicon.ico</code> from your domain root, so simply uploading the file there is often enough. For explicit control, add this line inside your page's <code>&lt;head&gt;</code>:</p>
+<p><code>&lt;link rel="icon" href="/favicon.ico" sizes="any"&gt;</code></p>
+<h2>Design tips for small icons</h2>
+<ul>
+<li><strong>Simplify.</strong> At 16×16 pixels, text and thin lines turn to mush. Use a single bold letter or symbol.</li>
+<li><strong>Start square.</strong> Crop your logo to 1:1 first with the <a href="/image-tools/image-cropper/">Image Cropper</a> so nothing gets squashed.</li>
+<li><strong>Check contrast.</strong> Your icon will sit on both light and dark browser tabs — test it against both.</li>
+</ul>
+</section>
+<!-- ROT:guide:end -->
+<!-- FAQ Section -->
     <div class="glass-card content-section" style="margin-top: 24px; text-align: left;">
       <h3>Frequently Asked Questions</h3>
       <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
@@ -220,7 +268,19 @@
 
       </div>
     </div>
-  </main>
+  <!-- ROT:related:start -->
+<section class="rot-related" aria-labelledby="related-tools-h">
+  <h2 id="related-tools-h">Related free tools</h2>
+  <div class="rot-related-grid">
+    <a class="rot-related-card" href="/image-tools/image-resizer/"><span class="rot-rc-name">Image Resizer</span><span class="rot-rc-desc">Resize images to exact pixel dimensions.</span></a>
+    <a class="rot-related-card" href="/image-tools/image-format-converter/"><span class="rot-rc-name">Image Format Converter</span><span class="rot-rc-desc">Convert between JPG, PNG and WebP instantly.</span></a>
+    <a class="rot-related-card" href="/image-tools/image-cropper/"><span class="rot-rc-name">Image Cropper</span><span class="rot-rc-desc">Crop photos to 1:1, 16:9, 4:5 and custom ratios.</span></a>
+    <a class="rot-related-card" href="/image-tools/image-compressor/"><span class="rot-rc-name">Image Compressor</span><span class="rot-rc-desc">Compress JPG, PNG &amp; WebP to an exact KB size, in bulk.</span></a>
+  </div>
+  <a class="rot-related-all" href="/image-tools/">Browse all Image Tools →</a>
+</section>
+<!-- ROT:related:end -->
+</main>
 
   <script>
     const input = document.getElementById('file-input');
@@ -288,12 +348,16 @@
   </script>
   <footer class="glass-footer">
     <div class="footer-nav">
-      <a href="../../about/index.html">About</a>
-      <a href="../../privacy-policy/index.html">Privacy Policy</a>
-      <a href="../../terms-of-service/index.html">Terms of Service</a>
-      <a href="../../contact/index.html">Contact Us</a>
+      <a href="/about/">About</a>
+      <a href="/privacy-policy/">Privacy Policy</a>
+      <a href="/terms-of-service/">Terms of Service</a>
+      <a href="/contact/">Contact Us</a>
     </div>
     <p class="footer-copyright">&copy; 2026 Real Online Tools. Free browser utilities — no file uploads to our servers.</p>
   </footer>
+<!-- ROT:scripts:start -->
+<script src="/assets/js/tools-data.js" defer></script>
+<script src="/assets/js/site-search.js" defer></script>
+<!-- ROT:scripts:end -->
 </body>
 </html>

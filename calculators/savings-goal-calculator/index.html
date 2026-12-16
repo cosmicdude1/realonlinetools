@@ -108,15 +108,44 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-title" content="Real Online Tools" />
   <link rel="manifest" href="/site.webmanifest" />
+<!-- ROT:webapp-ld:start -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Savings Goal Calculator",
+  "url": "https://realonlinetools.com/calculators/savings-goal-calculator/",
+  "description": "Find out how much to save monthly to reach your target savings goal with expected return interest compoundings.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any (runs in your web browser)",
+  "browserRequirements": "Requires JavaScript and a modern web browser",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Real Online Tools",
+    "url": "https://realonlinetools.com/"
+  },
+  "about": {
+    "@type": "Thing",
+    "name": "Calculators"
+  }
+}
+</script>
+<!-- ROT:webapp-ld:end -->
 </head>
 <body>
   <div class="bg-drifter"></div>
           <nav class="pill-nav">
-    <a href="../../index.html">Home</a>
-    <a href="../../image-tools/index.html">Image Tools</a>
-    <a href="../../text-tools/index.html">Text Tools</a>
-    <a href="../../pdf-tools/index.html">PDF Tools</a>
-    <a href="../../calculators/index.html" class="active">Calculators</a>
+    <a href="/">Home</a>
+    <a href="/image-tools/">Image Tools</a>
+    <a href="/text-tools/">Text Tools</a>
+    <a href="/pdf-tools/">PDF Tools</a>
+    <a href="/calculators/" class="active">Calculators</a>
   </nav>
   <main class="tool-wrapper" style="max-width: 600px; margin: 64px auto; padding: 20px;">
     <div class="glass-card primary">
@@ -152,7 +181,28 @@
       <p>Enter your goal, timeframe, and interest rate to determine your monthly savings requirement instantly on-device.</p>
     </div>
 
-    <!-- FAQ Section -->
+    <!-- ROT:guide:start -->
+<section class="glass-card content-section rot-guide" style="margin-top: 24px; text-align: left;">
+<h2>How to plan a savings goal</h2>
+<ol>
+<li>Enter your <strong>target amount</strong> — a house deposit, a car, an emergency fund or a trip.</li>
+<li>Enter what you have <strong>already saved</strong>.</li>
+<li>Enter the <strong>number of years</strong> and an expected <strong>annual return</strong> (use 0 for a plain savings account).</li>
+<li>The calculator shows the monthly amount you need to put aside.</li>
+</ol>
+<h2>How it's calculated</h2>
+<p>With a 0% return the maths is simple: (goal − current savings) ÷ months. With a positive return, your existing savings grow first: FV = current × (1 + r)<sup>months</sup>, with r = annual rate ÷ 12. The remaining gap is then covered by monthly deposits using the future-value-of-annuity formula: <strong>monthly = gap × r ÷ [(1 + r)<sup>months</sup> − 1]</strong>.</p>
+<h2>Worked example</h2>
+<p>Goal 10,00,000, already saved 1,00,000, 5 years, 7% return. Your existing savings grow to about 1,41,800, leaving a gap of 8,58,200, which needs roughly <strong>12,000 a month</strong>. Without any return you would need 15,000 a month.</p>
+<h2>Make the goal stick</h2>
+<ul>
+<li>Automate the transfer on payday so saving happens before spending.</li>
+<li>Build a 3–6 month emergency fund before investing for other goals.</li>
+<li>Re-run the numbers every year and adjust as your income changes.</li>
+</ul>
+</section>
+<!-- ROT:guide:end -->
+<!-- FAQ Section -->
     <div class="glass-card content-section" style="margin-top: 24px; text-align: left;">
       <h3>Frequently Asked Questions</h3>
       <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
@@ -194,7 +244,19 @@
 
       </div>
     </div>
-  </main>
+  <!-- ROT:related:start -->
+<section class="rot-related" aria-labelledby="related-tools-h">
+  <h2 id="related-tools-h">Related free tools</h2>
+  <div class="rot-related-grid">
+    <a class="rot-related-card" href="/calculators/sip-calculator/"><span class="rot-rc-name">SIP Calculator</span><span class="rot-rc-desc">Estimate mutual fund SIP returns &amp; maturity value.</span></a>
+    <a class="rot-related-card" href="/calculators/compound-interest-calculator/"><span class="rot-rc-name">Compound Interest Calculator</span><span class="rot-rc-desc">Simple &amp; compound interest with any compounding.</span></a>
+    <a class="rot-related-card" href="/calculators/emi-calculator/"><span class="rot-rc-name">EMI Calculator</span><span class="rot-rc-desc">Monthly EMI, total interest &amp; payment for any loan.</span></a>
+    <a class="rot-related-card" href="/calculators/countdown-calculator/"><span class="rot-rc-name">Countdown Calculator</span><span class="rot-rc-desc">Live countdown of days until any date.</span></a>
+  </div>
+  <a class="rot-related-all" href="/calculators/">Browse all Calculators →</a>
+</section>
+<!-- ROT:related:end -->
+</main>
   <script>
     function calculate() {
       const goal = parseFloat(document.getElementById('goal').value) || 0;
@@ -264,12 +326,16 @@
   </script>
   <footer class="glass-footer">
     <div class="footer-nav">
-      <a href="../../about/index.html">About</a>
-      <a href="../../privacy-policy/index.html">Privacy Policy</a>
-      <a href="../../terms-of-service/index.html">Terms of Service</a>
-      <a href="../../contact/index.html">Contact Us</a>
+      <a href="/about/">About</a>
+      <a href="/privacy-policy/">Privacy Policy</a>
+      <a href="/terms-of-service/">Terms of Service</a>
+      <a href="/contact/">Contact Us</a>
     </div>
     <p class="footer-copyright">&copy; 2026 Real Online Tools. Free browser utilities — no file uploads to our servers.</p>
   </footer>
+<!-- ROT:scripts:start -->
+<script src="/assets/js/tools-data.js" defer></script>
+<script src="/assets/js/site-search.js" defer></script>
+<!-- ROT:scripts:end -->
 </body>
 </html>
