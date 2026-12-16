@@ -264,6 +264,9 @@
           <label class="target-custom"><span class="sr-only">Custom target size in KB</span>
             <input type="number" id="inp-target" class="glass-input" min="5" max="20000" step="1" placeholder="Custom" inputmode="numeric"> <span style="color:var(--text-muted);font-size:13px;">KB</span>
           </label>
+          <label class="target-custom"><span style="color:var(--text-muted);font-size:13px;">Min</span>
+            <input type="number" id="inp-min" class="glass-input" min="0" max="20000" step="1" placeholder="optional" inputmode="numeric" aria-label="Minimum file size in KB"> <span style="color:var(--text-muted);font-size:13px;">KB</span>
+          </label>
         </div>
         <p class="target-hint" id="target-hint">Each image is compressed to the best quality that fits under the target. Leave on "No limit" to use the quality slider instead.</p>
 
@@ -414,6 +417,11 @@
     const targetBtns = document.querySelectorAll('.btn-target');
     const resultList = document.getElementById('result-list');
     let targetKB = null;
+    const inpMin = document.getElementById('inp-min');
+    function minKB() {
+      const n = parseInt(inpMin.value, 10);
+      return n > 0 && (!targetKB || n < targetKB) ? n : null;
+    }
 
     function setTarget(kb, fromInput) {
       const n = parseInt(kb, 10);
@@ -429,6 +437,8 @@
     (function initTargetFromPage() {
       const q = new URLSearchParams(location.search).get('kb');
       const preset = q || document.body.dataset.defaultKb;
+      const qMin = new URLSearchParams(location.search).get('min') || document.body.dataset.minKb;
+      if (qMin && parseInt(qMin, 10) > 0) inpMin.value = parseInt(qMin, 10);
       if (preset && parseInt(preset, 10) > 0) {
         const match = Array.from(targetBtns).some(b => b.dataset.kb === String(parseInt(preset, 10)));
         if (match) { setTarget(preset, false); } else { inpTarget.value = parseInt(preset, 10); setTarget(preset, true); }
@@ -445,6 +455,7 @@
       const limit = targetKB * 1024;
       let opts = Object.assign({}, baseOptions, { maxSizeMB: targetKB / 1024, maxIteration: 30 });
       let out = await imageCompression(file, opts);
+      const min = minKB();
       // Fallback: shrink dimensions step by step if quality alone could not reach the target.
       let dim = baseOptions.maxWidthOrHeight || 2400;
       for (let i = 0; out.size > limit && i < 8; i++) {
@@ -452,7 +463,36 @@
         opts = Object.assign({}, opts, { maxWidthOrHeight: dim });
         out = await imageCompression(file, opts);
       }
+      if (min && out.size < min * 1024) {
+        out = await growToMin(file, out, min * 1024, limit, baseOptions.fileType);
+      }
       return out;
+    }
+
+    // Grow a too-small result up to the minimum: raise JPEG/WebP quality first,
+    // then enlarge the pixel dimensions, never exceeding the maximum target.
+    async function growToMin(file, current, minBytes, maxBytes, type) {
+      if (type === 'image/png') type = 'image/jpeg';
+      const bmp = await createImageBitmap(file);
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      let scale = 1, q = 0.9, best = current;
+      for (let i = 0; i < 16; i++) {
+        canvas.width = Math.max(1, Math.round(bmp.width * scale));
+        canvas.height = Math.max(1, Math.round(bmp.height * scale));
+        ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(bmp, 0, 0, canvas.width, canvas.height);
+        const blob = await new Promise(r => canvas.toBlob(r, type, q));
+        if (!blob) break;
+        if (blob.size <= maxBytes && blob.size > best.size) best = blob;
+        if (blob.size >= minBytes && blob.size <= maxBytes) return blob;
+        if (blob.size > maxBytes) { q = Math.max(0.5, q - 0.05); scale *= 0.95; }
+        else if (q < 0.97) q = Math.min(0.97, q + 0.03);
+        else scale *= 1.15;
+        if (scale > 6) break;
+      }
+      return best;
     }
 
     function reportResult(original, compressed) {
@@ -460,9 +500,11 @@
       const name = document.createElement('span');
       name.className = 'fname'; name.textContent = original.name;
       const res = document.createElement('span');
-      const hit = !targetKB || compressed.size <= targetKB * 1024;
-      res.className = hit ? 'ok' : 'warn';
-      res.textContent = fmtSize(original.size) + ' → ' + fmtSize(compressed.size) + (hit ? '' : ' (above target)');
+      const min = targetKB ? minKB() : null;
+      const over = targetKB && compressed.size > targetKB * 1024;
+      const under = min && compressed.size < min * 1024;
+      res.className = over || under ? 'warn' : 'ok';
+      res.textContent = fmtSize(original.size) + ' → ' + fmtSize(compressed.size) + (over ? ' (above target)' : under ? ' (below minimum)' : '');
       li.append(name, res);
       resultList.appendChild(li);
     }

@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4276549709926144"
+     crossorigin="anonymous"></script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-FS2C7XRF90"></script>
   <script>
@@ -9,44 +11,162 @@
     gtag('js', new Date());
 
     gtag('config', 'G-FS2C7XRF90');
-  </script>
-  <meta charset="UTF-8">
+  </script><meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex">
-  <title>K/D Ratio Calculator | RealOnlineTools</title>
+  <title>K/D Ratio Calculator — KDA, Win Rate & Kills Needed | RealOnlineTools</title>
+  <meta name="description" content="Calculate your K/D ratio, KDA and win rate, and see how many kills you need to reach a target K/D. Free gaming stats calculator for any shooter.">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin.woff2" crossorigin>
   <link rel="stylesheet" href="../../assets/css/base.css">
   <link rel="stylesheet" href="../../assets/css/glass.css">
   <link rel="stylesheet" href="../../assets/css/nav.css">
   <style>
-    .tool-wrapper { max-width: 640px; margin: 80px auto; padding: 0 20px; text-align: center; }
-    .soon-badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 8px 16px; background: rgba(124, 156, 255, 0.1);
-      border: 1px solid rgba(124, 156, 255, 0.2); border-radius: 99px;
-      font-size: 13px; font-weight: 600; color: var(--accent); margin-bottom: 24px;
+    .tool-wrapper { max-width: 640px; margin: 64px auto; padding: 0 20px; }
+    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; margin-top: 32px; }
+    @media (max-width: 520px) { .calc-grid, .stats-row { grid-template-columns: 1fr; } }
+    .input-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+    .input-group label { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .glass-input {
+      background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 16px; padding: 16px; color: var(--text-primary);
+      font-size: 18px; font-family: inherit; width: 100%; outline: none;
     }
-    .coming-soon-card { padding: 48px 32px; }
-    .back-btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      margin-top: 32px; padding: 14px 28px; border-radius: 16px;
-      background: var(--accent); color: white; text-decoration: none;
-      font-weight: 700; font-size: 15px; transition: all 0.2s ease;
-      box-shadow: 0 4px 15px rgba(124, 156, 255, 0.3);
+    /* Proportional Bar */
+    .viz-bar {
+      height: 8px; width: 100%; background: rgba(255,255,255,0.1);
+      border-radius: 4px; margin: 32px 0; overflow: hidden; display: flex;
     }
-    .back-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(124, 156, 255, 0.5); }
+    #bar-principal { height: 100%; background: var(--accent); transition: width 0.3s ease; }
+    #bar-interest { height: 100%; background: var(--accent-alt); transition: width 0.3s ease; }
+    .stats-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 24px; }
+    .stat-box { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 16px; }
+    .stat-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; }
+    .stat-value { font-size: 18px; font-weight: 600; margin-top: 4px; }
+    .content-section { margin-top: 48px; }
     footer { text-align: center; padding: 48px 20px; color: var(--text-secondary); font-size: 14px; }
   </style>
+  
+  
+  
+
+  <!-- Canonical Link -->
+  <link rel="canonical" href="https://realonlinetools.com/calculators/kd-ratio-calculator/">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://realonlinetools.com/calculators/kd-ratio-calculator/">
+  <meta property="og:title" content="K/D Ratio Calculator — KDA, Win Rate & Kills Needed | RealOnlineTools">
+  <meta property="og:description" content="Calculate your K/D ratio, KDA and win rate, and see how many kills you need to reach a target K/D. Free gaming stats calculator for any shooter.">
+  <meta property="og:image" content="https://realonlinetools.com/og-image.png">
+  <meta property="og:image:width" content="1731">
+  <meta property="og:image:height" content="909">
+  <meta property="og:image:alt" content="Real Online Tools — Free, private, browser-based tools.">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://realonlinetools.com/calculators/kd-ratio-calculator/">
+  <meta name="twitter:title" content="K/D Ratio Calculator — KDA, Win Rate & Kills Needed | RealOnlineTools">
+  <meta name="twitter:description" content="Calculate your K/D ratio, KDA and win rate, and see how many kills you need to reach a target K/D. Free gaming stats calculator for any shooter.">
+  <meta name="twitter:image" content="https://realonlinetools.com/og-image.png">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://realonlinetools.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Calculators",
+      "item": "https://realonlinetools.com/calculators/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "K/D Ratio Calculator",
+      "item": "https://realonlinetools.com/calculators/kd-ratio-calculator/"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do you calculate K/D ratio?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide your total kills by your total deaths. For example, 1,250 kills and 500 deaths gives a K/D of 1,250 ÷ 500 = 2.50. If you have zero deaths, your K/D is simply equal to your kills."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a good K/D ratio?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A K/D of 1.0 means you get one kill for every death, which is roughly average in most shooters. Around 1.5 is above average, 2.0 or higher is strong, and 3.0+ is typical only of very skilled players."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between K/D and KDA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "K/D counts only kills and deaths. KDA adds assists: (kills + assists) ÷ deaths. KDA is the standard stat in MOBAs and hero shooters, where assists matter as much as kills."
+      }
+    }
+  ]
+}
+  </script>
   <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="shortcut icon" href="/favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-title" content="Real Online Tools" />
   <link rel="manifest" href="/site.webmanifest" />
+<!-- ROT:webapp-ld:start -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "K/D Ratio Calculator",
+  "url": "https://realonlinetools.com/calculators/kd-ratio-calculator/",
+  "description": "Calculate your K/D ratio, KDA and win rate, and see how many kills you need to reach a target K/D. Free gaming stats calculator for any shooter.",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Any (runs in your web browser)",
+  "browserRequirements": "Requires JavaScript and a modern web browser",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Real Online Tools",
+    "url": "https://realonlinetools.com/"
+  },
+  "about": {
+    "@type": "Thing",
+    "name": "Calculators"
+  }
+}
+</script>
+<!-- ROT:webapp-ld:end -->
 </head>
 <body>
+
   <div class="bg-drifter"></div>
-  
+
           <nav class="pill-nav">
     <a href="/">Home</a>
     <a href="/image-tools/">Image Tools</a>
@@ -56,24 +176,99 @@
   </nav>
 
   <main class="tool-wrapper">
-    <div class="glass-card primary coming-soon-card">
-      <div class="soon-badge">
-        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-        Coming Soon
+    <div class="glass-card primary" style="text-align: center;">
+      <h1 style="text-align: center; margin-bottom: 8px;">K/D Ratio Calculator</h1>
+      <p style="color: var(--text-secondary); text-align: center; margin-bottom: 24px;">Work out your K/D, KDA and win rate — and how many kills it takes to hit your target.</p>
+      <span class="result-label">K/D Ratio</span>
+      <span class="result-number" id="result-kd">0.00</span>
+      <div class="calc-grid">
+        <div class="input-group"><label for="input-k">Kills</label><input type="number" id="input-k" class="glass-input" value="1250" min="0" inputmode="numeric"></div>
+        <div class="input-group"><label for="input-d">Deaths</label><input type="number" id="input-d" class="glass-input" value="500" min="0" inputmode="numeric"></div>
+        <div class="input-group"><label for="input-a">Assists (optional)</label><input type="number" id="input-a" class="glass-input" placeholder="0" min="0" inputmode="numeric"></div>
+        <div class="input-group"><label for="input-t">Target K/D</label><input type="number" id="input-t" class="glass-input" value="3" min="0" step="0.1"></div>
+        <div class="input-group"><label for="input-m">Matches played (optional)</label><input type="number" id="input-m" class="glass-input" placeholder="0" min="0" inputmode="numeric"></div>
+        <div class="input-group"><label for="input-w">Wins (optional)</label><input type="number" id="input-w" class="glass-input" placeholder="0" min="0" inputmode="numeric"></div>
       </div>
-      <h1 style="font-size: 36px; margin-bottom: 16px;">K/D Ratio Calculator</h1>
-      <p style="color: var(--text-secondary); font-size: 16px; line-height: 1.6; max-width: 500px; margin: 0 auto;">
-        We are building a secure, 100% client-side K/D Ratio Calculator tool. Like all our utilities, it will process all data entirely in your browser with zero server uploads.
-      </p>
-      <a href="/calculators/" class="back-btn">
-        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-        Back to Calculators
-      </a>
+      <div class="stats-row">
+        <div class="stat-box"><div class="stat-label">KDA</div><div class="stat-value" id="res-kda">-</div></div>
+        <div class="stat-box"><div class="stat-label">Kills needed for target</div><div class="stat-value" id="res-need">-</div></div>
+        <div class="stat-box"><div class="stat-label">Win rate</div><div class="stat-value" id="res-win">-</div></div>
+        <div class="stat-box"><div class="stat-label">Kills per match</div><div class="stat-value" id="res-kpm">-</div></div>
+      </div>
     </div>
-  </main>
-  <script src="../../assets/js/utils.js"></script>
-
-  <footer class="glass-footer">
+    <!-- SEO & FAQ Section -->
+    <div class="glass-card content-section" style="margin-top: 32px; text-align: left;">
+      <h2>About the K/D Ratio Calculator</h2>
+      <p>K/D (kill/death ratio) is the most quoted stat in shooters like Call of Duty, BGMI, PUBG, Free Fire, Valorant, Fortnite and Apex Legends. This calculator works out your K/D, your KDA if you track assists, and your win rate, all in your browser.</p>
+    </div>
+    <!-- ROT:guide:start -->
+<section class="glass-card content-section rot-guide" style="margin-top: 24px; text-align: left;">
+<h2>How to calculate your K/D ratio</h2>
+<ol>
+<li>Enter your total <strong>kills</strong> and <strong>deaths</strong> from your in-game career or match stats.</li>
+<li>Optionally add <strong>assists</strong> for KDA, and <strong>matches</strong> and <strong>wins</strong> for win rate and kills per match.</li>
+<li>Set a <strong>target K/D</strong> to see how many kills you need to reach it.</li>
+</ol>
+<h2>Formulas</h2>
+<ul>
+<li><strong>K/D</strong> = kills ÷ deaths. 1,250 kills and 500 deaths → <strong>2.50</strong>.</li>
+<li><strong>KDA</strong> = (kills + assists) ÷ deaths.</li>
+<li><strong>Win rate</strong> = wins ÷ matches × 100.</li>
+<li><strong>Kills needed for a target K/D</strong> = target × deaths − current kills, assuming no extra deaths. From 1,250/500, reaching 3.0 takes 3.0 × 500 − 1,250 = <strong>250 kills</strong> without dying.</li>
+</ul>
+<h2>Why your K/D moves so slowly</h2>
+<p>Career K/D is an average over every match you have ever played. With 500 deaths on record, even a great 5-kill, 1-death match only nudges a 2.50 K/D to about 2.51. To raise it meaningfully, focus on reducing deaths — playing positions you can hold, trading less, and disengaging from losing fights — rather than chasing kills.</p>
+<h2>What counts as a good K/D?</h2>
+<p>Around 1.0 is average in most shooters, 1.5 is above average, 2.0+ is strong and 3.0+ is rare. In battle royales such as BGMI, PUBG and Fortnite, K/D is usually calculated per match death, so it often runs higher than in respawn modes. Fine-tune your aim settings with the <a href="/calculators/sensitivity-converter/">Sensitivity Converter</a>.</p>
+</section>
+<!-- ROT:guide:end -->
+<!-- FAQ Section -->
+    <div class="glass-card content-section" style="margin-top: 24px; text-align: left;">
+      <h3>Frequently Asked Questions</h3>
+      <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
+        <div class="faq-item">
+          <button type="button" class="faq-question glass-card" aria-expanded="false" aria-controls="faq-ans-1" style="width: 100%; text-align: left; background: var(--glass-fill); border: 1px solid var(--glass-border); padding: 16px 20px; border-radius: 12px; cursor: pointer; color: var(--text-primary); display: flex; justify-content: space-between; align-items: center; transition: all 0.2s ease;">
+            <span style="font-size: 14px; font-weight: 600;">How do you calculate K/D ratio?</span>
+            <svg class="faq-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="transition: transform 0.2s ease;"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div id="faq-ans-1" class="faq-answer" style="max-height: 0; overflow: hidden; transition: max-height 0.2s ease; padding: 0 20px; color: var(--text-secondary); font-size: 14px; line-height: 1.6;">
+            <div style="padding: 12px 0;">Divide your total kills by your total deaths. For example, 1,250 kills and 500 deaths gives a K/D of 1,250 ÷ 500 = 2.50. If you have zero deaths, your K/D is simply equal to your kills.</div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-question glass-card" aria-expanded="false" aria-controls="faq-ans-2" style="width: 100%; text-align: left; background: var(--glass-fill); border: 1px solid var(--glass-border); padding: 16px 20px; border-radius: 12px; cursor: pointer; color: var(--text-primary); display: flex; justify-content: space-between; align-items: center; transition: all 0.2s ease;">
+            <span style="font-size: 14px; font-weight: 600;">What is a good K/D ratio?</span>
+            <svg class="faq-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="transition: transform 0.2s ease;"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div id="faq-ans-2" class="faq-answer" style="max-height: 0; overflow: hidden; transition: max-height 0.2s ease; padding: 0 20px; color: var(--text-secondary); font-size: 14px; line-height: 1.6;">
+            <div style="padding: 12px 0;">A K/D of 1.0 means you get one kill for every death, which is roughly average in most shooters. Around 1.5 is above average, 2.0 or higher is strong, and 3.0+ is typical only of very skilled players.</div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-question glass-card" aria-expanded="false" aria-controls="faq-ans-3" style="width: 100%; text-align: left; background: var(--glass-fill); border: 1px solid var(--glass-border); padding: 16px 20px; border-radius: 12px; cursor: pointer; color: var(--text-primary); display: flex; justify-content: space-between; align-items: center; transition: all 0.2s ease;">
+            <span style="font-size: 14px; font-weight: 600;">What is the difference between K/D and KDA?</span>
+            <svg class="faq-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="transition: transform 0.2s ease;"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div id="faq-ans-3" class="faq-answer" style="max-height: 0; overflow: hidden; transition: max-height 0.2s ease; padding: 0 20px; color: var(--text-secondary); font-size: 14px; line-height: 1.6;">
+            <div style="padding: 12px 0;">K/D counts only kills and deaths. KDA adds assists: (kills + assists) ÷ deaths. KDA is the standard stat in MOBAs and hero shooters, where assists matter as much as kills.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  <!-- ROT:related:start -->
+<section class="rot-related" aria-labelledby="related-tools-h">
+  <h2 id="related-tools-h">Related free tools</h2>
+  <div class="rot-related-grid">
+    <a class="rot-related-card" href="/calculators/sensitivity-converter/"><span class="rot-rc-name">Game Sensitivity Converter</span><span class="rot-rc-desc">Recommended in-game sensitivity by device &amp; scope.</span></a>
+    <a class="rot-related-card" href="/calculators/percentage-calculator/"><span class="rot-rc-name">Percentage Calculator</span><span class="rot-rc-desc">X% of Y and &#x27;what percent is X of Y&#x27;.</span></a>
+    <a class="rot-related-card" href="/calculators/random-number-generator/"><span class="rot-rc-name">Random Number Generator</span><span class="rot-rc-desc">Secure random numbers in any range.</span></a>
+    <a class="rot-related-card" href="/calculators/fraction-calculator/"><span class="rot-rc-name">Fraction Calculator</span><span class="rot-rc-desc">Add, subtract, multiply &amp; divide fractions.</span></a>
+  </div>
+  <a class="rot-related-all" href="/calculators/">Browse all Calculators →</a>
+</section>
+<!-- ROT:related:end -->
+</main>
+    <footer class="glass-footer">
     <div class="footer-nav">
       <a href="/about/">About</a>
       <a href="/privacy-policy/">Privacy Policy</a>
@@ -82,6 +277,55 @@
     </div>
     <p class="footer-copyright">&copy; 2026 Real Online Tools. Free browser utilities — no file uploads to our servers.</p>
   </footer>
+  <script src="../../assets/js/utils.js"></script>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const num = (id) => Math.max(0, parseFloat($(id).value) || 0);
+    function calculate() {
+      const k = num('input-k'), d = num('input-d'), a = num('input-a'), t = num('input-t');
+      const m = num('input-m'), w = num('input-w');
+      const kd = d > 0 ? k / d : k;
+      $('result-kd').textContent = kd.toFixed(2);
+      $('res-kda').textContent = (d > 0 ? (k + a) / d : k + a).toFixed(2);
+      if (t <= 0) $('res-need').textContent = '-';
+      else if (kd >= t) $('res-need').textContent = 'Reached ✓';
+      else $('res-need').textContent = Math.ceil(t * Math.max(d, 1) - k).toLocaleString() + ' kills';
+      $('res-win').textContent = m > 0 ? (Math.min(w, m) / m * 100).toFixed(1) + '%' : '-';
+      $('res-kpm').textContent = m > 0 ? (k / m).toFixed(2) : '-';
+    }
+    ['input-k', 'input-d', 'input-a', 'input-t', 'input-m', 'input-w'].forEach(id => $(id).addEventListener('input', calculate));
+    calculate();
+  </script>
+  <script>
+    document.querySelectorAll('.faq-question').forEach(button => {
+      button.addEventListener('click', (e) => {
+        e.preventDefault();
+        const expanded = button.getAttribute('aria-expanded') === 'true';
+        
+        // Collapse all others
+        document.querySelectorAll('.faq-question').forEach(otherBtn => {
+          if (otherBtn !== button) {
+            otherBtn.setAttribute('aria-expanded', 'false');
+            const otherIcon = otherBtn.querySelector('.faq-icon');
+            if (otherIcon) otherIcon.style.transform = 'rotate(0deg)';
+            const otherAns = document.getElementById(otherBtn.getAttribute('aria-controls'));
+            if (otherAns) otherAns.style.maxHeight = '0';
+          }
+        });
+
+        // Toggle current
+        button.setAttribute('aria-expanded', !expanded);
+        const icon = button.querySelector('.faq-icon');
+        if (icon) icon.style.transform = !expanded ? 'rotate(180deg)' : 'rotate(0deg)';
+        
+        const ans = document.getElementById(button.getAttribute('aria-controls'));
+        if (ans) {
+          ans.style.maxHeight = !expanded ? ans.scrollHeight + 'px' : '0';
+        }
+      });
+    });
+  </script>
 <!-- ROT:scripts:start -->
 <script src="/assets/js/tools-data.js" defer></script>
 <script src="/assets/js/site-search.js" defer></script>

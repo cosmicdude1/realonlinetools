@@ -41,7 +41,7 @@ CATEGORY_INTRO = {
 <p>Every image tool on RealOnlineTools runs entirely inside your browser using the HTML5 Canvas API. Your photos are decoded, edited and re-encoded on your own device, so personal pictures, ID scans and client work are never sent to a server. That also makes the tools fast: there is no upload or download queue, even for large batches.</p>
 <h2>Which image tool do you need?</h2>
 <ul>
-<li><strong>File too large for a form or email?</strong> Use the <a href="/image-tools/image-compressor/">Image Compressor</a> and set an exact target such as <a href="/image-tools/compress-image-to-20kb/">20KB</a>, <a href="/image-tools/compress-image-to-50kb/">50KB</a>, <a href="/image-tools/compress-image-to-100kb/">100KB</a> or <a href="/image-tools/compress-image-to-200kb/">200KB</a>.</li>
+<li><strong>File too large for a form or email?</strong> Use the <a href="/image-tools/image-compressor/">Image Compressor</a> and set an exact target such as <a href="/image-tools/compress-image-to-20kb/">20KB</a>, <a href="/image-tools/compress-image-to-50kb/">50KB</a>, <a href="/image-tools/compress-image-to-100kb/">100KB</a> or <a href="/image-tools/compress-image-to-200kb/">200KB</a> — or a range like <a href="/image-tools/compress-image-50kb-to-100kb/">50–100KB</a> for forms with a minimum size.</li>
 <li><strong>Need specific pixel dimensions?</strong> The <a href="/image-tools/image-resizer/">Image Resizer</a> sets exact width and height.</li>
 <li><strong>Wrong shape?</strong> The <a href="/image-tools/image-cropper/">Image Cropper</a> handles 1:1, 16:9, 4:5, 9:16 and free-form crops.</li>
 <li><strong>Wrong file type?</strong> The <a href="/image-tools/image-format-converter/">Format Converter</a> switches between JPG, PNG and WebP.</li>
@@ -312,7 +312,8 @@ def build_landings():
         s = set_meta(s, l["title"], l["desc"])
         s = set_h1(s, l["h1"])
         s = re.sub(r'(<p id="tool-intro"[^>]*>).*?(</p>)', lambda m: m.group(1) + esc(l["intro"]) + m.group(2), s, count=1, flags=re.S)
-        s = s.replace("<body>", f'<body data-default-kb="{l["kb"]}">', 1)
+        min_attr = f' data-min-kb="{l["min_kb"]}"' if l.get("min_kb") else ""
+        s = s.replace("<body>", f'<body data-default-kb="{l["kb"]}"{min_attr}>', 1)
         # breadcrumb: Home > Image Tools > Image Compressor > this page
         s = re.sub(r'"name": "Image (?:Compressor|Optimizer)[^"]*",\s*"item": "' + re.escape(url) + '"',
                    f'"name": "Image Compressor",\n      "item": "{D.SITE}/image-tools/image-compressor/"\n    }},\n    {{\n      "@type": "ListItem",\n      "position": 4,\n      "name": "{l["name"]}",\n      "item": "{url}"', s, count=1)
@@ -329,7 +330,7 @@ def build_landings():
              "related": ["/image-tools/image-compressor/", "/image-tools/image-resizer/", "/image-tools/image-cropper/", "/image-tools/image-format-converter/"]}
         s = set_block(s, "webapp-ld", webapp_ld(t, s), "</head>")
         s = set_block(s, "related", related_html(t), "<!-- ROT:landing-swap:end -->", before=False)
-        others = " · ".join(f'<a href="{o["path"]}">{o["kb"]}KB</a>' for o in D.COMPRESS_LANDINGS if o is not l)
+        others = " · ".join(f'<a href="{o["path"]}">{o.get("label", str(o["kb"]) + "KB")}</a>' for o in D.COMPRESS_LANDINGS if o is not l)
         s = s.replace('<p class="target-hint" id="target-hint">',
                       f'<p class="target-hint">Other sizes: {others} · <a href="/image-tools/image-compressor/">custom size</a></p>\n        <p class="target-hint" id="target-hint">', 1)
         write(url_to_file(l["path"]), s)
@@ -382,9 +383,6 @@ def main():
     process_home()
     for p in ["/about/", "/contact/", "/privacy-policy/", "/terms-of-service/"]:
         process_static(p)
-    for extra in ["/calculators/kd-ratio-calculator/"]:
-        if os.path.exists(url_to_file(extra)):
-            process_static(extra)
     build_tools_data()
     n = build_sitemap()
     print(("Would change" if CHECK else "Changed") + f" {len(changed)} files; sitemap has {n} URLs.")

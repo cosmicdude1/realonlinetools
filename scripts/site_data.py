@@ -886,26 +886,28 @@ TOOLS = [
         "short": "Estimated due date & current week of pregnancy.",
         "cat": "calc", "group": "health", "appcat": "HealthApplication",
         "kw": "pregnancy due date edd lmp weeks pregnant naegele",
-        "title": "Due Date Calculator — Pregnancy EDD from LMP | RealOnlineTools",
-        "desc": "Estimate your baby's due date from the first day of your last menstrual period and see how many weeks pregnant you are. Free, private calculator.",
+        "title": "Pregnancy Due Date Calculator — by LMP, Weeks or Conception",
+        "desc": "Find your due date from your last period, conception date or how many weeks pregnant you are. See your trimester and key milestones. Free and private.",
         "related": ["/calculators/date-difference-calculator/", "/calculators/countdown-calculator/", "/calculators/water-intake-calculator/", "/calculators/calorie-calculator/"],
         "guide": """
-<h2>How to calculate your due date</h2>
-<ol>
-<li>Enter the <strong>first day of your last menstrual period (LMP)</strong>.</li>
-<li>Your estimated due date (EDD) and how many weeks and days pregnant you are appear instantly.</li>
-</ol>
-<h2>How the due date is estimated</h2>
-<p>The calculator uses <strong>Naegele's rule</strong>: the due date is 280 days (40 weeks) after the first day of the LMP. This assumes a 28-day cycle with ovulation around day 14, so pregnancy "weeks" are counted from before conception actually happens.</p>
-<p>Example: LMP on 1 January → due date around <strong>8 October</strong>.</p>
-<h2>Pregnancy trimesters</h2>
+<h2>Three ways to calculate your due date</h2>
 <ul>
-<li><strong>First trimester:</strong> weeks 1–13</li>
-<li><strong>Second trimester:</strong> weeks 14–27</li>
-<li><strong>Third trimester:</strong> week 28 until birth</li>
+<li><strong>Last period (LMP):</strong> enter the first day of your last menstrual period and your usual cycle length. This is the method doctors use at the first appointment.</li>
+<li><strong>Conception date:</strong> if you know when you conceived (for example from ovulation tracking or IVF transfer timing), the due date is 266 days (38 weeks) after conception.</li>
+<li><strong>Weeks pregnant:</strong> already know you're, say, 6 weeks 3 days pregnant from a scan? Enter it and the calculator counts forward to 40 weeks.</li>
+</ul>
+<h2>How the due date is estimated</h2>
+<p>The calculator uses <strong>Naegele's rule</strong>: the due date is 280 days (40 weeks) after the first day of the LMP, assuming a 28-day cycle. If your cycle is longer or shorter, ovulation shifts too, so the due date moves by the same number of days — a 32-day cycle adds 4 days. Pregnancy weeks are counted from the LMP, which is about two weeks before conception.</p>
+<h2>Quick answers: "If I'm X weeks pregnant, when is my due date?"</h2>
+<p>Your due date is (40 − X) weeks from today. At 6 weeks pregnant it is 34 weeks away; at 7 weeks, 33 weeks; at 9 weeks, 31 weeks. Use the <em>Weeks pregnant</em> tab for the exact calendar date.</p>
+<h2>Pregnancy trimesters and milestones</h2>
+<ul>
+<li><strong>First trimester:</strong> weeks 1–13 (ends at 13 weeks 6 days)</li>
+<li><strong>Second trimester:</strong> weeks 14–27 — the detailed anatomy scan is usually done between 18 and 22 weeks</li>
+<li><strong>Third trimester:</strong> week 28 until birth; 37 weeks onward counts as full term</li>
 </ul>
 <h2>Only an estimate</h2>
-<p>Only about 4–5% of babies arrive on their exact due date; most are born within two weeks either side. If your cycles are longer or shorter than 28 days, or your dates are uncertain, your doctor will usually confirm the due date with an early ultrasound. Always follow your healthcare provider's guidance.</p>
+<p>Only about 4–5% of babies arrive on their exact due date; most are born within two weeks either side. An early ultrasound (before about 14 weeks) is the most accurate way to date a pregnancy, and your doctor or midwife may adjust your due date after it. Always follow your healthcare provider's guidance.</p>
 """,
     },
     {
@@ -1103,6 +1105,8 @@ TOOLS = [
         "short": "Convert exam percentage to a letter grade.",
         "cat": "calc", "group": "student", "appcat": "EducationalApplication",
         "kw": "percentage to grade letter grade marks to grade a b c gpa",
+        "title": "Percentage to Letter Grade Converter (A+ to F Chart)",
+        "desc": "Convert a percentage score to a letter grade (A+, A, B+ … F) instantly, with a full percentage-to-grade chart and GPA points. Free grade converter.",
         "related": ["/calculators/percentage-calculator/", "/calculators/gpa-calculator/", "/calculators/cgpa-calculator/", "/text-tools/word-counter/"],
         "guide": """
 <h2>How to convert a percentage to a grade</h2>
@@ -1111,6 +1115,16 @@ TOOLS = [
 <li>The matching letter grade and its band appear instantly.</li>
 </ol>
 <p>Only have raw marks? Convert first: marks ÷ maximum marks × 100. For example 412 out of 500 = 82.4%. The <a href="/calculators/percentage-calculator/">Percentage Calculator</a> does this for you.</p>
+<h2>Percentage to letter grade chart</h2>
+<p>This is the standard US-style scale the converter uses:</p>
+<ul>
+<li><strong>A+</strong> 97–100% · <strong>A</strong> 93–96% · <strong>A−</strong> 90–92%</li>
+<li><strong>B+</strong> 87–89% · <strong>B</strong> 83–86% · <strong>B−</strong> 80–82%</li>
+<li><strong>C+</strong> 77–79% · <strong>C</strong> 73–76% · <strong>C−</strong> 70–72%</li>
+<li><strong>D+</strong> 67–69% · <strong>D</strong> 60–66%</li>
+<li><strong>F</strong> below 60%</li>
+</ul>
+<p>Example: 12 out of 20 is 60%, which is a D. 88% is a B+.</p>
 <h2>Why grading scales differ</h2>
 <p>There is no single worldwide grading scale. A US-style scale typically treats 90%+ as an A and below 60% as an F, while Indian boards and universities use their own bands (for example O, A+, A, B+…) and many apply relative grading based on how the whole class performed. The converter uses a common standard scale — always confirm against your school or university's official scheme before quoting a grade on an application.</p>
 <h2>Grades, GPA and CGPA</h2>
@@ -1125,12 +1139,39 @@ TOOLS = [
         "title": "Game Sensitivity Settings Generator (Gyro, ADS) | RealOnlineTools",
         "desc": "Generate recommended camera, ADS, scope and gyro sensitivity settings for mobile shooters based on your device tier and play style. Free and instant.",
         "h1": "Game Sensitivity Settings Generator",
-        "related": ["/calculators/random-number-generator/", "/calculators/percentage-calculator/", "/calculators/unit-converter/", "/calculators/scientific-calculator/"],
+        "related": ["/calculators/kd-ratio-calculator/", "/calculators/random-number-generator/", "/calculators/percentage-calculator/", "/calculators/unit-converter/"],
     },
 ]
 
+TOOLS.append({
+    "path": "/calculators/kd-ratio-calculator/", "name": "K/D Ratio Calculator",
+    "short": "K/D, KDA, win rate & kills needed for a target.",
+    "cat": "calc", "group": "gaming", "appcat": "GameApplication",
+    "kw": "kd ratio kill death kda win rate calculator gaming cod bgmi valorant fortnite",
+    "related": ["/calculators/sensitivity-converter/", "/calculators/percentage-calculator/", "/calculators/random-number-generator/", "/calculators/fraction-calculator/"],
+    "guide": """
+<h2>How to calculate your K/D ratio</h2>
+<ol>
+<li>Enter your total <strong>kills</strong> and <strong>deaths</strong> from your in-game career or match stats.</li>
+<li>Optionally add <strong>assists</strong> for KDA, and <strong>matches</strong> and <strong>wins</strong> for win rate and kills per match.</li>
+<li>Set a <strong>target K/D</strong> to see how many kills you need to reach it.</li>
+</ol>
+<h2>Formulas</h2>
+<ul>
+<li><strong>K/D</strong> = kills ÷ deaths. 1,250 kills and 500 deaths → <strong>2.50</strong>.</li>
+<li><strong>KDA</strong> = (kills + assists) ÷ deaths.</li>
+<li><strong>Win rate</strong> = wins ÷ matches × 100.</li>
+<li><strong>Kills needed for a target K/D</strong> = target × deaths − current kills, assuming no extra deaths. From 1,250/500, reaching 3.0 takes 3.0 × 500 − 1,250 = <strong>250 kills</strong> without dying.</li>
+</ul>
+<h2>Why your K/D moves so slowly</h2>
+<p>Career K/D is an average over every match you have ever played. With 500 deaths on record, even a great 5-kill, 1-death match only nudges a 2.50 K/D to about 2.51. To raise it meaningfully, focus on reducing deaths — playing positions you can hold, trading less, and disengaging from losing fights — rather than chasing kills.</p>
+<h2>What counts as a good K/D?</h2>
+<p>Around 1.0 is average in most shooters, 1.5 is above average, 2.0+ is strong and 3.0+ is rare. In battle royales such as BGMI, PUBG and Fortnite, K/D is usually calculated per match death, so it often runs higher than in respawn modes. Fine-tune your aim settings with the <a href="/calculators/sensitivity-converter/">Sensitivity Converter</a>.</p>
+""",
+})
+
 # Pages that are not tools but should get related/schema treatment skipped.
-NOINDEX_PATHS = {"/calculators/kd-ratio-calculator/"}
+NOINDEX_PATHS = set()
 
 # --------------------------------------------------------------------------
 # Long-tail landing pages generated from the Image Compressor template.
@@ -1197,6 +1238,36 @@ COMPRESS_LANDINGS = [
             ("How can I compress a JPG to 50KB?", "Upload the JPG above. The target is already set to 50KB, so just click Process & Download. The tool lowers quality step by step, and if needed the dimensions, until the file fits."),
             ("Can I compress a photo to 50KB on my phone?", "Yes. The compressor works in mobile browsers on Android and iPhone. Tap the upload box to pick a photo from your gallery or camera."),
             ("Will my photo be uploaded to a server?", "No. All compression happens locally in your browser, so your photo never leaves your device."),
+        ],
+    },
+    {
+        "kb": 100, "min_kb": 50, "label": "50–100KB",
+        "path": "/image-tools/compress-image-50kb-to-100kb/",
+        "name": "Compress Image to 50–100KB",
+        "title": "Compress Photo Between 50KB and 100KB (JPG) | RealOnlineTools",
+        "desc": "Get a photo or JPG between 50KB and 100KB for forms that set a minimum and maximum size. Shrinks big photos and enlarges small ones. Free, private.",
+        "h1": "Compress or Resize a Photo to 50–100KB",
+        "intro": "For forms that need a file between 50 KB and 100 KB: large photos are compressed down, small ones are enlarged up to the minimum.",
+        "guide": """
+<h2>How to get an image between 50KB and 100KB</h2>
+<ol>
+<li>Drop your photo above. The range is preset: minimum 50 KB, maximum 100 KB.</li>
+<li>Keep the format as <strong>JPG</strong>, which is what most application forms expect.</li>
+<li>Click <strong>Process &amp; Download</strong> and check the size shown under the button — it should read between 50 KB and 100 KB.</li>
+</ol>
+<h2>Why forms ask for a minimum size</h2>
+<p>Many recruitment, exam and admission portals specify a range such as "photo size: 50 KB to 100 KB". The maximum keeps uploads small; the minimum stops people uploading tiny, blurry images that can't be used for identification. A typical compressor only makes files smaller, so a photo that is already 30 KB gets rejected as too small.</p>
+<h2>How the tool handles both cases</h2>
+<ul>
+<li><strong>Photo too big</strong> (e.g. a 3 MB phone photo): it is compressed to the best quality that fits under 100 KB.</li>
+<li><strong>Photo too small</strong> (e.g. a 25 KB scan): JPEG quality is raised first, then the pixel dimensions are enlarged step by step until the file reaches 50 KB, never going over 100 KB.</li>
+</ul>
+<p>Enlarging cannot add detail that wasn't in the original, so start from the best-quality photo you have. If the form also specifies pixel dimensions, set those with the <a href="/image-tools/image-resizer/">Image Resizer</a> first.</p>
+""",
+        "faq": [
+            ("How do I convert a photo to between 50KB and 100KB?", "Upload it above with the preset 50–100KB range and click Process & Download. Large photos are compressed below 100KB and small photos are enlarged until they reach at least 50KB."),
+            ("How can I increase a JPG file size to 50KB?", "Upload the small JPG here. The tool raises the JPEG quality and, if needed, enlarges the image until the file is at least 50KB while staying under 100KB."),
+            ("Is my photo uploaded anywhere?", "No. Everything runs in your browser, so your photo never leaves your device."),
         ],
     },
     {

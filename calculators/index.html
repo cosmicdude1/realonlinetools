@@ -12,9 +12,9 @@
 
     gtag('config', 'G-FS2C7XRF90');
   </script><meta charset="UTF-8">
-  <meta name="description" content="Access secure, browser-based calculators online. Calculate interest, loans, BMI, grades, time zones, and conversions privately on-device without registration.">
+  <meta name="description" content="Free online calculator plus 29 specialised tools: EMI, SIP, GST, BMI, CGPA, age, percentage and more. Instant, private results in your browser — no sign-up.">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Free Online Calculators & Web Math Converters | RealOnlineTools</title>
+  <title>Online Calculator — 29 Free Finance, Health &amp; Math Tools | RealOnlineTools</title>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin.woff2" crossorigin>
   <link rel="stylesheet" href="../assets/css/base.css">
   <link rel="stylesheet" href="../assets/css/glass.css">
@@ -32,7 +32,19 @@
       align-items: center;
       gap: 12px;
     }
-  </style>
+      .quick-calc { max-width: 420px; margin: -24px auto 64px; padding: 20px; border-radius: 24px; background: rgba(0,0,0,0.32); border: 1px solid var(--glass-border); box-shadow: 0 8px 32px rgba(0,0,0,0.3), inset 0 1px 0 var(--glass-highlight); }
+    .qc-display { width: 100%; box-sizing: border-box; background: transparent; border: 0; outline: none; color: var(--text-primary); font: inherit; font-size: 32px; font-weight: 600; text-align: right; padding: 8px 4px 0; }
+    .qc-result { text-align: right; color: var(--text-secondary); font-size: 18px; min-height: 26px; padding: 0 4px 12px; }
+    .qc-keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .qc-keys button { padding: 16px 0; border-radius: 14px; border: 1px solid rgba(255,255,255,0.06); background: rgba(255,255,255,0.05); color: var(--text-primary); font: inherit; font-size: 20px; cursor: pointer; transition: background 0.15s ease; }
+    .qc-keys button:hover, .qc-keys button:focus-visible { background: rgba(255,255,255,0.12); outline: none; }
+    .qc-keys .qc-fn { color: var(--text-secondary); font-size: 17px; }
+    .qc-keys .qc-op { color: var(--accent); }
+    .qc-keys .qc-eq { grid-column: 1 / -1; background: var(--accent); border-color: transparent; font-weight: 700; }
+    .qc-keys .qc-eq:hover { background: #6a8cff; }
+    .qc-more { text-align: center; font-size: 13px; color: var(--text-muted); margin-top: 14px; }
+    .qc-more a { color: var(--accent); }
+</style>
   
 
   <!-- Canonical Link -->
@@ -41,8 +53,8 @@
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://realonlinetools.com/calculators/">
-  <meta property="og:title" content="Free Online Calculators & Web Math Converters | RealOnlineTools">
-  <meta property="og:description" content="Access secure, browser-based calculators online. Calculate interest, loans, BMI, grades, time zones, and conversions privately on-device without registration.">
+  <meta property="og:title" content="Online Calculator — 29 Free Finance, Health &amp; Math Tools | RealOnlineTools">
+  <meta property="og:description" content="Free online calculator plus 29 specialised tools: EMI, SIP, GST, BMI, CGPA, age, percentage and more. Instant, private results in your browser — no sign-up.">
   <meta property="og:image" content="https://realonlinetools.com/og-image.png">
   <meta property="og:image:width" content="1731">
   <meta property="og:image:height" content="909">
@@ -51,8 +63,8 @@
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://realonlinetools.com/calculators/">
-  <meta name="twitter:title" content="Free Online Calculators & Web Math Converters | RealOnlineTools">
-  <meta name="twitter:description" content="Access secure, browser-based calculators online. Calculate interest, loans, BMI, grades, time zones, and conversions privately on-device without registration.">
+  <meta name="twitter:title" content="Online Calculator — 29 Free Finance, Health &amp; Math Tools | RealOnlineTools">
+  <meta name="twitter:description" content="Free online calculator plus 29 specialised tools: EMI, SIP, GST, BMI, CGPA, age, percentage and more. Instant, private results in your browser — no sign-up.">
   <meta name="twitter:image" content="https://realonlinetools.com/og-image.png">
 
   <!-- JSON-LD Structured Data -->
@@ -111,8 +123,8 @@
       "@type": "CollectionPage",
       "@id": "https://realonlinetools.com/calculators/#page",
       "url": "https://realonlinetools.com/calculators/",
-      "name": "Free Online Calculators & Web Math Converters | RealOnlineTools",
-      "description": "Access secure, browser-based calculators online. Calculate interest, loans, BMI, grades, time zones, and conversions privately on-device without registration.",
+      "name": "Online Calculator — 29 Free Finance, Health & Math Tools | RealOnlineTools",
+      "description": "Free online calculator plus 29 specialised tools: EMI, SIP, GST, BMI, CGPA, age, percentage and more. Instant, private results in your browser — no sign-up.",
       "isPartOf": {
         "@type": "WebSite",
         "name": "Real Online Tools",
@@ -125,7 +137,7 @@
     {
       "@type": "ItemList",
       "@id": "https://realonlinetools.com/calculators/#list",
-      "numberOfItems": 28,
+      "numberOfItems": 29,
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -294,6 +306,12 @@
           "position": 28,
           "url": "https://realonlinetools.com/calculators/sensitivity-converter/",
           "name": "Game Sensitivity Converter"
+        },
+        {
+          "@type": "ListItem",
+          "position": 29,
+          "url": "https://realonlinetools.com/calculators/kd-ratio-calculator/",
+          "name": "K/D Ratio Calculator"
         }
       ]
     },
@@ -334,9 +352,26 @@
   <main class="tool-wrapper" style="max-width: 1200px; margin: 64px auto; padding: 0 20px;">
     
     <div style="text-align: center; margin-bottom: 56px;">
-      <h1 style="font-size: 48px; margin-bottom: 16px; font-weight: 700;">Calculators & Converters</h1>
+      <h1 style="font-size: 48px; margin-bottom: 16px; font-weight: 700;">Free Online Calculators</h1>
       <p style="color: var(--text-secondary); font-size: 18px; max-width: 600px; margin: 0 auto; line-height: 1.6;">Fast, private, client-side tools for everyday math, finance, health, and gaming.</p>
     </div>
+
+
+    <!-- Quick online calculator -->
+    <section class="quick-calc" aria-labelledby="qc-h">
+      <h2 id="qc-h" class="sr-only">Quick online calculator</h2>
+      <input type="text" id="qc-display" class="qc-display" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="Calculator expression" placeholder="0">
+      <div class="qc-result" id="qc-result" aria-live="polite">&nbsp;</div>
+      <div class="qc-keys">
+        <button type="button" data-k="C" class="qc-fn">C</button><button type="button" data-k="(" class="qc-fn">(</button><button type="button" data-k=")" class="qc-fn">)</button><button type="button" data-k="⌫" class="qc-fn" aria-label="Backspace">⌫</button>
+        <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" data-k="÷" class="qc-op">÷</button>
+        <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="×" class="qc-op">×</button>
+        <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="−" class="qc-op">−</button>
+        <button type="button" data-k="%" class="qc-fn">%</button><button type="button" data-k="0">0</button><button type="button" data-k=".">.</button><button type="button" data-k="+" class="qc-op">+</button>
+        <button type="button" data-k="=" class="qc-eq">=</button>
+      </div>
+      <p class="qc-more">Need trig, logs or powers? Open the <a href="/calculators/scientific-calculator/">Scientific Calculator</a>.</p>
+    </section>
 
     <!-- FINANCE & MONEY -->
     <section id="finance" class="category-section">
@@ -678,6 +713,41 @@
         }
       });
     });
+  </script>
+  <script>
+    (function () {
+      const disp = document.getElementById('qc-display');
+      const out = document.getElementById('qc-result');
+      const norm = (e) => e.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-').replace(/(\d+(?:\.\d+)?)%/g, '($1/100)').replace(/\b0+(\d)/g, '$1');
+      function evaluate(expr) {
+        const e = norm(expr.trim());
+        if (!e || !/^[0-9+\-*/().\s]+$/.test(e)) return null;   // digits and operators only
+        try {
+          const v = Function('"use strict"; return (' + e + ')')();
+          return typeof v === 'number' && isFinite(v) ? parseFloat(v.toPrecision(12)) : null;
+        } catch (err) { return null; }
+      }
+      function preview() {
+        const v = evaluate(disp.value);
+        out.textContent = v === null ? '\u00a0' : '= ' + v.toLocaleString(undefined, { maximumFractionDigits: 10 });
+      }
+      function commit() {
+        const v = evaluate(disp.value);
+        if (v !== null) { disp.value = String(v); out.textContent = '\u00a0'; }
+        else if (disp.value.trim()) out.textContent = 'Check the expression';
+      }
+      document.querySelector('.qc-keys').addEventListener('click', (e) => {
+        const b = e.target.closest('button'); if (!b) return;
+        const k = b.dataset.k;
+        if (k === 'C') disp.value = '';
+        else if (k === '⌫') disp.value = disp.value.slice(0, -1);
+        else if (k === '=') return commit();
+        else disp.value += k;
+        preview();
+      });
+      disp.addEventListener('input', preview);
+      disp.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === '=') { e.preventDefault(); commit(); } });
+    })();
   </script>
 <!-- ROT:scripts:start -->
 <script src="/assets/js/tools-data.js" defer></script>
