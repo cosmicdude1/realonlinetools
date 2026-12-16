@@ -159,6 +159,14 @@
 }
 </script>
 <!-- ROT:webapp-ld:end -->
+<style>
+    .meta-item { padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 14px; color: var(--text-secondary); }
+    .meta-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; }
+    .meta-table td { padding: 4px 8px 4px 0; vertical-align: top; }
+    .meta-table td:first-child { color: var(--text-muted); white-space: nowrap; width: 1%; }
+    .meta-table td:last-child { color: var(--text-primary); word-break: break-word; }
+    .meta-warn { color: var(--accent-alt); margin: 6px 0 0; font-size: 13px; }
+  </style>
 </head>
 <body>
   <div class="bg-drifter"></div>
@@ -189,11 +197,9 @@
     <!-- SEO & FAQ Section -->
     <div class="glass-card content-section" style="margin-top: 32px; text-align: left;">
       <h2>About EXIF Remover</h2>
-      <p>When you share photos, they contain hidden metadata like GPS coordinates, camera specs, and capture dates. To protect your privacy, you should <strong>remove exif data online</strong> or <strong>strip metadata from photo</strong> before sharing.</p>
-      
-      <p>Our tool lets you <strong>remove location data from iphone picture</strong> or <strong>delete image properties</strong> to safeguard your home address.</p>
-      
-      <p>You can also use it to <strong>view exif data online</strong>, <strong>find out where a photo was taken</strong>, <strong>read image metadata</strong>, or <strong>check camera settings from photo</strong> like ISO, aperture, and exposure.</p>
+      <p>Photos taken on phones and cameras carry hidden EXIF metadata: the date and time, the phone or camera model, settings such as ISO and shutter speed and, very often, the GPS coordinates of the place where the picture was taken. Anyone who receives the original file can read all of it.</p>
+      <p>Drop your photos above and the tool lists what each one reveals, including the location when one is stored. Then click <strong>Strip Metadata &amp; Download</strong> to get clean copies in a ZIP file, ready to post or send.</p>
+      <p>Metadata is removed by redrawing each picture and saving it again, which keeps the pixels but drops every hidden field. It is worth doing before you post photos taken at home or at school, sell something online, or send pictures to people you do not know.</p>
     </div>
 
     <!-- ROT:guide:start -->
@@ -286,6 +292,26 @@
     const btnStrip = document.getElementById('btn-strip');
     let selectedFiles = [];
 
+    const escH = (v) => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    function describeExif(name, d) {
+      if (!d || !Object.keys(d).length) return `<div class="meta-item"><strong>${escH(name)}</strong>: no metadata found — already clean.</div>`;
+      const rows = [];
+      const add = (label, val) => { if (val !== undefined && val !== null && val !== '') rows.push(`<tr><td>${label}</td><td>${escH(val)}</td></tr>`); };
+      if (typeof d.latitude === 'number' && typeof d.longitude === 'number')
+        add('📍 GPS location', `${d.latitude.toFixed(5)}, ${d.longitude.toFixed(5)}`);
+      const when = d.DateTimeOriginal || d.CreateDate || d.ModifyDate;
+      add('Taken on', when instanceof Date ? when.toLocaleString() : when);
+      add('Device', [d.Make, d.Model].filter(Boolean).join(' '));
+      add('Lens', d.LensModel);
+      if (d.ExposureTime) add('Shutter speed', d.ExposureTime >= 1 ? d.ExposureTime + ' s' : '1/' + Math.round(1 / d.ExposureTime) + ' s');
+      if (d.FNumber) add('Aperture', 'f/' + d.FNumber);
+      add('ISO', d.ISO);
+      if (d.FocalLength) add('Focal length', d.FocalLength + ' mm');
+      add('Software', d.Software);
+      if (!rows.length) return `<div class="meta-item"><strong>${escH(name)}</strong>: no location, date or camera details found — only basic image format information.</div>`;
+      const gpsWarn = typeof d.latitude === 'number' ? '<p class="meta-warn">This photo reveals where it was taken.</p>' : '';
+      return `<div class="meta-item"><strong>${escH(name)}</strong> — hidden details found${gpsWarn}<table class="meta-table">${rows.join('')}</table></div>`;
+    }
     fileInput.addEventListener('change', async (e) => {
       selectedFiles = Array.from(e.target.files);
       metaDisplay.style.display = 'block';
@@ -295,7 +321,7 @@
       for (const file of selectedFiles) {
         try {
           const data = await exifr.parse(file);
-          report += `<div class="meta-item">${file.name}: ${data ? 'Metadata found (GPS/Device)' : 'Clean'}</div>`;
+          report += describeExif(file.name, data);
         } catch (err) {
           report += `<div class="meta-item">${file.name}: Error reading</div>`;
         }

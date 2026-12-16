@@ -62,31 +62,19 @@
     <div class="glass-card primary">
       <h1 style="text-align: center; margin-bottom: 24px;">Contact Us</h1>
       <p style="color: var(--text-secondary); line-height: 1.8; font-size: 15px; margin-bottom: 24px; text-align: center;">
-        Have a feature request, bug report, or general suggestion? We would love to hear from you.
+        Found a bug, a wrong result, or a tool you wish we had? Email us. Feature requests and corrections are always welcome.
       </p>
       
-      <form id="contact-form" style="display: flex; flex-direction: column; gap: 16px;">
-        <div style="display: flex; flex-direction: column; gap: 6px;">
-          <label style="font-size: 12px; color: var(--text-muted); text-transform: uppercase;">Name</label>
-          <input type="text" id="contact-name" class="glass-input" placeholder="Your Name" required>
-        </div>
-        
-        <div style="display: flex; flex-direction: column; gap: 6px;">
-          <label style="font-size: 12px; color: var(--text-muted); text-transform: uppercase;">Email Address</label>
-          <input type="email" id="contact-email" class="glass-input" placeholder="you@example.com" required>
-        </div>
+      <a class="btn-action" href="mailto:realonlinetools@gmail.com?subject=RealOnlineTools%20feedback" style="display: block; text-align: center; text-decoration: none; padding: 14px; font-size: 16px; border-radius: 16px;">Email realonlinetools@gmail.com</a>
+      <p style="color: var(--text-muted); font-size: 13px; text-align: center; margin: 12px 0 28px;">If the button does not open your mail app, copy the address: <strong style="color: var(--text-primary); user-select: all;">realonlinetools@gmail.com</strong></p>
 
-        <div style="display: flex; flex-direction: column; gap: 6px;">
-          <label style="font-size: 12px; color: var(--text-muted); text-transform: uppercase;">Message</label>
-          <textarea id="contact-message" class="glass-input" rows="5" placeholder="Type your message here..." style="resize: vertical; font-family: inherit; font-size: 15px;" required></textarea>
-        </div>
-
-        <button type="submit" class="btn-action" style="padding: 14px; font-size: 16px; border-radius: 16px; width: 100%;">Send Message</button>
-      </form>
-      
-      <div id="contact-success" class="glass-input" style="display: none; text-align: center; padding: 20px; margin-top: 20px; color: var(--success); font-weight: 500;">
-        Message sent successfully! We will get back to you shortly.
-      </div>
+      <h2 style="font-size: 17px; margin-bottom: 10px;">What helps us fix a problem quickly</h2>
+      <ul style="color: var(--text-secondary); line-height: 1.8; font-size: 15px; padding-left: 20px; margin-bottom: 20px;">
+        <li>The address (URL) of the tool you were using</li>
+        <li>What you expected to happen, and what happened instead</li>
+        <li>Your browser and device, for example Chrome on Android</li>
+      </ul>
+      <p style="color: var(--text-secondary); line-height: 1.8; font-size: 15px;">Every tool runs inside your browser, so we never see the files you process. If a particular file causes a problem, please describe it rather than attaching it, unless it contains nothing private. We read every message and aim to reply within a few days.</p>
     </div>
   </main>
 
@@ -99,14 +87,6 @@
     </div>
     <p class="footer-copyright">&copy; 2026 Real Online Tools. Free browser utilities — no file uploads to our servers.</p>
   </footer>
-
-  <script>
-    document.getElementById('contact-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      document.getElementById('contact-form').style.display = 'none';
-      document.getElementById('contact-success').style.display = 'block';
-    });
-  </script>
 <!-- ROT:scripts:start -->
 <script src="/assets/js/tools-data.js" defer></script>
 <script src="/assets/js/site-search.js" defer></script>

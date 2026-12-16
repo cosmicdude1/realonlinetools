@@ -14,7 +14,7 @@
   </script><meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Favicon Generator — PNG to ICO (16, 32, 48px) | RealOnlineTools</title>
-  <meta name="description" content="Create favicon.ico files from images, text, or logos. Generate standard Apple touch icons and multi-size ICO files privately.">
+  <meta name="description" content="Create favicon.ico files from a logo or image. Generate standard Apple touch icons and multi-size ICO files privately.">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin.woff2" crossorigin>
   <link rel="stylesheet" href="../../assets/css/base.css">
   <link rel="stylesheet" href="../../assets/css/glass.css">
@@ -41,7 +41,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://realonlinetools.com/image-tools/favicon-generator/">
   <meta property="og:title" content="Favicon Generator — PNG to ICO (16, 32, 48px) | RealOnlineTools">
-  <meta property="og:description" content="Create favicon.ico files from images, text, or logos. Generate standard Apple touch icons and multi-size ICO files privately.">
+  <meta property="og:description" content="Create favicon.ico files from a logo or image. Generate standard Apple touch icons and multi-size ICO files privately.">
   <meta property="og:image" content="https://realonlinetools.com/og-image.png">
   <meta property="og:image:width" content="1731">
   <meta property="og:image:height" content="909">
@@ -51,7 +51,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://realonlinetools.com/image-tools/favicon-generator/">
   <meta name="twitter:title" content="Favicon Generator — PNG to ICO (16, 32, 48px) | RealOnlineTools">
-  <meta name="twitter:description" content="Create favicon.ico files from images, text, or logos. Generate standard Apple touch icons and multi-size ICO files privately.">
+  <meta name="twitter:description" content="Create favicon.ico files from a logo or image. Generate standard Apple touch icons and multi-size ICO files privately.">
   <meta name="twitter:image" content="https://realonlinetools.com/og-image.png">
 
   <!-- JSON-LD Structured Data -->
@@ -134,7 +134,7 @@
   "@type": "WebApplication",
   "name": "Favicon Generator",
   "url": "https://realonlinetools.com/image-tools/favicon-generator/",
-  "description": "Create favicon.ico files from images, text, or logos. Generate standard Apple touch icons and multi-size ICO files privately.",
+  "description": "Create favicon.ico files from a logo or image. Generate standard Apple touch icons and multi-size ICO files privately.",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Any (runs in your web browser)",
   "browserRequirements": "Requires JavaScript and a modern web browser",
@@ -182,15 +182,15 @@
         <div><canvas id="canvas-180" width="180" height="180"></canvas><p style="font-size:12px; margin-top:8px;">180x180</p></div>
       </div>
       
-      <button class="btn-action" id="btn-dl" style="display:none; margin-top:32px;">Download Favicon (.ico)</button>
+      <button class="btn-action" id="btn-dl" style="display:none; margin-top:32px; width: 100%;">Download favicon.ico (16, 32 &amp; 48 px)</button>
+      <button class="btn-action" id="btn-dl-apple" style="display:none; margin-top:12px; width: 100%; background: var(--glass-fill-strong);">Download apple-touch-icon.png (180 px)</button>
     </div>
   
     <!-- SEO & FAQ Section -->
     <div class="glass-card content-section" style="margin-top: 32px; text-align: left;">
       <h2>About Favicon Generator</h2>
-      <p>Every website needs a favicon to establish brand identity. Our generator serves as a <strong>png to favicon converter</strong>, <strong>favicon generator from text</strong>, or <strong>generate favicon from logo</strong> tool.</p>
-      
-      <p>It outputs all standard sizes: <strong>ico converter 32x32</strong>, <strong>generate apple touch icon</strong> (180x180), <strong>16x16 favicon maker</strong>, and multi-size <strong>favicon.ico generator</strong> packages.</p>
+      <p>A favicon is the small icon browsers show in tabs, bookmarks and history. Upload a square logo or image (PNG, JPG, WebP or SVG) and this tool builds a real multi-size <code>favicon.ico</code> containing 16×16, 32×32 and 48×48 icons, so it stays sharp on both normal and high-resolution screens.</p>
+      <p>It also creates a 180×180 <code>apple-touch-icon.png</code>, the icon iPhones and iPads use when someone adds your site to their home screen. Images that are not square are centred with transparent padding instead of being stretched. Nothing is uploaded: the icons are drawn in your browser.</p>
       
       <p>It runs entirely in your browser using local canvas processing, allowing you to generate icons securely without server uploads.</p>
     </div>
@@ -285,35 +285,70 @@
   <script>
     const input = document.getElementById('file-input');
     const btnDl = document.getElementById('btn-dl');
-    
-    input.addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      const reader = new FileReader();
-      reader.onload = (event) => {
-        const img = new Image();
-        img.onload = () => {
-          draw(img, 32, 'canvas-32');
-          draw(img, 180, 'canvas-180');
-          document.getElementById('preview-grid').style.display = 'flex';
-          btnDl.style.display = 'block';
-        };
-        img.src = event.target.result;
-      };
-      reader.readAsDataURL(file);
-    });
+    const btnApple = document.getElementById('btn-dl-apple');
+    let srcImg = null;
 
-    function draw(img, size, canvasId) {
-      const canvas = document.getElementById(canvasId);
+    // Draw the image centred in a square, padded (never stretched).
+    function square(img, size, canvas) {
+      canvas = canvas || document.createElement('canvas');
+      canvas.width = canvas.height = size;
       const ctx = canvas.getContext('2d');
       ctx.clearRect(0, 0, size, size);
-      ctx.drawImage(img, 0, 0, size, size);
+      ctx.imageSmoothingQuality = 'high';
+      const w0 = img.naturalWidth || 512, h0 = img.naturalHeight || 512;
+      const k = Math.min(size / w0, size / h0), w = w0 * k, h = h0 * k;
+      ctx.drawImage(img, (size - w) / 2, (size - h) / 2, w, h);
+      return canvas;
+    }
+    const pngBytes = async (c) => new Uint8Array(await (await new Promise(r => c.toBlob(r, 'image/png'))).arrayBuffer());
+
+    // ICO container with PNG-encoded images (supported by all modern browsers).
+    function buildIco(entries) {
+      let offset = 6 + 16 * entries.length;
+      const total = offset + entries.reduce((n, e) => n + e.bytes.length, 0);
+      const buf = new Uint8Array(total), dv = new DataView(buf.buffer);
+      dv.setUint16(0, 0, true); dv.setUint16(2, 1, true); dv.setUint16(4, entries.length, true);
+      entries.forEach((e, i) => {
+        const p = 6 + 16 * i;
+        buf[p] = e.size >= 256 ? 0 : e.size; buf[p + 1] = e.size >= 256 ? 0 : e.size;
+        dv.setUint16(p + 4, 1, true); dv.setUint16(p + 6, 32, true);
+        dv.setUint32(p + 8, e.bytes.length, true); dv.setUint32(p + 12, offset, true);
+        buf.set(e.bytes, offset); offset += e.bytes.length;
+      });
+      return new Blob([buf], { type: 'image/x-icon' });
+    }
+    function save(blob, name) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
     }
 
-    btnDl.addEventListener('click', () => {
-      const link = document.createElement('a');
-      link.download = 'favicon.ico';
-      link.href = document.getElementById('canvas-32').toDataURL('image/x-icon');
-      link.click();
+    input.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const img = new Image();
+      img.onload = () => {
+        srcImg = img;
+        square(img, 32, document.getElementById('canvas-32'));
+        square(img, 180, document.getElementById('canvas-180'));
+        document.getElementById('preview-grid').style.display = 'flex';
+        btnDl.style.display = 'block'; btnApple.style.display = 'block';
+      };
+      img.onerror = () => alert('Sorry, this image could not be opened. Try a PNG or JPG file.');
+      img.src = URL.createObjectURL(file);
+    });
+
+    btnDl.addEventListener('click', async () => {
+      if (!srcImg) return;
+      const entries = [];
+      for (const size of [16, 32, 48]) entries.push({ size, bytes: await pngBytes(square(srcImg, size)) });
+      save(buildIco(entries), 'favicon.ico');
+    });
+    btnApple.addEventListener('click', async () => {
+      if (!srcImg) return;
+      const c = square(srcImg, 180);
+      save(await new Promise(r => c.toBlob(r, 'image/png')), 'apple-touch-icon.png');
     });
   </script>
 

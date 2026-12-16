@@ -148,6 +148,11 @@
 }
 </script>
 <!-- ROT:webapp-ld:end -->
+<style>
+    .mg-btn { flex-shrink: 0; width: 30px; height: 30px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.04); color: var(--text-primary); cursor: pointer; font-size: 13px; }
+    .mg-btn:hover:not(:disabled) { border-color: var(--accent); }
+    .mg-btn:disabled { opacity: 0.3; cursor: default; }
+  </style>
 </head>
 <body>
   <div class="bg-drifter"></div>
@@ -193,9 +198,8 @@
     <!-- SEO & FAQ Section -->
     <div class="glass-card content-section" style="margin-top: 32px; text-align: left;">
       <h2>About PDF Merger</h2>
-      <p>Scattered reports, bills, and scan segments can quickly become unmanageable. RealOnlineTools provides a browser-local compiler to <strong>merge multiple pdf files into one</strong>, <strong>combine 2 pdf files free</strong>, or <strong>join pdfs online bulk</strong>.</p>
-      
-      <p>Our interface allows you to <strong>merge pdf pages in specific order</strong>, <strong>combine pdf files alphabetically</strong>, or <strong>merge scanned documents into one pdf</strong> with ease. Because processing runs in your browser, you can <strong>merge heavy pdf files online</strong> and <strong>combine pdf without lose quality</strong>. Enjoy a <strong>free pdf joiner no file limit</strong> and complete control over your file sequence.</p>
+      <p>Scanned pages, bills and reports often arrive as separate PDFs. This tool joins two or more PDF files into a single document and keeps every page exactly as it was: text stays selectable and images are copied without being recompressed.</p>
+      <p>After adding your files, use the ↑ and ↓ buttons to set their order, then click <strong>Merge &amp; Download</strong>. Everything happens in your browser, so confidential documents are never uploaded. Password-protected PDFs cannot be merged until the password is removed.</p>
     </div>
 
     <!-- FAQ Section -->
@@ -282,23 +286,39 @@
       
       rawFiles = pdfFiles;
       PdfUI.showWorkspace();
-      
-      // Render the file list using the standard glass-input aesthetic
+      renderList();
+    });
+
+    // Render the file list with move up / move down / remove controls
+    function renderList() {
       const list = document.getElementById('file-list');
       list.innerHTML = '';
       rawFiles.forEach((file, index) => {
-        list.innerHTML += `
-          <div class="glass-input" style="display: flex; justify-content: space-between; align-items: center; padding: 12px 16px;">
-            <span style="font-weight: 500; font-size: 14px; color: var(--text-primary); text-overflow: ellipsis; overflow: hidden; white-space: nowrap;">
-              ${index + 1}. ${file.name}
-            </span>
-            <span style="font-size: 12px; color: var(--text-muted); flex-shrink: 0; margin-left: 10px;">
-              ${(file.size / 1024 / 1024).toFixed(2)} MB
-            </span>
-          </div>
-        `;
+        const row = document.createElement('div');
+        row.className = 'glass-input';
+        row.style.cssText = 'display: flex; align-items: center; gap: 10px; padding: 10px 12px;';
+        const name = document.createElement('span');
+        name.style.cssText = 'flex: 1; min-width: 0; font-weight: 500; font-size: 14px; color: var(--text-primary); text-overflow: ellipsis; overflow: hidden; white-space: nowrap;';
+        name.textContent = (index + 1) + '. ' + file.name;
+        const size = document.createElement('span');
+        size.style.cssText = 'font-size: 12px; color: var(--text-muted); flex-shrink: 0;';
+        size.textContent = (file.size / 1024 / 1024).toFixed(2) + ' MB';
+        row.append(name, size);
+        const btn = (label, aria, disabled, fn) => {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'mg-btn'; b.textContent = label;
+          b.setAttribute('aria-label', aria); b.disabled = disabled; b.onclick = fn;
+          row.appendChild(b);
+        };
+        btn('↑', 'Move ' + file.name + ' up', index === 0, () => { [rawFiles[index - 1], rawFiles[index]] = [rawFiles[index], rawFiles[index - 1]]; renderList(); });
+        btn('↓', 'Move ' + file.name + ' down', index === rawFiles.length - 1, () => { [rawFiles[index + 1], rawFiles[index]] = [rawFiles[index], rawFiles[index + 1]]; renderList(); });
+        btn('✕', 'Remove ' + file.name, false, () => { rawFiles.splice(index, 1); renderList(); });
+        list.appendChild(row);
       });
-    });
+      const go = document.getElementById('btn-process');
+      go.disabled = rawFiles.length < 2;
+      go.textContent = rawFiles.length < 2 ? 'Add at least 2 PDFs to merge' : 'Merge & Download (' + rawFiles.length + ' files)';
+    }
 
     // 2. Handle Merging Logic
     document.getElementById('btn-process').onclick = async () => {

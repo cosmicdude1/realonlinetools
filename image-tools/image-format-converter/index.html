@@ -82,10 +82,10 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "How do I convert a HEIC file to JPG on Android or Windows?",
+      "name": "Can I convert iPhone HEIC photos?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "You can load the HEIC file into our tool from any browser. The built-in JavaScript library decodes the modern HEIC file structure on-device and lets you export it instantly as a standard JPEG or PNG."
+        "text": "Only in browsers that can open HEIC files, which today mainly means Safari on a Mac, iPhone or iPad. On Android or Windows, export the photo as JPG from the iPhone Photos app first, or set Settings → Camera → Formats → Most Compatible so new photos are saved as JPG."
       }
     },
     {
@@ -101,7 +101,7 @@
       "name": "How to convert a photo to exactly PNG or WebP format?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Upload your image (JPEG, HEIC, GIF, or BMP) and select your target format from the dropdown menu (such as WebP or PNG). The conversion executes immediately in local memory, generating your new file."
+        "text": "Upload your image (JPG, PNG, WebP, GIF or BMP) and select your target format from the dropdown menu (such as WebP or PNG). The conversion executes immediately in local memory, generating your new file."
       }
     },
     {
@@ -188,11 +188,9 @@
     <!-- SEO & FAQ Section -->
     <div class="glass-card content-section" style="margin-top: 32px; text-align: left;">
       <h2>About Image Format Converter</h2>
-      <p>File format conflicts can be extremely frustrating. RealOnlineTools bridges format gaps with an on-device A-to-B converter. Need to convert modern formats? Try our high-speed <strong>heic to jpg converter</strong> or <strong>heic to png free</strong> tool. We also offer tools to <strong>convert webp to jpg online</strong> and a fast <strong>webp to png converter</strong>.</p>
-      
-      <p>We cover standard image formats too. Easily use the <strong>png to jpg online</strong> converter to save space, or <strong>convert jpeg to png transparent</strong> to preserve alpha transparent layers. If you need to combine images, you can convert them with our <strong>jpg to pdf converter</strong> to create single documents.</p>
-      
-      <p>For designers and developers, we support niche formats: use our <strong>svg to png converter</strong> to turn vectors into raster images, <strong>convert raw to jpg</strong> from DSLR cameras, or use the <strong>bmp to jpg online</strong> utility. Everything is done locally in your browser so no data is uploaded.</p>
+      <p>Different sites and apps accept different image formats: an upload form may insist on JPG, a website loads faster with WebP, and a logo needs PNG to keep its transparent background. This converter changes images to JPG, PNG or WebP in your browser, with no upload and no watermark.</p>
+      <p>You can open any image your browser can display, which includes JPG, PNG, WebP, GIF and BMP. Converting to PNG or WebP keeps transparency. Converting to JPG fills transparent areas with white, because the JPG format cannot store transparency. WebP usually gives the smallest file at the same visual quality.</p>
+      <p>iPhone photos saved in HEIC format can only be opened by browsers that support HEIC, which today mainly means Safari. On other browsers, export the photo as JPG from the Photos app first, or set <em>Settings → Camera → Formats → Most Compatible</em> on the iPhone so new photos are saved as JPG. To combine several images into one document, use <a href="/pdf-tools/jpg-to-pdf/">JPG to PDF</a>.</p>
     </div>
 
     <!-- FAQ Section -->
@@ -201,12 +199,12 @@
       <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
         <div class="faq-item">
           <button type="button" class="faq-question glass-card" aria-expanded="false" aria-controls="faq-ans-1" style="width: 100%; text-align: left; background: var(--glass-fill); border: 1px solid var(--glass-border); padding: 16px 20px; border-radius: 12px; cursor: pointer; color: var(--text-primary); display: flex; justify-content: space-between; align-items: center; transition: all 0.2s ease;">
-            <span style="font-size: 14px; font-weight: 600;">How do I convert a HEIC file to JPG on Android or Windows?</span>
+            <span style="font-size: 14px; font-weight: 600;">Can I convert iPhone HEIC photos?</span>
             <svg class="faq-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="transition: transform 0.2s ease;"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
           <div id="faq-ans-1" class="faq-answer" style="max-height: 0; overflow: hidden; transition: max-height 0.2s ease; padding: 0 20px; color: var(--text-secondary); font-size: 14px; line-height: 1.6;">
             <div style="padding: 12px 0;">
-              You can load the HEIC file into our tool from any browser. The built-in JavaScript library decodes the modern HEIC file structure on-device and lets you export it instantly as a standard JPEG or PNG.
+              Only in browsers that can open HEIC files, which today mainly means Safari on a Mac, iPhone or iPad. On Android or Windows, export the photo as JPG from the iPhone Photos app first, or set Settings → Camera → Formats → Most Compatible so new photos are saved as JPG.
             </div>
           </div>
         </div>
@@ -230,7 +228,7 @@
           </button>
           <div id="faq-ans-3" class="faq-answer" style="max-height: 0; overflow: hidden; transition: max-height 0.2s ease; padding: 0 20px; color: var(--text-secondary); font-size: 14px; line-height: 1.6;">
             <div style="padding: 12px 0;">
-              Upload your image (JPEG, HEIC, GIF, or BMP) and select your target format from the dropdown menu (such as WebP or PNG). The conversion executes immediately in local memory, generating your new file.
+              Upload your image (JPG, PNG, WebP, GIF or BMP) and select your target format from the dropdown menu (such as WebP or PNG). The conversion executes immediately in local memory, generating your new file.
             </div>
           </div>
         </div>
@@ -275,7 +273,9 @@
         for (const file of files) {
           const img = await ImageUtils.readFile(file);
           const canvas = ImageUtils.createCanvas(img.width, img.height);
-          canvas.getContext('2d').drawImage(img, 0, 0);
+          const ctx = canvas.getContext('2d');
+          if (format === 'image/jpeg') { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, canvas.width, canvas.height); }  // JPG has no transparency
+          ctx.drawImage(img, 0, 0);
           
           const blob = await new Promise(r => canvas.toBlob(r, format));
           const ext = format.split('/')[1].replace('jpeg', 'jpg');
